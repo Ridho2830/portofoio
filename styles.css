@@ -565,11 +565,13 @@ section {
   box-shadow: 0 0 18px rgba(224, 67, 114, 0.55);
 }
 
-.codec-wolf-img {
+.codec-wolf-canvas {
+  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  height: auto;
+  padding: 5px 4px 2px;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .codec-wolf-id {
@@ -1969,150 +1971,119 @@ section {
   border-radius: 3px;
 }
 
-/* ==================== CYBER WEREWOLF COMPANION DOCK ==================== */
+/* ==================== LIVE ROAMING CHIBI CYBER WOLF PET ==================== */
 .hw-switch-wolf {
   border-color: var(--lcd-accent);
 }
 
-.wolf-dock {
+.wolf-pet-stage {
   position: fixed;
-  left: 18px;
-  bottom: 18px;
+  left: 0;
+  bottom: 6px;
   z-index: 9500;
-  width: 292px;
-  background: var(--shell-surface);
-  border: 2.5px solid var(--border-hard);
-  border-radius: 7px;
-  box-shadow: inset 0 1px 0 var(--highlight-edge), 5px 5px 0 var(--shadow-hard);
-  overflow: hidden;
-  transition: width 0.16s ease;
+  pointer-events: none;
+  will-change: transform;
 }
 
-.wolf-dock.collapsed {
-  width: 146px;
-}
-
-.wolf-dock-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 10px;
-  background: var(--shell-raised);
-  border-bottom: 2px solid var(--border-hard);
-}
-
-.wolf-dock.collapsed .wolf-dock-header {
-  border-bottom: none;
-}
-
-.wolf-dock-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-pixel);
-  font-size: 10.5px;
-  color: var(--lcd-accent);
-}
-
-.wolf-led {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--lcd-accent);
-  box-shadow: 0 0 7px var(--lcd-accent);
-}
-
-.wolf-dock-toggle {
-  width: 22px;
-  height: 20px;
-  background: var(--shell-recessed);
-  border: 1.5px solid var(--border-hard);
-  border-radius: 3px;
-  color: var(--ink-primary);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.wolf-dock-body {
-  display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px;
-  background: var(--lcd-bg);
-  align-items: start;
-}
-
-.wolf-dock.collapsed .wolf-dock-body {
+.wolf-pet-stage[hidden] {
   display: none;
 }
 
-.wolf-avatar-trigger {
-  width: 74px;
-  height: 74px;
-  padding: 0;
-  background: #0c1713;
-  border: 2px solid var(--lcd-accent);
-  border-radius: 5px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.wolf-avatar-trigger:hover {
-  transform: scale(1.04);
-  border-color: var(--accent-primary);
-}
-
-.wolf-avatar-trigger.wolf-pulse {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 14px rgba(224, 67, 114, 0.55);
-}
-
-.wolf-avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  image-rendering: pixelated;
-}
-
-.wolf-speech-wrap {
+.wolf-sprite-btn {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
 }
 
-.wolf-speech {
+.wolf-sprite-btn canvas {
+  display: block;
+  width: 72px;
+  height: 66px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(4, 5, 8, 0.85));
+}
+
+.wolf-shadow {
+  width: 44px;
+  height: 7px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.wolf-mode-chip {
+  position: absolute;
+  bottom: -2px;
+  right: -6px;
+  padding: 1px 5px;
+  background: var(--lcd-bg);
+  color: var(--lcd-accent);
+  border: 1px solid rgba(98, 232, 155, 0.55);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.wolf-sprite-btn:hover .wolf-mode-chip,
+.wolf-sprite-btn:focus-visible .wolf-mode-chip {
+  opacity: 1;
+}
+
+.wolf-bubble {
+  position: absolute;
+  bottom: 74px;
+  left: 0;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 11px;
+  background: var(--lcd-bg);
+  color: var(--lcd-ink);
+  border: 2px solid var(--lcd-accent);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
   font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.45;
-  color: var(--lcd-ink);
+  pointer-events: none;
 }
 
-.wolf-quick-row {
-  display: flex;
-  gap: 6px;
+.wolf-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 24px;
+  width: 10px;
+  height: 10px;
+  background: var(--lcd-bg);
+  border-right: 2px solid var(--lcd-accent);
+  border-bottom: 2px solid var(--lcd-accent);
+  transform: rotate(45deg);
 }
 
-.wolf-mini-btn {
-  flex: 1;
-  padding: 4px 6px;
-  background: rgba(98, 232, 155, 0.1);
-  border: 1px solid rgba(98, 232, 155, 0.35);
-  border-radius: 3px;
-  color: var(--lcd-accent);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.12s ease, color 0.12s ease;
+.wolf-bubble.align-right {
+  left: auto;
+  right: 0;
 }
 
-.wolf-mini-btn:hover {
-  background: var(--lcd-accent);
-  color: #07100c;
+.wolf-bubble.align-right::after {
+  left: auto;
+  right: 24px;
+}
+
+.wolf-bubble[hidden] {
+  display: none;
 }
 
 /* ==================== RETRO TRANSFER TOAST ==================== */
@@ -2247,13 +2218,14 @@ section {
   .codec-wolf-btn {
     width: 62px;
   }
-  .wolf-dock {
-    left: 12px;
-    bottom: 12px;
-    width: 256px;
+  .wolf-sprite-btn canvas {
+    width: 60px;
+    height: 55px;
   }
-  .wolf-dock.collapsed {
-    width: 132px;
+  .wolf-bubble {
+    bottom: 62px;
+    max-width: 210px;
+    font-size: 11px;
   }
 }
 

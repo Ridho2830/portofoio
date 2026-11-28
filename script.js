@@ -65,7 +65,7 @@
       setTimeout(() => tone(880, 'square', 0.09, 0.055), 115);
     },
     howl: () => {
-      // 8-bit Cyber Werewolf synth howl glide
+      // Cute 8-bit chibi cyber-wolf puppy yip/chirp!
       if (!sfxEnabled) return;
       try {
         ensureAudio();
@@ -73,17 +73,18 @@
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(240, now);
-        osc.frequency.exponentialRampToValueAtTime(620, now + 0.14);
-        osc.frequency.exponentialRampToValueAtTime(540, now + 0.28);
-        osc.frequency.exponentialRampToValueAtTime(310, now + 0.42);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(860, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.16);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.45);
+        osc.stop(now + 0.2);
+
+        setTimeout(() => tone(940, 'square', 0.055, 0.035), 110);
       } catch (_) {}
     },
     close: () => {
@@ -137,77 +138,61 @@
     });
   }
 
-  // ==================== 2B. Cyber Werewolf Mascot (LYCAN-01) ====================
-  const wolfDock = document.getElementById('wolf-dock');
-  const wolfDockToggle = document.getElementById('wolf-dock-toggle');
-  const wolfPetBtn = document.getElementById('wolf-pet-btn');
-  const wolfHowlBtn = document.getElementById('wolf-howl-btn');
-  const wolfDlShortcut = document.getElementById('wolf-dl-shortcut');
-  const wolfSpeech = document.getElementById('wolf-speech');
+  // ==================== 2B. Roaming Chibi Cyber Wolf Mascot (LYCAN) ====================
   const heroWolfBtn = document.getElementById('hero-wolf-btn');
 
-  const WOLF_QUIPS = [
-    'LYCAN-01 siaga! Semua 6 cartridge proyek siap dipasang dan diunduh.',
-    'Visor hijau aktif — tidak ada bug terdeteksi di sektor ini, bro.',
-    'Coba klik cartridge ASAK AR atau LaptoWise buat cek detail & paket unduhannya!',
-    'Mode malam penuh terkunci. Mata aman buat jelajah kode tengah malam.',
-    'Awooo-01! Tekan tombol Download buat ambil Project Dossier (.md) atau katalog lengkap.'
-  ];
-  let wolfQuipIdx = 0;
-
-  function pulseWolfAvatars() {
-    [heroWolfBtn, wolfPetBtn].forEach((el) => {
-      if (!el) return;
-      el.classList.remove('wolf-pulse');
-      void el.offsetWidth;
-      el.classList.add('wolf-pulse');
-      setTimeout(() => el.classList.remove('wolf-pulse'), 500);
-    });
+  function pulseHeroWolf() {
+    if (!heroWolfBtn) return;
+    heroWolfBtn.classList.remove('wolf-pulse');
+    void heroWolfBtn.offsetWidth;
+    heroWolfBtn.classList.add('wolf-pulse');
+    setTimeout(() => heroWolfBtn.classList.remove('wolf-pulse'), 450);
   }
 
-  function wolfSpeak(text, withHowl = false) {
-    if (wolfSpeech) wolfSpeech.textContent = text;
-    pulseWolfAvatars();
-    if (withHowl) SFX.howl();
-  }
+  const wolfPet =
+    typeof window.initCyberWolfPet === 'function'
+      ? window.initCyberWolfPet({
+          playCuteBark: () => SFX.howl(),
+          onSpeak: (msg) => {
+            pulseHeroWolf();
+            if (lcdReadoutText) lcdReadoutText.textContent = msg;
+          },
+          onVisibilityChange: (visible) => {
+            if (!mascotPingNav) return;
+            const led = mascotPingNav.querySelector('.switch-led');
+            if (led) led.classList.toggle('on', visible);
+          }
+        })
+      : null;
 
-  function setWolfCollapsed(collapsed) {
-    if (!wolfDock || !wolfDockToggle) return;
-    wolfDock.classList.toggle('collapsed', collapsed);
-    wolfDockToggle.textContent = collapsed ? '+' : '−';
-    wolfDockToggle.setAttribute('aria-expanded', String(!collapsed));
-    localStorage.setItem('rafly_wolf_collapsed', String(collapsed));
+  function wolfSpeak(text, withBark = false) {
+    pulseHeroWolf();
+    if (wolfPet) {
+      wolfPet.say(text, 4000, withBark);
+    }
+    if (withBark) SFX.howl();
   }
-
-  const savedWolfCollapsed =
-    localStorage.getItem('rafly_wolf_collapsed') !== null
-      ? localStorage.getItem('rafly_wolf_collapsed') === 'true'
-      : window.innerWidth <= 768;
-  setWolfCollapsed(savedWolfCollapsed);
 
   function triggerWolfGreeting() {
-    if (wolfDock && wolfDock.classList.contains('collapsed')) {
-      setWolfCollapsed(false);
+    if (wolfPet) {
+      wolfPet.pet();
+    } else {
+      SFX.howl();
+      pulseHeroWolf();
     }
-    const line = WOLF_QUIPS[wolfQuipIdx % WOLF_QUIPS.length];
-    wolfQuipIdx += 1;
-    wolfSpeak(line, true);
-    if (lcdReadoutText) lcdReadoutText.textContent = line;
   }
 
-  if (wolfDockToggle) {
-    wolfDockToggle.addEventListener('click', () => {
-      const next = !wolfDock.classList.contains('collapsed');
-      setWolfCollapsed(next);
-      SFX.tap();
+  if (heroWolfBtn) heroWolfBtn.addEventListener('click', triggerWolfGreeting);
+  if (mascotPingNav) {
+    mascotPingNav.addEventListener('click', (e) => {
+      if (e.shiftKey && wolfPet) {
+        wolfPet.setVisible(!wolfPet.isVisible());
+        SFX.tap();
+      } else {
+        triggerWolfGreeting();
+      }
     });
   }
-
-  if (wolfPetBtn) wolfPetBtn.addEventListener('click', triggerWolfGreeting);
-  if (wolfHowlBtn) wolfHowlBtn.addEventListener('click', triggerWolfGreeting);
-  if (heroWolfBtn) heroWolfBtn.addEventListener('click', triggerWolfGreeting);
-  if (mascotPingNav) mascotPingNav.addEventListener('click', triggerWolfGreeting);
-  if (wolfDlShortcut) wolfDlShortcut.addEventListener('click', () => openDownloadCenter(null));
 
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {

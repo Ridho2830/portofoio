@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261128b" />
+    <link rel="stylesheet" href="styles.css?v=20261128c" />
   </head>
   <body>
     <!-- Optional CRT Scanline Overlay -->
@@ -163,18 +163,20 @@
                         type="button"
                         class="codec-wolf-btn"
                         id="hero-wolf-btn"
-                        title="Klik LYCAN-01 (Cyber Werewolf Mascot)"
+                        title="Klik LYCAN-01 (Chibi Cyber Wolf)"
                       >
-                        <img
-                          src="assets/cyber-werewolf.jpg"
-                          alt="LYCAN-01 Cyber Werewolf Mascot"
-                          class="codec-wolf-img"
-                        />
+                        <canvas
+                          id="hero-wolf-canvas"
+                          class="codec-wolf-canvas"
+                          width="66"
+                          height="54"
+                          aria-label="Maskot Chibi Cyber Wolf LYCAN-01"
+                        ></canvas>
                         <span class="codec-wolf-id">LYCAN-01</span>
                       </button>
                       <div class="codec-dialogue">
                         <div class="codec-speaker-line">
-                          <span class="codec-speaker">CYBER WEREWOLF // GUARDIAN</span>
+                          <span class="codec-speaker">LYCAN // CYBER WOLF PUP</span>
                           <span class="codec-signal">CH-01</span>
                         </div>
                         <div class="codec-text-row">
@@ -1329,47 +1331,22 @@
       </div>
     </div>
 
-    <!-- Collapsible Cyber Werewolf Companion Dock -->
-    <aside class="wolf-dock" id="wolf-dock" aria-label="Maskot Cyber Werewolf LYCAN-01">
-      <div class="wolf-dock-header">
-        <span class="wolf-dock-title">
-          <span class="wolf-led" aria-hidden="true"></span>
-          LYCAN-01
-        </span>
-        <button
-          type="button"
-          class="wolf-dock-toggle"
-          id="wolf-dock-toggle"
-          aria-expanded="true"
-          title="Kecilkan / perbesar maskot"
-        >
-          −
-        </button>
+    <!-- Live Roaming Chibi Cyber Wolf Mascot -->
+    <div class="wolf-pet-stage" id="wolf-pet" aria-label="Maskot Cyber Wolf LYCAN yang berjalan di layar">
+      <div class="wolf-bubble" id="wolf-bubble" hidden>
+        <span class="wolf-bubble-text" id="wolf-bubble-text"></span>
       </div>
-      <div class="wolf-dock-body" id="wolf-dock-body">
-        <button
-          type="button"
-          class="wolf-avatar-trigger"
-          id="wolf-pet-btn"
-          title="Klik untuk menyapa Cyber Werewolf"
-        >
-          <img
-            src="assets/cyber-werewolf.jpg"
-            alt="Maskot Cyber Werewolf LYCAN-01"
-            class="wolf-avatar-img"
-          />
-        </button>
-        <div class="wolf-speech-wrap">
-          <p class="wolf-speech" id="wolf-speech">
-            Sistem aktif, bro. Pilih cartridge proyek di atas atau klik aku buat cek info cepat!
-          </p>
-          <div class="wolf-quick-row">
-            <button type="button" class="wolf-mini-btn" id="wolf-howl-btn">Howl SFX</button>
-            <button type="button" class="wolf-mini-btn" id="wolf-dl-shortcut">Download</button>
-          </div>
-        </div>
-      </div>
-    </aside>
+      <button
+        type="button"
+        class="wolf-sprite-btn"
+        id="wolf-sprite-btn"
+        title="Klik untuk elus LYCAN • Double-click untuk mode ikut kursor"
+      >
+        <canvas id="wolf-canvas" width="72" height="66" aria-label="Chibi Cyber Wolf LYCAN"></canvas>
+        <span class="wolf-shadow" aria-hidden="true"></span>
+        <span class="wolf-mode-chip" id="wolf-mode-chip">ROAM</span>
+      </button>
+    </div>
 
     <!-- Retro File Transfer / System Toast -->
     <div class="os-toast" id="os-toast" role="status" aria-live="polite" hidden>
@@ -1383,7 +1360,8 @@
       </div>
     </div>
 
-    <script src="projects-data.js?v=20261128b"></script>
-    <script src="script.js?v=20261128b"></script>
+    <script src="projects-data.js?v=20261128c"></script>
+    <script src="wolf-mascot.js?v=20261128c"></script>
+    <script src="script.js?v=20261128c"></script>
   </body>
 </html>
