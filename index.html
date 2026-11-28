@@ -1,1426 +1,1199 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-shell="dmg">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rafly Ridho' Sukardi</title>
+    <title>Rafly Ridho' Sukardi — RAFLY.OS Portfolio</title>
     <meta
       name="description"
-      content="Portofolio Rafly Ridho' Sukardi - Web Developer dan Asisten Praktikum Informatika Universitas Mataram dengan tema Pixel Art Retro."
+      content="Portofolio interaktif Rafly Ridho' Sukardi — Web Developer, AR/Unity Builder, dan Asisten Praktikum Informatika Universitas Mataram dengan antarmuka Retro OS & Handheld Console."
     />
-    <link rel="stylesheet" href="styles.css?v=20260908b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261128" />
   </head>
   <body>
-    <!-- Custom Pixel Cursor -->
-    <div class="custom-cursor" id="custom-cursor"></div>
+    <!-- Optional CRT Scanline Overlay -->
+    <div class="crt-overlay" id="crt-overlay" aria-hidden="true"></div>
 
-    <!-- Retro CRT Scanline Overlay & Background Grid -->
-    <div class="crt-overlay" id="crt-overlay"></div>
-    <div class="pixel-grid-bg"></div>
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- Navigation Header -->
-    <nav>
-      <div class="nav-container">
-        <a href="#hero" class="nav-brand">
-          <div class="pixel-avatar-mini">
-            <img src="fotogweh/WIN_20260330_14_29_46_Pro.jpg" alt="Rafly" class="nav-mini-img" />
-          </div>
-          <span class="brand-name">RAFLY RIDHO'</span>
+    <!-- Top Retro OS Menu Bar -->
+    <header class="os-menubar" id="os-menubar">
+      <div class="menubar-inner">
+        <a href="#console" class="os-brand">
+          <span class="os-brand-mark" aria-hidden="true">
+            <img src="fotogweh/WIN_20260330_14_29_46_Pro.jpg" alt="" />
+          </span>
+          <span class="os-brand-name">RAFLY.OS</span>
+          <span class="os-brand-ver">v2.6</span>
         </a>
 
-        <!-- HUD Mini Stats -->
-        <div class="nav-hud-stats">
-          <div class="hud-item">
-            <span class="hud-label">HP</span>
-            <div class="hud-bar"><div class="hud-fill"></div></div>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">MP</span>
-            <div class="hud-bar"><div class="hud-fill mp"></div></div>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">LVL:</span>
-            <span class="hud-label">ASISTEN</span>
-          </div>
-        </div>
+        <nav class="os-nav" id="nav-menu" aria-label="Navigasi utama">
+          <a href="#console" class="nav-link active">Console</a>
+          <a href="#about" class="nav-link">Profil</a>
+          <a href="#skills" class="nav-link">Skill</a>
+          <a href="#projects" class="nav-link">Proyek</a>
+          <a href="#experience" class="nav-link">Prestasi</a>
+          <a href="#contact" class="nav-link">Kontak</a>
+        </nav>
 
-        <ul class="nav-links" id="nav-menu">
-          <li><a href="#hero">HOME</a></li>
-          <li><a href="#about">ABOUT</a></li>
-          <li><a href="#skills">SKILLS</a></li>
-          <li><a href="#projects">PROJECTS</a></li>
-          <li><a href="#experience">ACHIEVEMENTS</a></li>
-          <li><a href="#contact">SAVE POINT</a></li>
-        </ul>
-
-        <div class="nav-controls">
-          <button id="sfx-toggle" class="icon-toggle-btn" aria-label="Toggle 8-bit Audio">
-            🔊 SFX
+        <div class="menubar-controls">
+          <button
+            type="button"
+            id="sfx-toggle"
+            class="hw-switch"
+            aria-pressed="true"
+            title="Aktifkan / matikan efek suara 8-bit"
+          >
+            <span class="switch-led on" aria-hidden="true"></span>
+            <span class="switch-label">SFX</span>
           </button>
-          <button id="crt-toggle" class="icon-toggle-btn" aria-label="Toggle CRT Scanline">
-            📺 CRT
+          <button
+            type="button"
+            id="crt-toggle"
+            class="hw-switch"
+            aria-pressed="false"
+            title="Aktifkan / matikan scanline CRT"
+          >
+            <span class="switch-led" aria-hidden="true"></span>
+            <span class="switch-label">CRT</span>
           </button>
-          <button id="theme-toggle" class="icon-toggle-btn" aria-label="Toggle Theme">
-            🌓 MODE
+          <button
+            type="button"
+            id="theme-toggle"
+            class="hw-switch"
+            title="Ganti warna casing (DMG Terang / DevKit Gelap)"
+          >
+            <span class="switch-label" id="theme-toggle-label">DARK</span>
           </button>
-          <button id="menu-toggle" class="menu-toggle-btn" aria-label="Open Menu">
-            ☰
+          <span class="os-clock" id="os-clock" aria-label="Jam lokal">00:00</span>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="hw-menu-btn"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            MENU
           </button>
         </div>
       </div>
-    </nav>
+    </header>
 
-    <!-- Main Container -->
-    <main class="main-wrapper">
-      <!-- Hero Section -->
-      <section id="hero" class="pixel-section hero-wrapper">
-        <div class="hero-box pixel-corner-deco">
-          <div class="hero-top-badge">
-            <span class="badge-dot"></span>
-            <span>PLAYER 1 READY • WEB DEVELOPER & LAB ASSISTANT</span>
+    <main class="desktop-stage">
+      <!-- ==================== SECTION 1: HANDHELD CONSOLE HERO ==================== -->
+      <section id="console" class="console-section">
+        <div class="handheld-chassis">
+          <!-- Molded top strip -->
+          <div class="chassis-top-ridge">
+            <div class="ridge-lines" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="chassis-stamp">RAFLY-DEVKIT // MODEL FT-UNRAM</span>
+            <div class="ridge-lines" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
           </div>
 
-          <h1 class="hero-main-title">
-            STRUCTURED<br />
-            <span class="hero-highlight">INTELLIGENCE</span>
-          </h1>
+          <div class="chassis-body">
+            <!-- LEFT: Recessed LCD Screen Bezel -->
+            <div class="lcd-column">
+              <div class="lcd-bezel">
+                <div class="bezel-header">
+                  <div class="bezel-led-group">
+                    <span class="power-led" aria-hidden="true"></span>
+                    <span class="bezel-label">POWER</span>
+                  </div>
+                  <span class="bezel-model">DOT-MATRIX DEV DISPLAY</span>
+                </div>
 
-          <p class="hero-desc">
-            Membangun arsitektur web modern, efisien, dan andal dengan pendekatan
-            terstruktur ilmu komputer serta estetika retro pixel.
-          </p>
+                <div class="lcd-screen">
+                  <div class="lcd-statusbar">
+                    <span class="lcd-path">C:\RAFLY\PORTFOLIO.EXE</span>
+                    <span class="lcd-status-chip">ONLINE</span>
+                  </div>
 
-          <div class="hero-dialog-box">
-            <span class="dialog-icon">💬</span>
-            <span id="hero-dialog-text">
-              "Selamat datang di portofolio interaktif! Jelajahi proyek & pencapaian saya."
-            </span>
-          </div>
+                  <div class="lcd-content">
+                    <h1 class="hero-name">Rafly Ridho' Sukardi</h1>
+                    <p class="hero-role">
+                      Web Developer, AR/Unity Builder &amp; Asisten Praktikum Informatika UNRAM
+                    </p>
+                    <p class="hero-lead">
+                      Membangun aplikasi web full-stack, media pembelajaran Augmented Reality, dan
+                      sistem informasi kampus yang terstruktur, cepat, serta siap digunakan.
+                    </p>
 
-          <div class="hero-actions">
-            <a href="#projects" class="pixel-btn">
-              <span>⚔️</span> START QUEST (PROYEK)
-            </a>
-            <a href="#experience" class="pixel-btn pixel-btn-yellow">
-              <span>🏆</span> ACHIEVEMENTS
-            </a>
-            <a href="#contact" class="pixel-btn pixel-btn-secondary">
-              <span>📜</span> TALK NPC (KONTAK)
-            </a>
+                    <!-- Interactive Console Mode Tabs (synced with D-Pad Up/Down) -->
+                    <div class="lcd-tabs" role="tablist" aria-label="Status ringkas">
+                      <button
+                        type="button"
+                        class="lcd-tab active"
+                        role="tab"
+                        aria-selected="true"
+                        data-lcd-tab="0"
+                      >
+                        Ringkasan
+                      </button>
+                      <button
+                        type="button"
+                        class="lcd-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-lcd-tab="1"
+                      >
+                        Fokus Teknis
+                      </button>
+                      <button
+                        type="button"
+                        class="lcd-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-lcd-tab="2"
+                      >
+                        Pencapaian
+                      </button>
+                    </div>
+
+                    <div class="lcd-readout" id="lcd-readout" aria-live="polite">
+                      <span class="readout-prompt">&gt;</span>
+                      <span id="lcd-readout-text">
+                        6 proyek selesai (Web Enterprise, AR Unity, &amp; AI Web) dengan 14
+                        sertifikat &amp; penghargaan terverifikasi.
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="lcd-footer-metrics">
+                    <div class="lcd-metric">
+                      <span class="metric-num">06</span>
+                      <span class="metric-name">Proyek</span>
+                    </div>
+                    <div class="lcd-metric">
+                      <span class="metric-num">14</span>
+                      <span class="metric-name">Prestasi</span>
+                    </div>
+                    <div class="lcd-metric">
+                      <span class="metric-num">04</span>
+                      <span class="metric-name">Matkul Lab</span>
+                    </div>
+                    <div class="lcd-metric">
+                      <span class="metric-num">HKI</span>
+                      <span class="metric-name">Terdaftar</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tactile Primary Actions under LCD -->
+              <div class="console-primary-actions">
+                <a href="#projects" class="tactile-btn btn-primary">
+                  Buka Cartridge Proyek
+                </a>
+                <button
+                  type="button"
+                  class="tactile-btn btn-cobalt"
+                  id="hero-download-center-btn"
+                >
+                  Unduh Paket Proyek
+                </button>
+                <a href="#contact" class="tactile-btn btn-shell">
+                  Hubungi Saya
+                </a>
+              </div>
+            </div>
+
+            <!-- RIGHT: Portrait Cartridge & Physical Controls -->
+            <div class="deck-column">
+              <div class="portrait-cartridge">
+                <div class="cartridge-grip" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+
+                <div class="portrait-window-wrap">
+                  <div
+                    class="portrait-frame inspect-btn"
+                    id="main-avatar-frame"
+                    data-title="Rafly Ridho' Sukardi — Formal Jacket & Glasses"
+                    data-img="fotogweh/WIN_20260330_14_29_46_Pro.jpg"
+                    data-desc="Potret pengembang Rafly Ridho' Sukardi — Web Developer & Asisten Lab Informatika FT-UNRAM."
+                    data-meta="Profil Pengembang • Universitas Mataram"
+                    role="button"
+                    tabindex="0"
+                    title="Klik untuk memperbesar foto"
+                  >
+                    <img
+                      id="main-avatar-img"
+                      src="fotogweh/WIN_20260330_14_29_46_Pro.jpg"
+                      alt="Rafly Ridho' Sukardi"
+                    />
+                    <span class="portrait-zoom-chip">Perbesar</span>
+                  </div>
+
+                  <div class="portrait-caption-bar">
+                    <span class="pose-active-name" id="pose-active-name">Formal Jacket</span>
+                    <span class="pose-counter" id="pose-counter">1 / 7</span>
+                  </div>
+                </div>
+
+                <!-- 7 Skin / Pose Switch Buttons -->
+                <div class="pose-selector" id="avatar-pose-container" aria-label="Pilih pose foto">
+                  <button
+                    type="button"
+                    class="pose-chip active"
+                    data-src="fotogweh/WIN_20260330_14_29_46_Pro.jpg"
+                    data-title="Formal Jacket"
+                    title="Pose 1: Formal Jacket"
+                  >
+                    <img src="fotogweh/WIN_20260330_14_29_46_Pro.jpg" alt="Pose 1" />
+                  </button>
+                  <button
+                    type="button"
+                    class="pose-chip"
+                    data-src="fotogweh/WIN_20251218_10_13_14_Pro.jpg"
+                    data-title="Peace in Lab"
+                    title="Pose 2: Peace in Lab"
+                  >
+                    <img src="fotogweh/WIN_20251218_10_13_14_Pro.jpg" alt="Pose 2" />
+                  </button>
+                  <button
+                    type="button"
+                    class="pose-chip"
+                    data-src="fotogweh/WIN_20260407_10_24_45_Pro.jpg"
+                    data-title="Asisten Batik"
+                    title="Pose 3: Asisten Batik"
+                  >
+                    <img src="fotogweh/WIN_20260407_10_24_45_Pro.jpg" alt="Pose 3" />
+                  </button>
+                  <button
+                    type="button"
+                    class="pose-chip"
+                    data-src="fotogweh/WIN_20260331_12_56_51_Pro.jpg"
+                    data-title="Lab Squad"
+                    title="Pose 4: Lab Squad"
+                  >
+                    <img src="fotogweh/WIN_20260331_12_56_51_Pro.jpg" alt="Pose 4" />
+                  </button>
+                  <button
+                    type="button"
+                    class="pose-chip"
+                    data-src="fotogweh/WIN_20260415_15_59_37_Pro.jpg"
+                    data-title="Casual Ready"
+                    title="Pose 5: Casual Ready"
+                  >
+                    <img src="fotogweh/WIN_20260415_15_59_37_Pro.jpg" alt="Pose 5" />
+                  </button>
+                  <button
+                    type="button"
+                    class="pose-chip"
+                    data-src="fotogweh/WIN_20260306_10_47_03_Pro.jpg"
+                    data-title="Deep Focus"
+                    title="Pose 6: Deep Focus"
+                  >
+                    <img src="fotogweh/WIN_20260306_10_47_03_Pro.jpg" alt="Pose 6" />
+                  </button>
+                  <button
+                    type="button"
+                    class="pose-chip"
+                    data-src="fotogweh/WIN_20260302_11_32_31_Pro.jpg"
+                    data-title="Dev Sprint"
+                    title="Pose 7: Dev Sprint"
+                  >
+                    <img src="fotogweh/WIN_20260302_11_32_31_Pro.jpg" alt="Pose 7" />
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Tactile Hardware Controls -->
+              <div class="hardware-pad-deck" aria-label="Kontrol konsol interaktif">
+                <div class="dpad-cluster">
+                  <button
+                    type="button"
+                    class="dpad-btn dpad-up"
+                    id="dpad-up"
+                    aria-label="Tab layar sebelumnya"
+                    title="Ganti info layar LCD (atas)"
+                  >
+                    ▲
+                  </button>
+                  <button
+                    type="button"
+                    class="dpad-btn dpad-left"
+                    id="dpad-left"
+                    aria-label="Pose sebelumnya"
+                    title="Pose sebelumnya"
+                  >
+                    ◀
+                  </button>
+                  <div class="dpad-center" aria-hidden="true"></div>
+                  <button
+                    type="button"
+                    class="dpad-btn dpad-right"
+                    id="dpad-right"
+                    aria-label="Pose berikutnya"
+                    title="Pose berikutnya"
+                  >
+                    ▶
+                  </button>
+                  <button
+                    type="button"
+                    class="dpad-btn dpad-down"
+                    id="dpad-down"
+                    aria-label="Tab layar berikutnya"
+                    title="Ganti info layar LCD (bawah)"
+                  >
+                    ▼
+                  </button>
+                </div>
+
+                <div class="ab-cluster">
+                  <div class="ab-btn-wrap">
+                    <button
+                      type="button"
+                      class="round-action-btn"
+                      id="hw-btn-b"
+                      title="Buka Download Center"
+                    >
+                      B
+                    </button>
+                    <span class="ab-label">UNDUH</span>
+                  </div>
+                  <div class="ab-btn-wrap offset-up">
+                    <button
+                      type="button"
+                      class="round-action-btn"
+                      id="hw-btn-a"
+                      title="Ke bagian Proyek"
+                    >
+                      A
+                    </button>
+                    <span class="ab-label">PROYEK</span>
+                  </div>
+                </div>
+
+                <div class="deck-bottom-row">
+                  <div class="rubber-pills">
+                    <button type="button" class="rubber-pill" id="hw-select" title="Ganti tema casing">
+                      <span></span>
+                      <small>SELECT</small>
+                    </button>
+                    <button type="button" class="rubber-pill" id="hw-start" title="Mulai jelajah proyek">
+                      <span></span>
+                      <small>START</small>
+                    </button>
+                  </div>
+                  <div class="speaker-grille" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- About Section -->
-      <section id="about" class="pixel-section">
-        <div class="section-header-box">
-          <span class="section-tag">PROFIL KARAKTER</span>
-          <h2 class="section-title">ABOUT ME</h2>
-          <span class="section-subinfo">STATUS: ACTIVE DEVELOPER</span>
+      <!-- ==================== SECTION 2: ABOUT (RETRO OS WINDOW) ==================== -->
+      <section id="about" class="os-window">
+        <div class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="win-box"></span>
+          </div>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <h2 class="window-title">PROFILE.SYS — Tentang Saya</h2>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <span class="window-code">FT-UNRAM</span>
         </div>
 
-        <div class="about-grid">
-          <!-- Avatar Card -->
-          <div class="avatar-card pixel-corner-deco">
+        <div class="window-body about-layout">
+          <div class="about-narrative">
+            <h3 class="subsection-heading">Biografi &amp; Pendekatan Engineering</h3>
+            <p>
+              Saya adalah seorang <strong>Web Developer</strong> dengan fokus pada pengembangan
+              aplikasi yang efisien, terukur, dan nyaman dipakai. Sebagai
+              <strong>Asisten Praktikum Informatika di Universitas Mataram</strong>, saya aktif
+              mendampingi mahasiswa mempelajari pemrograman web, algoritma, struktur data, sistem
+              digital, dan jaringan komputer.
+            </p>
+            <p>
+              Di luar pengembangan web full-stack, saya juga membangun aplikasi
+              <strong>Augmented Reality (AR)</strong> dengan Unity &amp; C#—termasuk karya inovasi
+              pelestarian budaya yang terdaftar resmi di HKI Kemenkumham RI—serta aktif menguji dan
+              melaporkan celah keamanan web secara etis.
+            </p>
+          </div>
+
+          <div class="spec-sheet" aria-label="Spesifikasi ringkas pengembang">
+            <div class="spec-sheet-head">SYSTEM SPEC // PLAYER 01</div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Institusi</dt>
+                <dd>Universitas Mataram</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Organisasi</dt>
+                <dd>HMIF FT-UNRAM</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Fokus Utama</dt>
+                <dd>Full-Stack Web, AR &amp; AI</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Asisten Lab</dt>
+                <dd>Alpro, Sisdig, Algodat, Jarkom</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Penghargaan</dt>
+                <dd>2x Juara Inovasi &amp; HKI RI</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Security</dt>
+                <dd>Vulnerability Disclosure UNRAM</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: SKILLS (CHIP INVENTORY) ==================== -->
+      <section id="skills" class="os-window">
+        <div class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="win-box"></span>
+          </div>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <h2 class="window-title">MODULES.CFG — Kemampuan &amp; Tech Stack</h2>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <span class="window-code">12 CHIPS</span>
+        </div>
+
+        <div class="window-body">
+          <div class="filter-toolbar" role="tablist" aria-label="Filter kategori keahlian">
+            <button type="button" class="filter-pill active" data-skill-filter="all">
+              Semua (12)
+            </button>
+            <button type="button" class="filter-pill" data-skill-filter="web">
+              Web &amp; Database (4)
+            </button>
+            <button type="button" class="filter-pill" data-skill-filter="ar">
+              AR &amp; Unity (3)
+            </button>
+            <button type="button" class="filter-pill" data-skill-filter="core">
+              AI, Security &amp; Core CS (5)
+            </button>
+          </div>
+
+          <div class="chip-grid" id="skills-grid">
+            <article class="chip-card" data-skill-cat="web">
+              <div class="chip-head">
+                <span class="chip-code">WEB-01</span>
+                <span class="chip-lvl">94%</span>
+              </div>
+              <h3 class="chip-name">HTML5, CSS3 &amp; JavaScript</h3>
+              <p class="chip-context">Frontend interaktif, Next.js &amp; Tailwind CSS</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="web">
+              <div class="chip-head">
+                <span class="chip-code">WEB-02</span>
+                <span class="chip-lvl">88%</span>
+              </div>
+              <h3 class="chip-name">PHP &amp; Laravel</h3>
+              <p class="chip-context">Backend MVC (WMS PLN &amp; Reservasi Kampus)</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="web">
+              <div class="chip-head">
+                <span class="chip-code">DB-03</span>
+                <span class="chip-lvl">88%</span>
+              </div>
+              <h3 class="chip-name">MySQL &amp; Supabase</h3>
+              <p class="chip-context">Skema relasional, inventaris &amp; autentikasi</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="web">
+              <div class="chip-head">
+                <span class="chip-code">OPS-04</span>
+                <span class="chip-lvl">90%</span>
+              </div>
+              <h3 class="chip-name">Git &amp; Deployment</h3>
+              <p class="chip-context">Version control, Vercel &amp; Android Build</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="ar">
+              <div class="chip-head">
+                <span class="chip-code">AR-05</span>
+                <span class="chip-lvl">92%</span>
+              </div>
+              <h3 class="chip-name">Unity 3D &amp; Unity 6</h3>
+              <p class="chip-context">Game &amp; AR engine (ASAK &amp; KimiAR)</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="ar">
+              <div class="chip-head">
+                <span class="chip-code">AR-06</span>
+                <span class="chip-lvl">92%</span>
+              </div>
+              <h3 class="chip-name">Augmented Reality (Vuforia)</h3>
+              <p class="chip-context">Pelacakan marker &amp; visualisasi 3D mobile</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="ar">
+              <div class="chip-head">
+                <span class="chip-code">DEV-07</span>
+                <span class="chip-lvl">90%</span>
+              </div>
+              <h3 class="chip-name">C# (.NET / Unity)</h3>
+              <p class="chip-context">Skrip logika interaktif &amp; gameplay AR</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="core">
+              <div class="chip-head">
+                <span class="chip-code">CS-08</span>
+                <span class="chip-lvl">92%</span>
+              </div>
+              <h3 class="chip-name">C / C++ &amp; Java</h3>
+              <p class="chip-context">Algoritma, struktur data &amp; asistensi lab</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="core">
+              <div class="chip-head">
+                <span class="chip-code">AI-09</span>
+                <span class="chip-lvl">88%</span>
+              </div>
+              <h3 class="chip-name">Python Programming</h3>
+              <p class="chip-context">Scripting, OOP &amp; logika data (Dicoding)</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="core">
+              <div class="chip-head">
+                <span class="chip-code">AI-10</span>
+                <span class="chip-lvl">86%</span>
+              </div>
+              <h3 class="chip-name">Machine Learning</h3>
+              <p class="chip-context">Supervised models &amp; Scikit-Learn (Dicoding)</p>
+              <div class="led-meter" data-level="8"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="core">
+              <div class="chip-head">
+                <span class="chip-code">AI-11</span>
+                <span class="chip-lvl">88%</span>
+              </div>
+              <h3 class="chip-name">Artificial Intelligence &amp; Gemini API</h3>
+              <p class="chip-context">Integrasi AI Advisor (LaptoWise) &amp; etika AI</p>
+              <div class="led-meter" data-level="9"></div>
+            </article>
+
+            <article class="chip-card" data-skill-cat="core">
+              <div class="chip-head">
+                <span class="chip-code">SEC-12</span>
+                <span class="chip-lvl">86%</span>
+              </div>
+              <h3 class="chip-name">Web Security &amp; Audit</h3>
+              <p class="chip-context">Broken Access Control &amp; ethical disclosure</p>
+              <div class="led-meter" data-level="8"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: PROJECTS CARTRIDGE BAY & DOWNLOADS ==================== -->
+      <section id="projects" class="os-window projects-window">
+        <div class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="win-box"></span>
+          </div>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <h2 class="window-title">CARTRIDGE_BAY // Proyek &amp; Unduhan</h2>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <span class="window-code">06 SLOTS</span>
+        </div>
+
+        <div class="window-body">
+          <!-- Projects Toolbar -->
+          <div class="projects-toolbar">
+            <div class="toolbar-left">
+              <button
+                type="button"
+                class="tactile-btn btn-sm btn-shell"
+                id="view-mode-deck"
+                aria-pressed="true"
+              >
+                Mode Cartridge
+              </button>
+              <button
+                type="button"
+                class="tactile-btn btn-sm btn-shell"
+                id="view-mode-grid"
+                aria-pressed="false"
+              >
+                Semua 6 Proyek
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <button
+                type="button"
+                class="tactile-btn btn-sm btn-cobalt"
+                id="open-download-center-btn"
+              >
+                Download Center
+              </button>
+              <div class="step-controls" id="deck-step-controls">
+                <button
+                  type="button"
+                  id="project-prev-btn"
+                  class="tactile-btn btn-sm btn-shell"
+                  aria-label="Proyek sebelumnya"
+                >
+                  ◀ Prev
+                </button>
+                <span class="slot-indicator" id="slot-indicator">01 / 06</span>
+                <button
+                  type="button"
+                  id="project-next-btn"
+                  class="tactile-btn btn-sm btn-shell"
+                  aria-label="Proyek berikutnya"
+                >
+                  Next ▶
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE A: Tactile Cartridge Rack + Active Monitor Bay -->
+          <div id="projects-deck-view">
+            <!-- 6 Selectable Game Cartridges -->
             <div
-              class="avatar-frame inspect-btn"
-              id="main-avatar-frame"
-              data-title="Rafly Ridho' Sukardi - Profile Avatar"
-              data-img="fotogweh/WIN_20260330_14_29_46_Pro.jpg"
-              data-desc="Potret resmi pengembang Rafly Ridho' Sukardi - Web Developer & Asisten Lab Informatika FT UNRAM."
-              data-meta="Character: Player 1 • Status: Online & Active"
-              title="Klik untuk inspect foto avatar"
-            >
-              <img
-                id="main-avatar-img"
-                src="fotogweh/WIN_20260330_14_29_46_Pro.jpg"
-                alt="Rafly Ridho' Sukardi"
-              />
-              <span class="avatar-inspect-badge">🔍 ZOOM</span>
-            </div>
+              class="cartridge-rack"
+              id="cartridge-rack"
+              role="tablist"
+              aria-label="Pilih cartridge proyek"
+            ></div>
 
-            <!-- Skin / Pose Selector -->
-            <div class="skin-select-box">
-              <span class="skin-select-label">🎮 GANTI POSE / SKIN:</span>
-              <div class="skin-thumbnails-row" id="avatar-pose-container">
-                <button
-                  type="button"
-                  class="skin-thumb-btn active"
-                  data-src="fotogweh/WIN_20260330_14_29_46_Pro.jpg"
-                  data-title="Formal Jacket & Glasses"
-                  title="Pose 1: Formal Jacket"
-                >
-                  <img src="fotogweh/WIN_20260330_14_29_46_Pro.jpg" alt="Pose 1" />
-                </button>
-                <button
-                  type="button"
-                  class="skin-thumb-btn"
-                  data-src="fotogweh/WIN_20251218_10_13_14_Pro.jpg"
-                  data-title="Peace Pose in Lab"
-                  title="Pose 2: Peace in Lab"
-                >
-                  <img src="fotogweh/WIN_20251218_10_13_14_Pro.jpg" alt="Pose 2" />
-                </button>
-                <button
-                  type="button"
-                  class="skin-thumb-btn"
-                  data-src="fotogweh/WIN_20260407_10_24_45_Pro.jpg"
-                  data-title="Asisten Batik Lab"
-                  title="Pose 3: Asisten Batik"
-                >
-                  <img src="fotogweh/WIN_20260407_10_24_45_Pro.jpg" alt="Pose 3" />
-                </button>
-                <button
-                  type="button"
-                  class="skin-thumb-btn"
-                  data-src="fotogweh/WIN_20260331_12_56_51_Pro.jpg"
-                  data-title="Thumbs Up Lab Squad"
-                  title="Pose 4: Lab Squad"
-                >
-                  <img src="fotogweh/WIN_20260331_12_56_51_Pro.jpg" alt="Pose 4" />
-                </button>
-                <button
-                  type="button"
-                  class="skin-thumb-btn"
-                  data-src="fotogweh/WIN_20260415_15_59_37_Pro.jpg"
-                  data-title="Casual Ready Thumbs Up"
-                  title="Pose 5: Casual Thumbs Up"
-                >
-                  <img src="fotogweh/WIN_20260415_15_59_37_Pro.jpg" alt="Pose 5" />
-                </button>
-                <button
-                  type="button"
-                  class="skin-thumb-btn"
-                  data-src="fotogweh/WIN_20260306_10_47_03_Pro.jpg"
-                  data-title="Deep Focus Thinking"
-                  title="Pose 6: Deep Focus"
-                >
-                  <img src="fotogweh/WIN_20260306_10_47_03_Pro.jpg" alt="Pose 6" />
-                </button>
-                <button
-                  type="button"
-                  class="skin-thumb-btn"
-                  data-src="fotogweh/WIN_20260302_11_32_31_Pro.jpg"
-                  data-title="Dev Sprint Mode"
-                  title="Pose 7: Dev Sprint"
-                >
-                  <img src="fotogweh/WIN_20260302_11_32_31_Pro.jpg" alt="Pose 7" />
-                </button>
-              </div>
-            </div>
-
-            <div class="avatar-meta">
-              <h3 class="avatar-title">Rafly Ridho' S.</h3>
-              <p class="avatar-role">INFORMATICS LAB ASST.</p>
-              <div class="avatar-status-list">
-                <div>AFFIL: <span>UNRAM</span></div>
-                <div>CLASS: <span>FULL-STACK</span></div>
-                <div>FOCUS: <span>WEB & AR</span></div>
-                <div>GUILD: <span>HMIF FT-UNRAM</span></div>
-              </div>
-            </div>
+            <!-- Active Inserted Cartridge Console Bay -->
+            <article class="active-bay" id="active-project-bay" aria-live="polite">
+              <!-- Populated dynamically from projects-data.js -->
+            </article>
           </div>
 
-          <!-- Dialogue / Story Card -->
-          <div class="about-dialogue-card pixel-corner-deco">
-            <div class="rpg-text-box">
-              <h3>◆ BIOGRAFI & FILOSOFI KODING</h3>
-              <p>
-                Saya adalah seorang <strong>Web Developer</strong> dengan fokus pada
-                pengembangan aplikasi yang efisien, scalable, dan user-friendly. 
-                Sebagai <strong>Asisten Praktikum Informatika di Universitas Mataram</strong>,
-                saya aktif mendampingi dan membimbing mahasiswa dalam eksplorasi
-                pemrograman web, algoritma, struktur data, dan sistem basis data.
-              </p>
-              <p>
-                Pendekatan saya menggabungkan logika komputasional yang presisi
-                dengan praktik industri terbaik untuk menghasilkan produk digital
-                yang fungsional, tangguh, dan bernilai guna tinggi.
-              </p>
-            </div>
-
-            <div class="rpg-stat-grid">
-              <div class="rpg-stat-item">
-                <div class="stat-title">ROLE FOCUS</div>
-                <div class="stat-val">FULL-STACK</div>
-              </div>
-              <div class="rpg-stat-item">
-                <div class="stat-title">AWARDS WON</div>
-                <div class="stat-val">2x JUARA INOVASI</div>
-              </div>
-              <div class="rpg-stat-item">
-                <div class="stat-title">TEACHING EXP</div>
-                <div class="stat-val">ALPRO & SISDIG</div>
-              </div>
-            </div>
+          <!-- MODE B: All 6 Projects Grid View (Quick Scan & Download) -->
+          <div id="projects-grid-view" class="projects-catalog-grid" hidden>
+            <!-- Populated dynamically from projects-data.js -->
           </div>
         </div>
       </section>
 
-      <!-- Skills Section -->
-      <section id="skills" class="pixel-section">
-        <div class="section-header-box">
-          <span class="section-tag">INVENTORY SKILLS</span>
-          <h2 class="section-title">ABILITY & TECH STACK</h2>
-          <span class="section-subinfo">SKILL TREE: MATCHED WITH REAL PROJECTS</span>
+      <!-- ==================== SECTION 5: ACHIEVEMENTS & EXPERIENCE ==================== -->
+      <section id="experience" class="os-window">
+        <div class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="win-box"></span>
+          </div>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <h2 class="window-title">ARCHIVE.DAT — Prestasi, Sertifikasi &amp; Pengalaman</h2>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <span class="window-code">14 RECORDS</span>
         </div>
 
-        <div class="skills-inventory-grid">
-          <!-- Skill Slot 1: Unity -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🕹️</span>
-              <span class="skill-level-badge">LVL 92</span>
-            </div>
-            <h3 class="skill-name">Unity 3D & Unity 6</h3>
-            <p class="skill-cat">AR & Game Engine (ASAK & KimiAR)</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 92%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 2: C# -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">⚡</span>
-              <span class="skill-level-badge">LVL 90</span>
-            </div>
-            <h3 class="skill-name">C# (.NET / Unity)</h3>
-            <p class="skill-cat">Game & AR Logic Scripting</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 90%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 3: Augmented Reality -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">👓</span>
-              <span class="skill-level-badge">LVL 92</span>
-            </div>
-            <h3 class="skill-name">Augmented Reality (AR)</h3>
-            <p class="skill-cat">Vuforia Engine & 3D Tracking</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 92%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 4: PHP & Laravel -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🐘</span>
-              <span class="skill-level-badge">LVL 88</span>
-            </div>
-            <h3 class="skill-name">PHP & Laravel</h3>
-            <p class="skill-cat">Backend Web & MVC (WMS PLN & Booking)</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 88%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 5: MySQL & Database -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🗄️</span>
-              <span class="skill-level-badge">LVL 88</span>
-            </div>
-            <h3 class="skill-name">MySQL & Database</h3>
-            <p class="skill-cat">Relational DB & Inventory Schema</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 88%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 6: HTML5, CSS3 & JS -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🌐</span>
-              <span class="skill-level-badge">LVL 94</span>
-            </div>
-            <h3 class="skill-name">HTML5 / CSS3 / JavaScript</h3>
-            <p class="skill-cat">Frontend & Interactive Web UI</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 94%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 7: C / C++ & Algoritma -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🧩</span>
-              <span class="skill-level-badge">LVL 92</span>
-            </div>
-            <h3 class="skill-name">C / C++ & Java</h3>
-            <p class="skill-cat">Data Structures & Lab Assistant</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 92%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 8: Web Security -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🔒</span>
-              <span class="skill-level-badge">LVL 86</span>
-            </div>
-            <h3 class="skill-name">Web Security & Audit</h3>
-            <p class="skill-cat">Broken Access Control & Pen Testing</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 86%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 9: Git & Android Deployment -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🐙</span>
-              <span class="skill-level-badge">LVL 90</span>
-            </div>
-            <h3 class="skill-name">Git & Android Build</h3>
-            <p class="skill-cat">Version Control & Mobile Deployment</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 90%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 10: Python -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🐍</span>
-              <span class="skill-level-badge">LVL 88</span>
-            </div>
-            <h3 class="skill-name">Python Programming</h3>
-            <p class="skill-cat">Scripting, OOP & Data Logic (Dicoding)</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 88%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 11: Machine Learning -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🤖</span>
-              <span class="skill-level-badge">LVL 86</span>
-            </div>
-            <h3 class="skill-name">Machine Learning</h3>
-            <p class="skill-cat">Supervised Models & Scikit-Learn (Dicoding)</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 86%;"></div></div>
-          </div>
-
-          <!-- Skill Slot 12: Artificial Intelligence -->
-          <div class="skill-slot">
-            <div class="skill-head">
-              <span class="skill-icon">🧠</span>
-              <span class="skill-level-badge">LVL 88</span>
-            </div>
-            <h3 class="skill-name">Artificial Intelligence (AI)</h3>
-            <p class="skill-cat">AI Fundamentals & GenAI Ethics (Dicoding)</p>
-            <div class="skill-meter"><div class="skill-meter-fill" style="width: 88%;"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects Section (Horizontal Showcase Layout) -->
-      <section id="projects" class="pixel-section projects-showcase-section">
-        <div class="section-header-box projects-header-flex">
-          <div class="header-titles">
-            <span class="section-tag">ARCADE STAGES</span>
-            <h2 class="section-title">SELECTED PROJECTS</h2>
-            <span class="section-subinfo">COMPLETED STAGES: 06 • HORIZONTAL SHOWCASE</span>
-          </div>
-
-          <!-- Carousel Controls -->
-          <div class="carousel-control-cluster">
-            <button id="project-prev-btn" class="pixel-btn pixel-btn-sm" aria-label="Project Sebelumnya" title="Scroll ke Kiri">
-              ◀ PREV
+        <div class="window-body">
+          <div class="filter-toolbar" role="tablist" aria-label="Filter arsip prestasi">
+            <button type="button" class="filter-pill active" data-quest-filter="all">
+              Semua (14)
             </button>
-            <div class="carousel-stage-pills" id="project-carousel-pills">
-              <button class="stage-pill active" data-index="0" type="button">01</button>
-              <button class="stage-pill" data-index="1" type="button">02</button>
-              <button class="stage-pill" data-index="2" type="button">03</button>
-              <button class="stage-pill" data-index="3" type="button">04</button>
-              <button class="stage-pill" data-index="4" type="button">05</button>
-              <button class="stage-pill" data-index="5" type="button">06</button>
-            </div>
-            <button id="project-next-btn" class="pixel-btn pixel-btn-sm" aria-label="Project Berikutnya" title="Scroll ke Kanan">
-              NEXT ▶
+            <button type="button" class="filter-pill" data-quest-filter="cert">
+              Sertifikasi Dicoding (3)
+            </button>
+            <button type="button" class="filter-pill" data-quest-filter="award">
+              Prestasi &amp; HKI (3)
+            </button>
+            <button type="button" class="filter-pill" data-quest-filter="lab">
+              Asisten &amp; Mentor (5)
+            </button>
+            <button type="button" class="filter-pill" data-quest-filter="industry">
+              Industri &amp; Security (3)
             </button>
           </div>
-        </div>
 
-        <!-- Horizontal Carousel Track Wrapper -->
-        <div class="projects-carousel-wrapper">
-          <div class="projects-carousel-track" id="projects-carousel-track">
-
-            <!-- Slide 1: WMS PLN -->
-            <article class="project-slide-card" data-stage="1" id="project-slide-1">
-              <!-- Left Column: Metadata -->
-              <div class="project-meta-col">
-                <div class="meta-field">
-                  <div class="meta-label">Project Title</div>
-                  <div class="meta-value meta-title">WMS PLN (Warehouse Management System)</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Year Accomplished</div>
-                  <div class="meta-value">2024 - 2025 (PKL)</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Position / Role</div>
-                  <div class="meta-value">Full-Stack Web Developer (PKL Squad)</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Tech Stack</div>
-                  <div class="meta-value meta-tags-wrap">
-                    <span class="project-tag">PHP / Laravel</span>
-                    <span class="project-tag">MySQL</span>
-                    <span class="project-tag">JavaScript</span>
-                    <span class="project-tag">Enterprise Web</span>
-                  </div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Publication Link</div>
-                  <div class="meta-value meta-actions-wrap">
-                    <p class="meta-sublink">PT PLN Indonesia Power UBP Jeranjang</p>
-                    <button
-                      class="pixel-btn pixel-btn-sm inspect-btn"
-                      data-title="WMS PLN (Warehouse Management System)"
-                      data-img="assets/wms-pln.png"
-                      data-desc="Aplikasi manajemen pergudangan komprehensif untuk mendukung efisiensi alur keluar-masuk barang, pencatatan stock opname, dan laporan audit logistik PLN. Dikembangkan saat Praktik Kerja Lapangan (PKL) di PT PLN Indonesia Power UBP Jeranjang menggunakan stack PHP/Laravel, MySQL, dan JavaScript."
-                      data-meta="Tech Stack: PHP, Laravel, MySQL, JavaScript • Status: Deployed (PT PLN Indonesia Power UBP Jeranjang)"
-                    >
-                      🔍 INSPECT DATA
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right Column: Description & Visuals -->
-              <div class="project-main-col">
-                <div class="project-desc-header">
-                  <div class="desc-content-box">
-                    <div class="meta-label">Project Description</div>
-                    <p class="project-desc-paragraph">
-                      Aplikasi manajemen pergudangan komprehensif untuk mendukung efisiensi alur keluar-masuk barang, pencatatan stock opname, dan laporan audit logistik PLN. Dikembangkan saat Praktik Kerja Lapangan (PKL) di PT PLN Indonesia Power UBP Jeranjang menggunakan stack PHP/Laravel, MySQL, dan JavaScript.
-                    </p>
-                  </div>
-                  <div class="project-counter-box">
-                    <span class="counter-text">Project 1 of 6</span>
-                  </div>
-                </div>
-
-                <div class="project-visual-frame">
-                  <div
-                    class="visual-main-box inspect-btn"
-                    data-title="WMS PLN - Dashboard Utama"
-                    data-img="assets/wms-pln.png"
-                    data-desc="Tampilan antarmuka dashboard pengelolaan inventaris pergudangan logistik PT PLN Indonesia Power UBP Jeranjang."
-                    data-meta="Tech Stack: PHP, Laravel, MySQL, JavaScript • Status: Deployed"
-                    title="Klik untuk memperbesar tampilan"
-                  >
-                    <img src="assets/wms-pln.png" alt="WMS PLN Screenshot" class="visual-main-img" />
-                    <span class="visual-hover-hint">🔍 PERBESAR TAMPILAN</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 2: ASAK (Aksara Sasak AR) -->
-            <article class="project-slide-card" data-stage="2" id="project-slide-2">
-              <div class="project-meta-col">
-                <div class="meta-field">
-                  <div class="meta-label">Project Title</div>
-                  <div class="meta-value meta-title">ASAK (Aksara Sasak Augmented Reality)</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Year Accomplished</div>
-                  <div class="meta-value">2025</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Position / Role</div>
-                  <div class="meta-value">Lead AR Developer & Unity Programmer</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Tech Stack</div>
-                  <div class="meta-value meta-tags-wrap">
-                    <span class="project-tag">Unity 3D</span>
-                    <span class="project-tag">C#</span>
-                    <span class="project-tag">Vuforia AR</span>
-                    <span class="project-tag">Android SDK</span>
-                  </div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Publication Link</div>
-                  <div class="meta-value meta-actions-wrap">
-                    <p class="meta-sublink">HKI Kemenkumham: 000788321 • Juara Inovasi Daerah</p>
-                    <button
-                      class="pixel-btn pixel-btn-sm inspect-btn"
-                      data-title="ASAK - Media Aksara Sasak AR"
-                      data-img="assets/asak.png"
-                      data-desc="Inovasi pembelajaran interaktif berbasis AR untuk mempermudah generasi muda mengenal, menulis, dan melestarikan Aksara Sasak. Meraih Juara II Inovasi Daerah Kota Mataram 2025 dan Juara BudayaGo! 2025. Terdaftar resmi HKI Kemenkumham RI."
-                      data-meta="Tech Stack: Unity 3D, C#, Vuforia AR, Android SDK • Status: Terdaftar HKI"
-                    >
-                      🔍 INSPECT DATA
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-main-col">
-                <div class="project-desc-header">
-                  <div class="desc-content-box">
-                    <div class="meta-label">Project Description</div>
-                    <p class="project-desc-paragraph">
-                      Media Edukasi dan Pelestarian Aksara Tradisional Sasak berbasis teknologi Augmented Reality (AR) yang interaktif bagi pelajar dan masyarakat. Meraih Juara II Inovasi Daerah Kota Mataram 2025 dan Juara BudayaGo! 2025. Terdaftar resmi HKI Kemenkumham RI.
-                    </p>
-                  </div>
-                  <div class="project-counter-box">
-                    <span class="counter-text">Project 2 of 6</span>
-                  </div>
-                </div>
-
-                <div class="project-visual-frame">
-                  <div
-                    class="visual-main-box inspect-btn"
-                    data-title="ASAK - 3D Augmented Reality Interface"
-                    data-img="assets/asak.png"
-                    data-desc="Tampilan visual dan pelacakan 3D Augmented Reality aplikasi ASAK pada perangkat mobile Android."
-                    data-meta="Engine: Unity 3D & Vuforia AR Engine • Status: Terdaftar HKI"
-                    title="Klik untuk memperbesar tampilan"
-                  >
-                    <img src="assets/asak.png" alt="ASAK AR Screen" class="visual-main-img" />
-                    <span class="visual-hover-hint">🔍 PERBESAR TAMPILAN</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 3: RESERVASI KAMPUS -->
-            <article class="project-slide-card" data-stage="3" id="project-slide-3">
-              <div class="project-meta-col">
-                <div class="meta-field">
-                  <div class="meta-label">Project Title</div>
-                  <div class="meta-value meta-title">Reservasi Fasilitas Kampus FT-UNRAM</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Year Accomplished</div>
-                  <div class="meta-value">2024</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Position / Role</div>
-                  <div class="meta-value">Backend & Full-Stack Developer</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Tech Stack</div>
-                  <div class="meta-value meta-tags-wrap">
-                    <span class="project-tag">PHP / Laravel</span>
-                    <span class="project-tag">MySQL</span>
-                    <span class="project-tag">HTML5 / CSS3</span>
-                    <span class="project-tag">Booking Engine</span>
-                  </div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Publication Link</div>
-                  <div class="meta-value meta-actions-wrap">
-                    <p class="meta-sublink">Fakultas Teknik Universitas Mataram</p>
-                    <button
-                      class="pixel-btn pixel-btn-sm inspect-btn"
-                      data-title="Sistem Reservasi Fasilitas Kampus"
-                      data-img="assets/reservasikampus.png"
-                      data-desc="Platform digital untuk mengelola pemesanan ruang kuliah, laboratorium, dan aula kampus secara transparan dan real-time dengan validasi status langsung."
-                      data-meta="Tech Stack: PHP, Laravel, MySQL, HTML5/CSS3, JavaScript • Status: Implemented"
-                    >
-                      🔍 INSPECT DATA
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-main-col">
-                <div class="project-desc-header">
-                  <div class="desc-content-box">
-                    <div class="meta-label">Project Description</div>
-                    <p class="project-desc-paragraph">
-                      Sistem informasi manajemen peminjaman ruangan dan fasilitas kampus secara real-time untuk mencegah konflik jadwal perkuliahan, praktikum laboratorium, dan kegiatan ormawa dengan alur verifikasi birokrasi digital transparan.
-                    </p>
-                  </div>
-                  <div class="project-counter-box">
-                    <span class="counter-text">Project 3 of 6</span>
-                  </div>
-                </div>
-
-                <div class="project-visual-frame">
-                  <div
-                    class="visual-main-box inspect-btn"
-                    data-title="Sistem Reservasi Fasilitas Kampus"
-                    data-img="assets/reservasikampus.png"
-                    data-desc="Platform digital reservasi ruangan kuliah dan aula kampus FT-UNRAM."
-                    data-meta="Tech Stack: PHP, Laravel, MySQL, JavaScript"
-                    title="Klik untuk memperbesar tampilan"
-                  >
-                    <img src="assets/reservasikampus.png" alt="Reservasi Kampus Interface" class="visual-main-img" />
-                    <span class="visual-hover-hint">🔍 PERBESAR TAMPILAN</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 4: KimiAR -->
-            <article class="project-slide-card" data-stage="4" id="project-slide-4">
-              <div class="project-meta-col">
-                <div class="meta-field">
-                  <div class="meta-label">Project Title</div>
-                  <div class="meta-value meta-title">KimiAR — Media Edukasi Kimia AR</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Year Accomplished</div>
-                  <div class="meta-value">2025</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Position / Role</div>
-                  <div class="meta-value">AR & Game Logic Developer (Unity 6.4)</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Tech Stack</div>
-                  <div class="meta-value meta-tags-wrap">
-                    <span class="project-tag">Unity 6.4</span>
-                    <span class="project-tag">C#</span>
-                    <span class="project-tag">Augmented Reality</span>
-                    <span class="project-tag">Android APK</span>
-                  </div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Publication Link</div>
-                  <div class="meta-value meta-actions-wrap">
-                    <p class="meta-sublink">Android Build Release (APK)</p>
-                    <button
-                      class="pixel-btn pixel-btn-sm inspect-btn"
-                      data-title="KimiAR - Media Pembelajaran Kimia AR"
-                      data-img="assets/kimiar.png"
-                      data-desc="Aplikasi mobile berbasis Augmented Reality untuk memvisualisasikan struktur molekul dan reaksi kimia secara interaktif 3D. Dibangun menggunakan Unity 6.4 dengan fitur Mulai Permainan, Panduan, dan konten edukasi kimia yang gamified."
-                      data-meta="Tech Stack: Unity 6.4, C#, Vuforia AR Engine, Android APK • Status: Completed"
-                    >
-                      🔍 INSPECT DATA
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-main-col">
-                <div class="project-desc-header">
-                  <div class="desc-content-box">
-                    <div class="meta-label">Project Description</div>
-                    <p class="project-desc-paragraph">
-                      Media Pembelajaran Kimia berbasis Augmented Reality (AR) yang interaktif dan menyenangkan. Dibangun dengan Unity 6.4 untuk platform Android dengan fitur Mulai Permainan, Panduan, dan visualisasi molekul interaktif 3D.
-                    </p>
-                  </div>
-                  <div class="project-counter-box">
-                    <span class="counter-text">Project 4 of 6</span>
-                  </div>
-                </div>
-
-                <div class="project-visual-frame">
-                  <div
-                    class="visual-main-box inspect-btn"
-                    data-title="KimiAR - Unity 6 Workspace & Interface"
-                    data-img="assets/kimiar.png"
-                    data-desc="Tampilan environment pengembangan Unity 6.4 dan UI aplikasi KimiAR untuk Android."
-                    data-meta="Tech Stack: Unity 6.4, C#, Vuforia AR"
-                    title="Klik untuk memperbesar tampilan"
-                  >
-                    <img src="assets/kimiar.png" alt="KimiAR Project Screen" class="visual-main-img" />
-                    <span class="visual-hover-hint">🔍 PERBESAR TAMPILAN</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 5: Nongki Mataram -->
-            <article class="project-slide-card" data-stage="5" id="project-slide-5">
-              <div class="project-meta-col">
-                <div class="meta-field">
-                  <div class="meta-label">Project Title</div>
-                  <div class="meta-value meta-title">Nongki Mataram — Kuliner & Spot Nugas</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Year Accomplished</div>
-                  <div class="meta-value">2026</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Position / Role</div>
-                  <div class="meta-value">Frontend & Next.js Developer</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Tech Stack</div>
-                  <div class="meta-value meta-tags-wrap">
-                    <span class="project-tag">Web App</span>
-                    <span class="project-tag">Next.js / React</span>
-                    <span class="project-tag">Vercel</span>
-                    <span class="project-tag">Tailwind CSS</span>
-                    <span class="project-tag">Directory Engine</span>
-                  </div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Publication Link</div>
-                  <div class="meta-value meta-actions-wrap">
-                    <a
-                      href="https://nongki-mataram.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="meta-sublink meta-link-glow"
-                    >
-                      https://nongki-mataram.vercel.app ↗
-                    </a>
-                    <div class="btn-group-row">
-                      <button
-                        class="pixel-btn pixel-btn-sm inspect-btn"
-                        data-title="Nongki Mataram - Platform Rekomendasi Nongki & Kuliner Mahasiswa"
-                        data-img="assets/nongki-mataram.png"
-                        data-desc="Platform web rekomendasi kuliner dan tempat nongkrong no. 1 di Mataram, Lombok. Mempermudah mahasiswa & anak kos menemukan tempat makan enak, cafe aesthetic untuk nugas dengan banyak colokan & WiFi cepat, filter kawasan, peta lokasi, serta kategori hemat."
-                        data-meta="Tech Stack: Next.js, React, Tailwind CSS, Vercel • Status: Live Production"
-                        data-link="https://nongki-mataram.vercel.app"
-                      >
-                        🔍 INSPECT DATA
-                      </button>
-                      <a
-                        href="https://nongki-mataram.vercel.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="pixel-btn pixel-btn-sm pixel-btn-green"
-                        aria-label="Kunjungi Web Nongki Mataram"
-                      >
-                        🚀 LIVE DEMO
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-main-col">
-                <div class="project-desc-header">
-                  <div class="desc-content-box">
-                    <div class="meta-label">Project Description</div>
-                    <p class="project-desc-paragraph">
-                      Platform direktori kuliner & kurasi spot nongkrong/cafe nugas aesthetic, WiFi kencang, dan ramah kantong mahasiswa di Kota Mataram, Lombok. Mempermudah mahasiswa & anak kos menemukan tempat makan enak dan filter fasilitas lengkap.
-                    </p>
-                  </div>
-                  <div class="project-counter-box">
-                    <span class="counter-text">Project 5 of 6</span>
-                  </div>
-                </div>
-
-                <div class="project-visual-frame">
-                  <div
-                    class="visual-main-box inspect-btn"
-                    data-title="Nongki Mataram - Web Platform"
-                    data-img="assets/nongki-mataram.png"
-                    data-desc="Tampilan beranda utama platform direktori kuliner Nongki Mataram."
-                    data-meta="Tech Stack: Next.js, React, Tailwind CSS, Vercel"
-                    data-link="https://nongki-mataram.vercel.app"
-                    title="Klik untuk memperbesar tampilan"
-                  >
-                    <img src="assets/nongki-mataram.png" alt="Nongki Mataram Homepage" class="visual-main-img" />
-                    <span class="visual-hover-hint">🔍 PERBESAR TAMPILAN</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 6: LaptoWise -->
-            <article class="project-slide-card" data-stage="6" id="project-slide-6">
-              <div class="project-meta-col">
-                <div class="meta-field">
-                  <div class="meta-label">Project Title</div>
-                  <div class="meta-value meta-title">LaptoWise — AI-Powered Laptop & TCO Advisor</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Year Accomplished</div>
-                  <div class="meta-value">2026</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Position / Role</div>
-                  <div class="meta-value">Full-Stack Developer & AI Integrator</div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Tech Stack</div>
-                  <div class="meta-value meta-tags-wrap">
-                    <span class="project-tag">Web App</span>
-                    <span class="project-tag">Next.js 16</span>
-                    <span class="project-tag">Gemini API</span>
-                    <span class="project-tag">TypeScript</span>
-                    <span class="project-tag">Tailwind CSS</span>
-                    <span class="project-tag">Supabase</span>
-                    <span class="project-tag">Vercel</span>
-                  </div>
-                </div>
-
-                <div class="meta-field">
-                  <div class="meta-label">Publication Link</div>
-                  <div class="meta-value meta-actions-wrap">
-                    <a
-                      href="https://laptopwise01.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="meta-sublink meta-link-glow"
-                    >
-                      https://laptopwise01.vercel.app/ ↗
-                    </a>
-                    <div class="btn-group-row">
-                      <button
-                        class="pixel-btn pixel-btn-sm inspect-btn"
-                        data-title="LaptoWise — AI-Powered Laptop Recommendation & TCO Advisor"
-                        data-img="assets/laptopwise.png"
-                        data-desc="Platform web cerdas independen tanpa sponsor merek berbasis Next.js untuk memilih laptop berdasarkan data spesifikasi riil dan kalkulasi Total Cost of Ownership (TCO 2–5 tahun mencakup biaya pasta termal, servis kipas, baterai, & nilai sisa depresiasi). Terintegrasi penuh dengan Google Gemini API (AI Advisor) untuk konsultasi interaktif serta kalkulator jadwal perawatan hardware."
-                        data-meta="Tech Stack: Next.js 16, React 19, TypeScript, Google Gemini API, Supabase, Tailwind CSS, Vercel • Status: Live Production"
-                        data-link="https://laptopwise01.vercel.app/"
-                      >
-                        🔍 INSPECT DATA
-                      </button>
-                      <a
-                        href="https://laptopwise01.vercel.app/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="pixel-btn pixel-btn-sm pixel-btn-green"
-                        aria-label="Kunjungi Web LaptoWise (Live Demo)"
-                      >
-                        🚀 LIVE DEMO
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-main-col">
-                <div class="project-desc-header">
-                  <div class="desc-content-box">
-                    <div class="meta-label">Project Description</div>
-                    <p class="project-desc-paragraph">
-                      Sistem rekomendasi laptop independen tanpa sponsor merek berbasis Next.js dengan integrasi Google Gemini API, kalkulasi Total Cost of Ownership (TCO 2–5 tahun), analisis algoritma deterministik 5 dimensi hardware (0–100% skor normalisasi), dan estimasi biaya servis berkala.
-                    </p>
-                  </div>
-                  <div class="project-counter-box">
-                    <span class="counter-text">Project 6 of 6</span>
-                  </div>
-                </div>
-
-                <div class="project-visual-frame">
-                  <div
-                    class="visual-main-box inspect-btn"
-                    data-title="LaptoWise — Hardware & TCO Advisor"
-                    data-img="assets/laptopwise.png"
-                    data-desc="Tampilan beranda utama platform LaptoWise: Hardware & TCO Advisor dengan integrasi AI Advisor Google Gemini API."
-                    data-meta="Tech Stack: Next.js 16, React 19, TypeScript, Gemini API, Supabase, Tailwind CSS, Vercel"
-                    data-link="https://laptopwise01.vercel.app/"
-                    title="Klik untuk memperbesar tampilan"
-                  >
-                    <img src="assets/laptopwise.png" alt="LaptoWise Interface" class="visual-main-img" />
-                    <span class="visual-hover-hint">🔍 PERBESAR TAMPILAN</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- Experience & Achievements Section (NO DOWNLOADS) -->
-      <section id="experience" class="pixel-section">
-        <div class="section-header-box">
-          <span class="section-tag">QUEST LOG</span>
-          <h2 class="section-title">ACHIEVEMENTS & EXPERIENCE</h2>
-          <span class="section-subinfo">COMPLETED QUESTS: 14 • CLICK TO INSPECT</span>
-        </div>
-
-        <div class="quest-log-grid">
-          <!-- Quest 1: Sertifikasi Dicoding - Belajar Machine Learning untuk Pemula -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Sertifikasi Dicoding: Belajar Machine Learning untuk Pemula"
-            data-img="assets/ml_dcoding.png"
-            data-desc="Sertifikat kompetensi kelulusan kelas Machine Learning Dicoding Indonesia (ID: 4EXGJ5201XRL). Menguasai dasar-dasar Machine Learning, Supervised & Unsupervised Learning, evaluasi model, dan implementasi workflow ML menggunakan Python & Scikit-Learn."
-            data-meta="Waktu: 02 September 2026 • Kredensial: 4EXGJ5201XRL • Penyelenggara: Dicoding Indonesia"
-            data-link="https://www.dicoding.com/certificates/4EXGJ5201XRL"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">02 SEP 2026</span>
-                <span class="quest-type-tag">🤖 DICODING CERTIFIED</span>
-              </div>
-              <h3 class="quest-title">Sertifikasi Belajar Machine Learning untuk Pemula</h3>
-              <p class="quest-desc">
-                Sertifikasi kompetensi Machine Learning dari Dicoding Academy (ID: 4EXGJ5201XRL) meliputi workflow ML, supervised algorithms, & model evaluation.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/ml_dcoding.png" alt="Sertifikat Machine Learning Dicoding" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <div class="quest-btn-row">
-                <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                  PREVIEW SERTIFIKAT
-                </button>
-                <a
-                  href="https://www.dicoding.com/certificates/4EXGJ5201XRL"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="pixel-btn pixel-btn-sm pixel-btn-green quest-direct-link"
-                  onclick="event.stopPropagation();"
-                  title="Buka Kredensial Dicoding"
-                >
-                  🎓 VERIFIKASI
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quest 2: Sertifikasi Dicoding - Memulai Pemrograman dengan Python -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Sertifikasi Dicoding: Memulai Pemrograman dengan Python"
-            data-img="assets/py_dcoding.png"
-            data-desc="Sertifikat kompetensi kelulusan kelas Python Dicoding Indonesia (ID: 07Z6QR6NMZQR). Mempelajari dasar sintaksis Python, struktur data (List, Tuple, Set, Dict), control flow, fungsi, modularitas, dan Object-Oriented Programming (OOP) dasar."
-            data-meta="Waktu: 02 September 2026 • Kredensial: 07Z6QR6NMZQR • Penyelenggara: Dicoding Indonesia"
-            data-link="https://www.dicoding.com/certificates/07Z6QR6NMZQR"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">02 SEP 2026</span>
-                <span class="quest-type-tag">🐍 DICODING CERTIFIED</span>
-              </div>
-              <h3 class="quest-title">Sertifikasi Memulai Pemrograman dengan Python</h3>
-              <p class="quest-desc">
-                Sertifikasi kompetensi Pemrograman Python dari Dicoding Academy (ID: 07Z6QR6NMZQR) untuk logika data, OOP, & scripting automation.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/py_dcoding.png" alt="Sertifikat Python Dicoding" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <div class="quest-btn-row">
-                <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                  PREVIEW SERTIFIKAT
-                </button>
-                <a
-                  href="https://www.dicoding.com/certificates/07Z6QR6NMZQR"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="pixel-btn pixel-btn-sm pixel-btn-green quest-direct-link"
-                  onclick="event.stopPropagation();"
-                  title="Buka Kredensial Dicoding"
-                >
-                  🎓 VERIFIKASI
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quest 3: Sertifikasi Dicoding - Belajar Dasar AI -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Sertifikasi Dicoding: Belajar Dasar AI (Artificial Intelligence)"
-            data-img="assets/ai_dcoding.png"
-            data-desc="Sertifikat kompetensi kelulusan kelas Artificial Intelligence Dicoding Indonesia (ID: 07Z6Q5232ZQR). Memahami fondasi kecerdasan buatan, Machine Learning & Deep Learning overview, Generative AI, natural language processing, computer vision, serta etika dalam AI."
-            data-meta="Waktu: 28 Agustus 2026 • Kredensial: 07Z6Q5232ZQR • Penyelenggara: Dicoding Indonesia"
-            data-link="https://www.dicoding.com/certificates/07Z6Q5232ZQR"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">28 AGT 2026</span>
-                <span class="quest-type-tag">🧠 DICODING CERTIFIED</span>
-              </div>
-              <h3 class="quest-title">Sertifikasi Belajar Dasar AI (Artificial Intelligence)</h3>
-              <p class="quest-desc">
-                Sertifikasi kelulusan AI dari Dicoding Academy (ID: 07Z6Q5232ZQR) memahami konsep dasar Artificial Intelligence, GenAI, & etika AI.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/ai_dcoding.png" alt="Sertifikat AI Dicoding" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <div class="quest-btn-row">
-                <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                  PREVIEW SERTIFIKAT
-                </button>
-                <a
-                  href="https://www.dicoding.com/certificates/07Z6Q5232ZQR"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="pixel-btn pixel-btn-sm pixel-btn-green quest-direct-link"
-                  onclick="event.stopPropagation();"
-                  title="Buka Kredensial Dicoding"
-                >
-                  🎓 VERIFIKASI
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quest 4: PKL PT PLN Indonesia Power -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Praktik Kerja Lapangan (PKL) - PT PLN Indonesia Power UBP Jeranjang"
-            data-img="assets/sertifPLN.png"
-            data-desc="Sertifikat Praktik Kerja Lapangan (PKL) atas penyelesaian magang industri di PT PLN Indonesia Power UBP Jeranjang (Periode 13 Februari - 11 April 2026) dengan hasil Cukup Memuaskan, mencakup perancangan dan implementasi Warehouse Management System (WMS PLN) untuk digitalisasi manajemen logistik pergudangan."
-            data-meta="Waktu: 13 Feb - 11 Apr 2026 • Institusi: PT PLN Indonesia Power UBP Jeranjang • Nilai: Memuaskan"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">FEB - APR 2026</span>
-                <span class="quest-type-tag">⚡ PLN INDONESIA POWER</span>
-              </div>
-              <h3 class="quest-title">PKL di PT PLN Indonesia Power UBP Jeranjang</h3>
-              <p class="quest-desc">
-                Menyelesaikan Praktik Kerja Lapangan di PT PLN Indonesia Power UBP Jeranjang serta membangun Warehouse Management System (WMS PLN).
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/sertifPLN.png" alt="Sertifikat PKL PLN Indonesia Power" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 5: Juara II Lomba Inovasi Mataram 2025 -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Juara II Lomba Inovasi Daerah Mataram 2025"
-            data-img="assets/SERTIFIKAT 3.jpg"
-            data-desc="Inovasi ASAK (Media Pembelajaran Aksara Sasak Berbasis Augmented Reality) dalam Kategori Inovasi Daerah Urusan Lainnya pada peringatan HUT Kota Mataram ke-32."
-            data-meta="Waktu: Agustus 2025 • Penyelenggara: Bapperida Kota Mataram"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">AGUSTUS 2025</span>
-                <span class="quest-type-tag">🏆 2ND PLACE</span>
-              </div>
-              <h3 class="quest-title">Juara II Lomba Inovasi Daerah Mataram 2025</h3>
-              <p class="quest-desc">
-                Inovasi ASAK (Media Pembelajaran Aksara Sasak Berbasis Augmented Reality) pada HUT Kota Mataram ke-32.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/SERTIFIKAT 3.jpg" alt="Sertifikat Inovasi Mataram" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 6: Juara Bersama BudayaGo! 2025 -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Juara Bersama BudayaGo! Kompetisi Inovasi Digital 2025"
-            data-img="assets/SERTIFIKAT JUARA BERSAMA - ASAK.jpg"
-            data-desc="Kompetisi Inovasi Digital Budaya Indonesia untuk karya inovasi ASAK bersama tim: Muhammad Rendi Maulana, Muh. Rizky Destiawansyah, Aliya Rahmawati, dan Ikrima Fina Hayati."
-            data-meta="Waktu: Desember 2025 • Tingkat: Nasional / Mahasiswa"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">DESEMBER 2025</span>
-                <span class="quest-type-tag">🥇 WINNER</span>
-              </div>
-              <h3 class="quest-title">Juara Bersama BudayaGo! Inovasi Digital 2025</h3>
-              <p class="quest-desc">
-                Kompetisi Inovasi Digital Budaya Indonesia untuk ASAK kategori Pelajar / Mahasiswa.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/SERTIFIKAT JUARA BERSAMA - ASAK.jpg" alt="Sertifikat BudayaGo" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 7: Mentor Kelompok Belajar Alpro -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Mentor Kelompok Belajar Algoritma & Pemrograman"
-            data-img="assets/Sertifikat mentor Kelompok Belajar Ridho Alpro.jpg"
-            data-desc="Pengakuan dan apresiasi sebagai Mentor Kelompok Belajar untuk mata kuliah Algoritma dan Pemrograman oleh Himpunan Mahasiswa Informatika (HMIF) FT-UNRAM."
-            data-meta="Waktu: Juni 2025 • Afiliasi: HMIF FT-UNRAM"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">JUNI 2025</span>
-                <span class="quest-type-tag">🎓 MENTOR</span>
-              </div>
-              <h3 class="quest-title">Mentor Kelompok Belajar Alpro</h3>
-              <p class="quest-desc">
-                Membimbing mahasiswa dalam pendalaman logika pemrograman dan struktur algoritma di HMIF FT-UNRAM.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/Sertifikat mentor Kelompok Belajar Ridho Alpro.jpg" alt="Sertifikat Mentor" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 8: Programmer WINT 2025 -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Programmer - WINT 2025: Young Entrepreneur"
-            data-img="assets/Rafly Ridho_ Sukardi.png"
-            data-desc="Dedikasi, kreativitas, dan komitmen dalam pengembangan pemrograman pada program WINT 2025 Young Entrepreneur oleh S-Cube Center UNRAM & Seoul National University GRC."
-            data-meta="Waktu: Mei - Juli 2025 • Kategori: Programming & Entrepreneurship"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">MEI - JULI 2025</span>
-                <span class="quest-type-tag">💻 PROGRAMMER</span>
-              </div>
-              <h3 class="quest-title">Programmer - WINT 2025 Young Entrepreneur</h3>
-              <p class="quest-desc">
-                Pengembangan perangkat lunak dengan pendekatan problem solving dan inovasi teknis unggul.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/Rafly Ridho_ Sukardi.png" alt="Sertifikat Programmer WINT" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 9: Asisten Praktikum Alpro Genap 2024-2025 -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Asisten Praktikum Algoritma & Pemrograman Genap 2024-2025"
-            data-img="assets/Rafly Ridho_ Sukardi_Sertifikat Asisten Alpro Genap 2024-2025.jpg"
-            data-desc="Sertifikat penghargaan atas dedikasi dan kerjasama sebagai Asisten Praktikum Mata Kuliah Algoritma dan Pemrograman Semester Genap 2024-2025 di Prodi Teknik Informatika Universitas Mataram."
-            data-meta="Waktu: Semester Genap 2024-2025 • Universitas Mataram"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">GENAP 2024-2025</span>
-                <span class="quest-type-tag">🛡️ ASISTEN LAB</span>
-              </div>
-              <h3 class="quest-title">Asisten Praktikum Algoritma & Pemrograman</h3>
-              <p class="quest-desc">
-                Pendampingan praktikum lab, modul pemrograman, dan evaluasi tugas pemrograman mahasiswa.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/Rafly Ridho_ Sukardi_Sertifikat Asisten Alpro Genap 2024-2025.jpg" alt="Sertifikat Asisten Alpro" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 10: Asisten Praktikum Sisdig Ganjil 2024/2025 -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Asisten Praktikum Sistem Digital Ganjil 2024/2025"
-            data-img="assets/Rafly Ridho_ Sukardi_SertifikatSisdig_semester_Ganjil_2024_2025.jpg"
-            data-desc="Penghargaan atas partisipasi dan kontribusi aktif sebagai Asisten Praktikum Sistem Digital Semester Ganjil 2024/2025 Fakultas Teknik Universitas Mataram."
-            data-meta="Waktu: Semester Ganjil 2024/2025 • Universitas Mataram"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">GANJIL 2024/2025</span>
-                <span class="quest-type-tag">⚡ ASISTEN LAB</span>
-              </div>
-              <h3 class="quest-title">Asisten Praktikum Sistem Digital</h3>
-              <p class="quest-desc">
-                Membimbing praktikum rangkaian gerbang logika, rangkaian kombinasional, dan arsitektur sistem digital.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/Rafly Ridho_ Sukardi_SertifikatSisdig_semester_Ganjil_2024_2025.jpg" alt="Sertifikat Asisten Sisdig" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 11: HKI (Hak Kekayaan Intelektual) ASAK -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Sertifikat Hak Kekayaan Intelektual (HKI) - ASAK"
-            data-img="assets/hki.png"
-            data-desc="Pencatatan resmi Hak Kekayaan Intelektual (HKI) atas karya inovasi ASAK (Media Pembelajaran Aksara Sasak Berbasis Augmented Reality) oleh Kementerian Hukum dan HAM RI."
-            data-meta="Kategori: Hak Cipta / Intellectual Property • Status: Terdaftar Resmi"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">2025</span>
-                <span class="quest-type-tag">📜 HKI / HAK CIPTA</span>
-              </div>
-              <h3 class="quest-title">Hak Kekayaan Intelektual (HKI) ASAK</h3>
-              <p class="quest-desc">
-                Pencatatan resmi HKI atas inovasi ASAK (Aksara Sasak AR) oleh Kemenkumham RI.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/hki.png" alt="Sertifikat HKI ASAK" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 12: Asisten Praktikum Algoritma & Struktur Data Ganjil 2025-2026 -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Asisten Praktikum Algoritma & Struktur Data Ganjil 2025-2026"
-            data-img="assets/Sertifikat Algodat Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg"
-            data-desc="Sertifikat penghargaan atas dedikasi dan kontribusi sebagai Asisten Praktikum Algoritma dan Struktur Data Semester Ganjil 2025-2026 di Program Studi Teknik Informatika Universitas Mataram."
-            data-meta="Waktu: Semester Ganjil 2025-2026 • Universitas Mataram"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">GANJIL 2025-2026</span>
-                <span class="quest-type-tag">🛡️ ASISTEN LAB</span>
-              </div>
-              <h3 class="quest-title">Asisten Praktikum Algodat</h3>
-              <p class="quest-desc">
-                Pendampingan praktikum dan evaluasi mahasiswa dalam pendalaman algoritma, struktur data, dan kompleksitas.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/Sertifikat Algodat Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg" alt="Sertifikat Asisten Algodat" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 13: Asisten Praktikum Jaringan Komputer Ganjil 2025-2026 -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Asisten Praktikum Jaringan Komputer Ganjil 2025-2026"
-            data-img="assets/Sertifikat Asisten Jarkom Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg"
-            data-desc="Sertifikat penghargaan atas dedikasi dan kontribusi sebagai Asisten Praktikum Jaringan Komputer Semester Ganjil 2025-2026 di Program Studi Teknik Informatika Universitas Mataram."
-            data-meta="Waktu: Semester Ganjil 2025-2026 • Universitas Mataram"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">GANJIL 2025-2026</span>
-                <span class="quest-type-tag">🌐 ASISTEN LAB</span>
-              </div>
-              <h3 class="quest-title">Asisten Praktikum Jaringan Komputer</h3>
-              <p class="quest-desc">
-                Membimbing praktikum konfigurasi jaringan, routing, switching, dan topologi jaringan komputer.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/Sertifikat Asisten Jarkom Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg" alt="Sertifikat Asisten Jarkom" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-
-          <!-- Quest 14: Cyber Security Certificate -->
-          <div
-            class="quest-item-card inspect-btn"
-            data-title="Apresiasi Penemuan Celah Keamanan (Broken Access Control) - UNRAM"
-            data-img="assets/cysec_page-0001.jpg"
-            data-desc="Penghargaan dan apresiasi resmi atas kontribusi etis dalam penemuan serta pelaporan celah keamanan (vulnerability disclosure) jenis Broken Access Control pada sistem website Universitas Mataram guna memperkuat postur keamanan informasi dan proteksi data institusi."
-            data-meta="Kategori: Vulnerability Disclosure & Security Research • Institusi: Universitas Mataram"
-          >
-            <div>
-              <div class="quest-badge-row">
-                <span class="quest-date">2025</span>
-                <span class="quest-type-tag">🔒 SECURITY APPRECIATION</span>
-              </div>
-              <h3 class="quest-title">Penemuan Celah Keamanan (Broken Access Control) UNRAM</h3>
-              <p class="quest-desc">
-                Apresiasi atas penemuan dan pelaporan etis celah keamanan jenis Broken Access Control pada website Universitas Mataram.
-              </p>
-            </div>
-            <div>
-              <div class="cert-preview-wrapper">
-                <img src="assets/cysec_page-0001.jpg" alt="Sertifikat Cyber Security UNRAM" class="cert-preview-img" />
-                <span class="cert-view-hint">🔍 KLIK PREVIEW</span>
-              </div>
-              <button class="pixel-btn pixel-btn-sm quest-inspect-btn">
-                PREVIEW SERTIFIKAT
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Save Point / Contact Section -->
-      <section id="contact" class="pixel-section">
-        <div class="save-point-box pixel-corner-deco">
-          <h2 class="save-point-title">💾 SAVE POINT // REACH OUT</h2>
-          <p class="save-point-desc">
-            Tertarik untuk berkolaborasi dalam pengembangan aplikasi web, inovasi teknologi, atau proyek akademik? Mari terhubung dan diskusikan ide Anda!
-          </p>
-
-          <div class="save-links-grid">
-            <a
-              href="mailto:www.inya2830@gmail.com"
-              class="contact-arcade-btn btn-mail"
+          <div class="archive-grid" id="archive-grid">
+            <!-- 1: Dicoding ML -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="cert"
+              data-title="Sertifikasi Dicoding: Belajar Machine Learning untuk Pemula"
+              data-img="assets/ml_dcoding.png"
+              data-desc="Sertifikat kompetensi kelulusan kelas Machine Learning Dicoding Indonesia (ID: 4EXGJ5201XRL). Menguasai dasar Machine Learning, Supervised & Unsupervised Learning, evaluasi model, dan implementasi workflow ML menggunakan Python & Scikit-Learn."
+              data-meta="02 September 2026 • Kredensial: 4EXGJ5201XRL • Dicoding Indonesia"
+              data-link="https://www.dicoding.com/certificates/4EXGJ5201XRL"
             >
-              <span>✉️</span> EMAIL ME
+              <div class="archive-thumb">
+                <img src="assets/ml_dcoding.png" alt="Sertifikat Machine Learning Dicoding" loading="lazy" />
+                <span class="archive-date">02 Sep 2026</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Dicoding Certified</span>
+                <h3 class="archive-title">Belajar Machine Learning untuk Pemula</h3>
+                <p class="archive-desc">
+                  Kompetensi workflow Machine Learning, algoritma supervised, dan evaluasi model
+                  dengan Python &amp; Scikit-Learn.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview</button>
+                  <a
+                    href="https://www.dicoding.com/certificates/4EXGJ5201XRL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="tactile-btn btn-xs btn-cobalt"
+                    onclick="event.stopPropagation();"
+                  >
+                    Verifikasi ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2: Dicoding Python -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="cert"
+              data-title="Sertifikasi Dicoding: Memulai Pemrograman dengan Python"
+              data-img="assets/py_dcoding.png"
+              data-desc="Sertifikat kompetensi kelulusan kelas Python Dicoding Indonesia (ID: 07Z6QR6NMZQR). Mempelajari dasar sintaksis Python, struktur data, control flow, modularitas, dan Object-Oriented Programming (OOP)."
+              data-meta="02 September 2026 • Kredensial: 07Z6QR6NMZQR • Dicoding Indonesia"
+              data-link="https://www.dicoding.com/certificates/07Z6QR6NMZQR"
+            >
+              <div class="archive-thumb">
+                <img src="assets/py_dcoding.png" alt="Sertifikat Python Dicoding" loading="lazy" />
+                <span class="archive-date">02 Sep 2026</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Dicoding Certified</span>
+                <h3 class="archive-title">Memulai Pemrograman dengan Python</h3>
+                <p class="archive-desc">
+                  Sertifikasi pemrograman Python meliputi struktur data, OOP, dan otomasi skrip
+                  (ID: 07Z6QR6NMZQR).
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview</button>
+                  <a
+                    href="https://www.dicoding.com/certificates/07Z6QR6NMZQR"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="tactile-btn btn-xs btn-cobalt"
+                    onclick="event.stopPropagation();"
+                  >
+                    Verifikasi ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3: Dicoding AI -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="cert"
+              data-title="Sertifikasi Dicoding: Belajar Dasar AI (Artificial Intelligence)"
+              data-img="assets/ai_dcoding.png"
+              data-desc="Sertifikat kompetensi kelulusan kelas Artificial Intelligence Dicoding Indonesia (ID: 07Z6Q5232ZQR). Memahami fondasi AI, Machine Learning, Deep Learning, Generative AI, NLP, computer vision, dan etika AI."
+              data-meta="28 Agustus 2026 • Kredensial: 07Z6Q5232ZQR • Dicoding Indonesia"
+              data-link="https://www.dicoding.com/certificates/07Z6Q5232ZQR"
+            >
+              <div class="archive-thumb">
+                <img src="assets/ai_dcoding.png" alt="Sertifikat AI Dicoding" loading="lazy" />
+                <span class="archive-date">28 Agt 2026</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Dicoding Certified</span>
+                <h3 class="archive-title">Belajar Dasar Artificial Intelligence</h3>
+                <p class="archive-desc">
+                  Fondasi kecerdasan buatan, Generative AI, serta prinsip penerapan etika AI (ID:
+                  07Z6Q5232ZQR).
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview</button>
+                  <a
+                    href="https://www.dicoding.com/certificates/07Z6Q5232ZQR"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="tactile-btn btn-xs btn-cobalt"
+                    onclick="event.stopPropagation();"
+                  >
+                    Verifikasi ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4: PKL PLN -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="industry"
+              data-title="Praktik Kerja Lapangan (PKL) — PT PLN Indonesia Power UBP Jeranjang"
+              data-img="assets/sertifPLN.png"
+              data-desc="Sertifikat Praktik Kerja Lapangan (PKL) atas penyelesaian magang industri di PT PLN Indonesia Power UBP Jeranjang (13 Februari - 11 April 2026), mencakup perancangan dan implementasi Warehouse Management System (WMS PLN)."
+              data-meta="13 Feb - 11 Apr 2026 • PT PLN Indonesia Power UBP Jeranjang"
+            >
+              <div class="archive-thumb">
+                <img src="assets/sertifPLN.png" alt="Sertifikat PKL PLN Indonesia Power" loading="lazy" />
+                <span class="archive-date">Feb–Apr 2026</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag tag-accent">Magang Industri</span>
+                <h3 class="archive-title">PKL PT PLN Indonesia Power UBP Jeranjang</h3>
+                <p class="archive-desc">
+                  Merancang dan membangun Warehouse Management System (WMS PLN) untuk digitalisasi
+                  logistik pergudangan.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5: Juara II Inovasi Mataram -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="award"
+              data-title="Juara II Lomba Inovasi Daerah Kota Mataram 2025"
+              data-img="assets/SERTIFIKAT 3.jpg"
+              data-desc="Inovasi ASAK (Media Pembelajaran Aksara Sasak Berbasis Augmented Reality) dalam Kategori Inovasi Daerah Urusan Lainnya pada peringatan HUT Kota Mataram ke-32."
+              data-meta="Agustus 2025 • Bapperida Kota Mataram"
+            >
+              <div class="archive-thumb">
+                <img src="assets/SERTIFIKAT 3.jpg" alt="Sertifikat Juara II Inovasi Mataram" loading="lazy" />
+                <span class="archive-date">Agustus 2025</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag tag-gold">Juara II</span>
+                <h3 class="archive-title">Lomba Inovasi Daerah Kota Mataram 2025</h3>
+                <p class="archive-desc">
+                  Meraih peringkat ke-2 melalui inovasi media pembelajaran Aksara Sasak berbasis AR
+                  (ASAK).
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6: Juara BudayaGo! -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="award"
+              data-title="Juara Bersama BudayaGo! Kompetisi Inovasi Digital 2025"
+              data-img="assets/SERTIFIKAT JUARA BERSAMA - ASAK.jpg"
+              data-desc="Kompetisi Inovasi Digital Budaya Indonesia untuk karya inovasi ASAK bersama tim: Muhammad Rendi Maulana, Muh. Rizky Destiawansyah, Aliya Rahmawati, dan Ikrima Fina Hayati."
+              data-meta="Desember 2025 • Tingkat Nasional / Mahasiswa"
+            >
+              <div class="archive-thumb">
+                <img src="assets/SERTIFIKAT JUARA BERSAMA - ASAK.jpg" alt="Sertifikat BudayaGo 2025" loading="lazy" />
+                <span class="archive-date">Des 2025</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag tag-gold">Pemenang</span>
+                <h3 class="archive-title">BudayaGo! Inovasi Digital Budaya 2025</h3>
+                <p class="archive-desc">
+                  Juara Bersama kategori Pelajar/Mahasiswa untuk pelestarian budaya lewat teknologi
+                  AR.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7: HKI ASAK -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="award"
+              data-title="Sertifikat Hak Kekayaan Intelektual (HKI) — ASAK"
+              data-img="assets/hki.png"
+              data-desc="Pencatatan resmi Hak Kekayaan Intelektual (HKI) atas karya inovasi ASAK (Media Pembelajaran Aksara Sasak Berbasis Augmented Reality) oleh Kementerian Hukum dan HAM RI."
+              data-meta="2025 • Hak Cipta / Kemenkumham RI • No. 000788321"
+            >
+              <div class="archive-thumb">
+                <img src="assets/hki.png" alt="Sertifikat HKI ASAK" loading="lazy" />
+                <span class="archive-date">2025</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag tag-gold">HKI Resmi</span>
+                <h3 class="archive-title">Hak Kekayaan Intelektual (HKI) ASAK</h3>
+                <p class="archive-desc">
+                  Pencatatan resmi hak cipta karya aplikasi ASAK (Aksara Sasak AR) di Kemenkumham
+                  RI.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8: Cyber Security UNRAM -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="industry"
+              data-title="Apresiasi Penemuan Celah Keamanan (Broken Access Control) — UNRAM"
+              data-img="assets/cysec_page-0001.jpg"
+              data-desc="Penghargaan dan apresiasi resmi atas kontribusi etis dalam penemuan serta pelaporan celah keamanan (vulnerability disclosure) jenis Broken Access Control pada sistem website Universitas Mataram."
+              data-meta="2025 • Vulnerability Disclosure • Universitas Mataram"
+            >
+              <div class="archive-thumb">
+                <img src="assets/cysec_page-0001.jpg" alt="Sertifikat Cyber Security UNRAM" loading="lazy" />
+                <span class="archive-date">2025</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag tag-accent">Security Audit</span>
+                <h3 class="archive-title">Apresiasi Vulnerability Disclosure UNRAM</h3>
+                <p class="archive-desc">
+                  Penemuan dan pelaporan etis celah keamanan Broken Access Control pada website
+                  Universitas Mataram.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9: Programmer WINT 2025 -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="industry"
+              data-title="Programmer — WINT 2025: Young Entrepreneur"
+              data-img="assets/Rafly Ridho_ Sukardi.png"
+              data-desc="Dedikasi, kreativitas, dan komitmen dalam pengembangan pemrograman pada program WINT 2025 Young Entrepreneur oleh S-Cube Center UNRAM & Seoul National University GRC."
+              data-meta="Mei - Juli 2025 • S-Cube UNRAM & SNU GRC"
+            >
+              <div class="archive-thumb">
+                <img src="assets/Rafly Ridho_ Sukardi.png" alt="Sertifikat Programmer WINT 2025" loading="lazy" />
+                <span class="archive-date">Mei–Jul 2025</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag tag-accent">Programmer</span>
+                <h3 class="archive-title">WINT 2025: Young Entrepreneur</h3>
+                <p class="archive-desc">
+                  Pengembangan perangkat lunak dan problem solving bersama S-Cube Center UNRAM &amp;
+                  SNU GRC.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10: Asisten Algodat -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="lab"
+              data-title="Asisten Praktikum Algoritma & Struktur Data Ganjil 2025-2026"
+              data-img="assets/Sertifikat Algodat Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg"
+              data-desc="Sertifikat penghargaan sebagai Asisten Praktikum Algoritma dan Struktur Data Semester Ganjil 2025-2026 di Program Studi Teknik Informatika Universitas Mataram."
+              data-meta="Ganjil 2025-2026 • Teknik Informatika UNRAM"
+            >
+              <div class="archive-thumb">
+                <img
+                  src="assets/Sertifikat Algodat Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg"
+                  alt="Sertifikat Asisten Algodat"
+                  loading="lazy"
+                />
+                <span class="archive-date">Ganjil 25/26</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Asisten Lab</span>
+                <h3 class="archive-title">Asisten Praktikum Algodat</h3>
+                <p class="archive-desc">
+                  Pendampingan praktikum struktur data, implementasi algoritma, dan evaluasi
+                  kompleksitas.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11: Asisten Jarkom -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="lab"
+              data-title="Asisten Praktikum Jaringan Komputer Ganjil 2025-2026"
+              data-img="assets/Sertifikat Asisten Jarkom Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg"
+              data-desc="Sertifikat penghargaan sebagai Asisten Praktikum Jaringan Komputer Semester Ganjil 2025-2026 di Program Studi Teknik Informatika Universitas Mataram."
+              data-meta="Ganjil 2025-2026 • Teknik Informatika UNRAM"
+            >
+              <div class="archive-thumb">
+                <img
+                  src="assets/Sertifikat Asisten Jarkom Ganjil 2025-2026 - Rafly Ridho_ Sukardi_page-0001.jpg"
+                  alt="Sertifikat Asisten Jarkom"
+                  loading="lazy"
+                />
+                <span class="archive-date">Ganjil 25/26</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Asisten Lab</span>
+                <h3 class="archive-title">Asisten Praktikum Jaringan Komputer</h3>
+                <p class="archive-desc">
+                  Membimbing konfigurasi jaringan, routing, switching, dan desain topologi jaringan
+                  komputer.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 12: Mentor Kelompok Belajar -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="lab"
+              data-title="Mentor Kelompok Belajar Algoritma & Pemrograman"
+              data-img="assets/Sertifikat mentor Kelompok Belajar Ridho Alpro.jpg"
+              data-desc="Apresiasi sebagai Mentor Kelompok Belajar mata kuliah Algoritma dan Pemrograman oleh Himpunan Mahasiswa Informatika (HMIF) FT-UNRAM."
+              data-meta="Juni 2025 • HMIF FT-UNRAM"
+            >
+              <div class="archive-thumb">
+                <img
+                  src="assets/Sertifikat mentor Kelompok Belajar Ridho Alpro.jpg"
+                  alt="Sertifikat Mentor HMIF"
+                  loading="lazy"
+                />
+                <span class="archive-date">Juni 2025</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Mentor HMIF</span>
+                <h3 class="archive-title">Mentor Kelompok Belajar Alpro</h3>
+                <p class="archive-desc">
+                  Membimbing mahasiswa mendalami logika pemrograman dasar di HMIF FT-UNRAM.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 13: Asisten Alpro -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="lab"
+              data-title="Asisten Praktikum Algoritma & Pemrograman Genap 2024-2025"
+              data-img="assets/Rafly Ridho_ Sukardi_Sertifikat Asisten Alpro Genap 2024-2025.jpg"
+              data-desc="Sertifikat penghargaan sebagai Asisten Praktikum Mata Kuliah Algoritma dan Pemrograman Semester Genap 2024-2025 di Prodi Teknik Informatika Universitas Mataram."
+              data-meta="Genap 2024-2025 • Universitas Mataram"
+            >
+              <div class="archive-thumb">
+                <img
+                  src="assets/Rafly Ridho_ Sukardi_Sertifikat Asisten Alpro Genap 2024-2025.jpg"
+                  alt="Sertifikat Asisten Alpro"
+                  loading="lazy"
+                />
+                <span class="archive-date">Genap 24/25</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Asisten Lab</span>
+                <h3 class="archive-title">Asisten Praktikum Algoritma &amp; Pemrograman</h3>
+                <p class="archive-desc">
+                  Pendampingan praktikum lab, penyusunan modul, dan evaluasi tugas pemrograman.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 14: Asisten Sisdig -->
+            <article
+              class="archive-card inspect-btn"
+              data-quest-cat="lab"
+              data-title="Asisten Praktikum Sistem Digital Ganjil 2024/2025"
+              data-img="assets/Rafly Ridho_ Sukardi_SertifikatSisdig_semester_Ganjil_2024_2025.jpg"
+              data-desc="Penghargaan atas kontribusi sebagai Asisten Praktikum Sistem Digital Semester Ganjil 2024/2025 Fakultas Teknik Universitas Mataram."
+              data-meta="Ganjil 2024/2025 • Universitas Mataram"
+            >
+              <div class="archive-thumb">
+                <img
+                  src="assets/Rafly Ridho_ Sukardi_SertifikatSisdig_semester_Ganjil_2024_2025.jpg"
+                  alt="Sertifikat Asisten Sisdig"
+                  loading="lazy"
+                />
+                <span class="archive-date">Ganjil 24/25</span>
+              </div>
+              <div class="archive-content">
+                <span class="archive-tag">Asisten Lab</span>
+                <h3 class="archive-title">Asisten Praktikum Sistem Digital</h3>
+                <p class="archive-desc">
+                  Membimbing praktikum gerbang logika, rangkaian kombinasional, dan arsitektur
+                  digital.
+                </p>
+                <div class="archive-actions">
+                  <button type="button" class="tactile-btn btn-xs btn-shell">Preview Sertifikat</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 6: CONTACT / SAVE POINT ==================== -->
+      <section id="contact" class="os-window contact-window">
+        <div class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="win-box"></span>
+          </div>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <h2 class="window-title">SAVE_POINT // Kontak &amp; Kolaborasi</h2>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <span class="window-code">PORT 01</span>
+        </div>
+
+        <div class="window-body contact-body">
+          <div class="contact-intro">
+            <h3 class="subsection-heading">Terhubung untuk Proyek, Riset, atau Kolaborasi</h3>
+            <p>
+              Terbuka untuk diskusi pengembangan aplikasi web, proyek AR/Unity, kerja sama akademik,
+              maupun peluang freelance. Pilih kanal komunikasi di samping atau salin alamat email
+              langsung.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:www.inya2830@gmail.com" class="tactile-btn btn-primary">
+              Kirim Email
             </a>
+            <button type="button" class="tactile-btn btn-shell" id="copy-email-btn">
+              Salin Email
+            </button>
             <a
               href="https://github.com/ridho2830"
               target="_blank"
               rel="noopener noreferrer"
-              class="contact-arcade-btn btn-github"
+              class="tactile-btn btn-shell"
             >
-              <span>⚡</span> GITHUB
+              GitHub ↗
             </a>
             <a
               href="https://www.linkedin.com/in/rafly-sukardi-58b7061aa/"
               target="_blank"
               rel="noopener noreferrer"
-              class="contact-arcade-btn btn-linkedin"
+              class="tactile-btn btn-cobalt"
             >
-              <span>💼</span> LINKEDIN
+              LinkedIn ↗
             </a>
             <a
               href="https://www.instagram.com/_i__n__y__a_"
               target="_blank"
               rel="noopener noreferrer"
-              class="contact-arcade-btn btn-instagram"
+              class="tactile-btn btn-shell"
             >
-              <span>📷</span> INSTAGRAM
+              Instagram ↗
             </a>
           </div>
         </div>
@@ -1428,48 +1201,125 @@
     </main>
 
     <!-- Footer -->
-    <footer>
-      <p class="footer-text">
-        © 2026 <span>RAFLY RIDHO' SUKARDI</span> • BUILT WITH PIXEL ART AESTHETICS • PRESS START TO CONTINUE
-      </p>
+    <footer class="os-footer">
+      <div class="footer-inner">
+        <span>© 2026 Rafly Ridho' Sukardi</span>
+        <span>RAFLY.OS Handheld DevKit</span>
+      </div>
     </footer>
 
-    <!-- Pixel Modal / Lightbox (NO DOWNLOADS) -->
-    <div id="pixel-modal" class="pixel-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
-      <div class="pixel-modal-window">
-        <div class="modal-header-bar">
-          <div class="modal-header-title">
-            <span>📜</span>
-            <span id="modal-title-text">INSPECT ITEM</span>
+    <!-- ==================== MODAL 1: INSPECTOR LIGHTBOX (NO CERT DOWNLOAD) ==================== -->
+    <div
+      id="pixel-modal"
+      class="os-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-heading-text"
+    >
+      <div class="os-modal-window">
+        <div class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="win-box"></span>
           </div>
-          <button id="modal-close" class="modal-close-btn" aria-label="Close modal">
-            [X] ESC
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <span class="window-title" id="modal-title-text">INSPECTOR</span>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <button type="button" id="modal-close" class="win-close-btn" aria-label="Tutup jendela">
+            ✕ ESC
           </button>
         </div>
+
         <div class="modal-body">
-          <div class="modal-img-frame" id="modal-media-frame">
-            <img id="modal-img" src="" alt="Certificate Preview" />
-            <iframe id="modal-pdf" src="" style="display:none;width:100%;height:460px;border:none;"></iframe>
+          <div class="modal-media-stage">
+            <img id="modal-img" src="" alt="Preview" />
+            <iframe id="modal-pdf" src="" title="PDF Preview" hidden></iframe>
           </div>
-          <div class="modal-info-meta" id="modal-meta-text">Kategori Info</div>
-          <h3 class="modal-info-title" id="modal-heading-text">Item Title</h3>
-          <p class="modal-info-desc" id="modal-desc-text">Item Description</p>
-          <div class="modal-actions-bar" id="modal-actions-bar" style="display: none; margin-top: 10px;">
+          <div class="modal-meta-line" id="modal-meta-text"></div>
+          <h3 class="modal-heading" id="modal-heading-text"></h3>
+          <p class="modal-desc" id="modal-desc-text"></p>
+          <div class="modal-actions-bar" id="modal-actions-bar" hidden>
             <a
               id="modal-link-btn"
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="pixel-btn pixel-btn-sm pixel-btn-green"
+              class="tactile-btn btn-sm btn-cobalt"
             >
-              🚀 BUKA WEBSITE (LIVE)
+              Buka Tautan ↗
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Interactive Script -->
-    <script src="script.js"></script>
+    <!-- ==================== MODAL 2: PROJECT DOWNLOAD CENTER ==================== -->
+    <div
+      id="download-modal"
+      class="os-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="dl-modal-heading"
+    >
+      <div class="os-modal-window dl-modal-window">
+        <div class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="win-box"></span>
+          </div>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <span class="window-title" id="dl-modal-titlebar">DOWNLOAD_CENTER.EXE</span>
+          <div class="titlebar-stripes" aria-hidden="true"></div>
+          <button
+            type="button"
+            id="dl-modal-close"
+            class="win-close-btn"
+            aria-label="Tutup Download Center"
+          >
+            ✕ ESC
+          </button>
+        </div>
+
+        <div class="modal-body dl-modal-body">
+          <div class="dl-modal-top">
+            <div>
+              <h3 class="modal-heading" id="dl-modal-heading">Pusat Unduhan Proyek</h3>
+              <p class="dl-modal-sub" id="dl-modal-sub">
+                Unduh dokumentasi teknis (.md), installer (.apk), atau arsip source code (.zip) dari
+                proyek yang telah dikerjakan.
+              </p>
+            </div>
+            <button type="button" class="tactile-btn btn-sm btn-primary" id="download-catalog-btn">
+              Unduh Katalog Lengkap (.md)
+            </button>
+          </div>
+
+          <div class="dl-list-container" id="dl-modal-list">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="dl-helper-note">
+            <strong>Catatan untuk pemilik portofolio:</strong> Taruh file <code>.apk</code> /
+            <code>.zip</code> di folder <code>downloads/</code> (atau isi <code>externalUrl</code>
+            di <code>projects-data.js</code>) agar slot paket otomatis berubah menjadi siap unduh.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retro File Transfer / System Toast -->
+    <div class="os-toast" id="os-toast" role="status" aria-live="polite" hidden>
+      <div class="toast-top">
+        <span class="toast-title" id="toast-title">SYSTEM</span>
+        <span class="toast-pct" id="toast-pct"></span>
+      </div>
+      <div class="toast-msg" id="toast-msg"></div>
+      <div class="toast-progress-track" id="toast-progress-track" hidden>
+        <div class="toast-progress-fill" id="toast-progress-fill"></div>
+      </div>
+    </div>
+
+    <script src="projects-data.js?v=20261128"></script>
+    <script src="script.js?v=20261128"></script>
   </body>
 </html>

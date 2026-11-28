@@ -1,497 +1,1081 @@
 /**
- * Pixel Portfolio Engine
- * Features: 8-Bit Web Audio Synthesizer, Canvas Pixel Starfield, Custom Pixel Cursor,
- * CRT Scanline Controller, Pixel Modal Lightbox Viewer, and Theme Toggle.
+ * RAFLY.OS // Handheld DevKit Portfolio Engine
+ * Features:
+ * - 8-Bit Web Audio Synthesizer (SFX Toggle)
+ * - DMG Light / Midnight Graphite Shell Switcher + CRT Scanline Toggle
+ * - Interactive LCD Tabs, 7-Pose Portrait Switcher & Working D-Pad / A-B Hardware Controls
+ * - Tactile Project Cartridge Bay + All-6 Grid Mode
+ * - Project Download Engine (Auto-detects local files in downloads/, supports external URLs,
+ *   and always provides working Project Brief .md & Full Catalog downloads with Blob fallback)
+ * - Category Filters (Skills & Achievements) + Retro OS Inspector Lightbox
  */
 
-// ================= 1. Web Audio API 8-Bit Sound Synthesizer =================
-let audioCtx = null;
-let sfxEnabled = localStorage.getItem('pixel_sfx') !== 'false';
+(function () {
+  'use strict';
 
-function initAudio() {
-  if (!audioCtx) {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (AudioContext) {
-      audioCtx = new AudioContext();
+  const PROJECTS = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+
+  // ==================== 1. Web Audio 8-Bit Synth ====================
+  let audioCtx = null;
+  let sfxEnabled = localStorage.getItem('rafly_sfx') !== 'false';
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
     }
   }
-}
 
-function play8BitTone(freq, type = 'square', duration = 0.08, vol = 0.08) {
-  if (!sfxEnabled) return;
-  try {
-    initAudio();
-    if (!audioCtx) return;
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
+  function tone(freq, type = 'square', duration = 0.06, vol = 0.05) {
+    if (!sfxEnabled) return;
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {
+      // Ignore autoplay errors
     }
-
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {
-    console.debug('Audio error:', e);
   }
-}
 
-// Sound presets
-const SFX = {
-  hover: () => play8BitTone(440, 'square', 0.03, 0.03),
-  click: () => {
-    play8BitTone(523.25, 'square', 0.05, 0.07);
-    setTimeout(() => play8BitTone(659.25, 'square', 0.07, 0.07), 40);
-  },
-  modalOpen: () => {
-    play8BitTone(330, 'square', 0.06, 0.06);
-    setTimeout(() => play8BitTone(440, 'square', 0.06, 0.06), 60);
-    setTimeout(() => play8BitTone(587, 'square', 0.1, 0.07), 120);
-  },
-  modalClose: () => {
-    play8BitTone(587, 'square', 0.05, 0.06);
-    setTimeout(() => play8BitTone(330, 'square', 0.08, 0.06), 50);
-  },
-  toggle: () => {
-    play8BitTone(600, 'triangle', 0.08, 0.08);
-    setTimeout(() => play8BitTone(900, 'square', 0.1, 0.08), 70);
+  const SFX = {
+    tap: () => tone(520, 'square', 0.04, 0.045),
+    snap: () => {
+      tone(340, 'triangle', 0.05, 0.06);
+      setTimeout(() => tone(640, 'square', 0.07, 0.05), 45);
+    },
+    confirm: () => {
+      tone(523.25, 'square', 0.05, 0.05);
+      setTimeout(() => tone(783.99, 'square', 0.08, 0.05), 55);
+    },
+    download: () => {
+      tone(440, 'triangle', 0.05, 0.055);
+      setTimeout(() => tone(587.33, 'square', 0.05, 0.055), 55);
+      setTimeout(() => tone(880, 'square', 0.09, 0.055), 115);
+    },
+    close: () => {
+      tone(480, 'square', 0.04, 0.045);
+      setTimeout(() => tone(310, 'square', 0.06, 0.045), 40);
+    }
+  };
+
+  // ==================== 2. Hardware Switches & Live Clock ====================
+  const sfxToggle = document.getElementById('sfx-toggle');
+  const crtToggle = document.getElementById('crt-toggle');
+  const crtOverlay = document.getElementById('crt-overlay');
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeToggleLabel = document.getElementById('theme-toggle-label');
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  const osClock = document.getElementById('os-clock');
+
+  function syncSfxUI() {
+    if (!sfxToggle) return;
+    sfxToggle.setAttribute('aria-pressed', String(sfxEnabled));
+    const led = sfxToggle.querySelector('.switch-led');
+    if (led) led.classList.toggle('on', sfxEnabled);
   }
-};
+  syncSfxUI();
 
-// ================= 2. Custom Pixel Cursor =================
-const customCursor = document.getElementById('custom-cursor');
-let mouseX = -100, mouseY = -100;
-
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  if (customCursor) {
-    customCursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-  }
-});
-
-// Interactive hover effects with sound
-function setupCursorHovers() {
-  const hoverableElements = document.querySelectorAll(
-    'a, button, .skill-slot, .project-cartridge, .project-slide-card, .visual-main-box, .visual-side-card, .stage-pill, .quest-item-card, .snapshot-cartridge, .avatar-frame, .skin-thumb-btn, input, select'
-  );
-
-  hoverableElements.forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      if (customCursor) customCursor.classList.add('hovering');
-      SFX.hover();
-    });
-    el.addEventListener('mouseleave', () => {
-      if (customCursor) customCursor.classList.remove('hovering');
-    });
-  });
-}
-
-// ================= 3. Theme, Audio & CRT Controllers =================
-const themeToggle = document.getElementById('theme-toggle');
-const sfxToggle = document.getElementById('sfx-toggle');
-const crtToggle = document.getElementById('crt-toggle');
-const crtOverlay = document.getElementById('crt-overlay');
-const menuToggle = document.getElementById('menu-toggle');
-const navMenu = document.getElementById('nav-menu');
-
-// SFX Toggle Setup
-function updateSfxButton() {
   if (sfxToggle) {
-    sfxToggle.textContent = sfxEnabled ? '🔊 SFX' : '🔇 MUTE';
+    sfxToggle.addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      localStorage.setItem('rafly_sfx', String(sfxEnabled));
+      syncSfxUI();
+      if (sfxEnabled) SFX.confirm();
+    });
   }
-}
-updateSfxButton();
 
-if (sfxToggle) {
-  sfxToggle.addEventListener('click', () => {
-    sfxEnabled = !sfxEnabled;
-    localStorage.setItem('pixel_sfx', sfxEnabled);
-    updateSfxButton();
-    if (sfxEnabled) SFX.toggle();
-  });
-}
+  let crtEnabled = localStorage.getItem('rafly_crt') === 'true';
+  function syncCrtUI() {
+    if (crtOverlay) crtOverlay.style.display = crtEnabled ? 'block' : 'none';
+    if (!crtToggle) return;
+    crtToggle.setAttribute('aria-pressed', String(crtEnabled));
+    const led = crtToggle.querySelector('.switch-led');
+    if (led) led.classList.toggle('on', crtEnabled);
+  }
+  syncCrtUI();
 
-// Theme Setup
-const savedTheme = localStorage.getItem('pixel_theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
+  if (crtToggle) {
+    crtToggle.addEventListener('click', () => {
+      crtEnabled = !crtEnabled;
+      localStorage.setItem('rafly_crt', String(crtEnabled));
+      syncCrtUI();
+      SFX.tap();
+    });
+  }
 
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('pixel_theme', next);
-    SFX.toggle();
-  });
-}
-
-// CRT Scanlines Setup
-let crtEnabled = localStorage.getItem('pixel_crt') === 'true';
-if (crtOverlay) {
-  crtOverlay.style.display = crtEnabled ? 'block' : 'none';
-}
-
-if (crtToggle) {
-  crtToggle.addEventListener('click', () => {
-    crtEnabled = !crtEnabled;
-    localStorage.setItem('pixel_crt', crtEnabled);
-    if (crtOverlay) {
-      crtOverlay.style.display = crtEnabled ? 'block' : 'none';
+  function applyShell(shell) {
+    document.documentElement.setAttribute('data-shell', shell);
+    localStorage.setItem('rafly_shell', shell);
+    if (themeToggleLabel) {
+      themeToggleLabel.textContent = shell === 'dmg' ? 'DARK' : 'DMG';
     }
-    SFX.toggle();
-  });
-}
-
-// Mobile Menu
-if (menuToggle && navMenu) {
-  menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('mobile-open');
-    SFX.click();
-  });
-}
-
-// ================= 4. Canvas Pixel Starfield =================
-const canvas = document.getElementById('particles-canvas');
-if (canvas) {
-  const ctx = canvas.getContext('2d');
-  let stars = [];
-  const starCount = 45;
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
   }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
+  applyShell(localStorage.getItem('rafly_shell') || 'dmg');
 
-  for (let i = 0; i < starCount; i++) {
-    stars.push({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      size: Math.floor(Math.random() * 3) * 2 + 2, // Pixel step (2, 4, 6)
-      speed: Math.random() * 0.4 + 0.1,
-      color: Math.random() > 0.6 ? '#4dd9e8' : Math.random() > 0.5 ? '#e84d8a' : '#f5c842',
-      twinkle: Math.random() * Math.PI * 2
+  function toggleShellTheme() {
+    const cur = document.documentElement.getAttribute('data-shell') || 'dmg';
+    applyShell(cur === 'dmg' ? 'midnight' : 'dmg');
+    SFX.snap();
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', toggleShellTheme);
+  }
+
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('mobile-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      SFX.tap();
     });
   }
 
-  function renderStars() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const theme = document.documentElement.getAttribute('data-theme');
+  function updateClock() {
+    if (!osClock) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    osClock.textContent = `${hh}:${mm}`;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
 
-    stars.forEach((star) => {
-      star.y -= star.speed;
-      if (star.y < 0) {
-        star.y = canvas.height;
-        star.x = Math.random() * canvas.width;
+  // Scrollspy for top nav
+  const navLinks = Array.from(document.querySelectorAll('.os-nav .nav-link'));
+  const observedSections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-30% 0px -55% 0px' }
+    );
+    observedSections.forEach((sec) => io.observe(sec));
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (navMenu && navMenu.classList.contains('mobile-open')) {
+        navMenu.classList.remove('mobile-open');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
       }
-      star.twinkle += 0.05;
-      const opacity = Math.sin(star.twinkle) * 0.4 + 0.6;
+      SFX.tap();
+    });
+  });
 
-      ctx.fillStyle = star.color;
-      ctx.globalAlpha = opacity;
-      ctx.fillRect(Math.floor(star.x), Math.floor(star.y), star.size, star.size);
+  // ==================== 3. Retro Transfer Toast ====================
+  const toastEl = document.getElementById('os-toast');
+  const toastTitle = document.getElementById('toast-title');
+  const toastPct = document.getElementById('toast-pct');
+  const toastMsg = document.getElementById('toast-msg');
+  const toastTrack = document.getElementById('toast-progress-track');
+  const toastFill = document.getElementById('toast-progress-fill');
+  let toastTimer = null;
+
+  function showToast(title, message, withProgress = false) {
+    if (!toastEl) return;
+    clearTimeout(toastTimer);
+    toastTitle.textContent = title;
+    toastMsg.textContent = message;
+    toastEl.hidden = false;
+
+    if (withProgress && toastTrack && toastFill) {
+      toastTrack.hidden = false;
+      toastPct.textContent = '15%';
+      toastFill.style.width = '15%';
+      setTimeout(() => {
+        toastPct.textContent = '68%';
+        toastFill.style.width = '68%';
+      }, 120);
+      setTimeout(() => {
+        toastPct.textContent = '100%';
+        toastFill.style.width = '100%';
+      }, 340);
+    } else if (toastTrack) {
+      toastTrack.hidden = true;
+      toastPct.textContent = '';
+    }
+
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 3400);
+  }
+
+  // ==================== 4. Hero LCD Tabs, Pose Selector & D-Pad ====================
+  const LCD_MESSAGES = [
+    '6 proyek selesai (Web Enterprise, AR Unity, & AI Web) dengan 14 sertifikat & penghargaan terverifikasi.',
+    'Stack utama: Laravel, Next.js 16, TypeScript, MySQL, Supabase, Unity 6 + Vuforia AR, Python & Gemini API.',
+    'Juara II Inovasi Daerah Mataram 2025, Juara BudayaGo! 2025, HKI Kemenkumham RI, & Security Disclosure UNRAM.'
+  ];
+
+  const lcdTabs = Array.from(document.querySelectorAll('.lcd-tab'));
+  const lcdReadoutText = document.getElementById('lcd-readout-text');
+  let activeLcdTab = 0;
+
+  function selectLcdTab(index) {
+    activeLcdTab = (index + LCD_MESSAGES.length) % LCD_MESSAGES.length;
+    lcdTabs.forEach((tab, i) => {
+      const isCurrent = i === activeLcdTab;
+      tab.classList.toggle('active', isCurrent);
+      tab.setAttribute('aria-selected', String(isCurrent));
+    });
+    if (lcdReadoutText) {
+      lcdReadoutText.textContent = LCD_MESSAGES[activeLcdTab];
+    }
+    SFX.tap();
+  }
+
+  lcdTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      selectLcdTab(parseInt(tab.dataset.lcdTab || '0', 10));
+    });
+  });
+
+  // 7-Pose Portrait Switcher
+  const poseBtns = Array.from(document.querySelectorAll('.pose-chip'));
+  const mainAvatarImg = document.getElementById('main-avatar-img');
+  const mainAvatarFrame = document.getElementById('main-avatar-frame');
+  const poseActiveName = document.getElementById('pose-active-name');
+  const poseCounter = document.getElementById('pose-counter');
+  let activePoseIdx = 0;
+
+  function selectPose(index, silent = false) {
+    if (!poseBtns.length) return;
+    activePoseIdx = (index + poseBtns.length) % poseBtns.length;
+    const btn = poseBtns[activePoseIdx];
+    const src = btn.dataset.src;
+    const title = btn.dataset.title || `Pose ${activePoseIdx + 1}`;
+
+    poseBtns.forEach((b, i) => b.classList.toggle('active', i === activePoseIdx));
+    if (mainAvatarImg && src) {
+      mainAvatarImg.style.opacity = '0.35';
+      setTimeout(() => {
+        mainAvatarImg.src = src;
+        mainAvatarImg.style.opacity = '1';
+      }, 90);
+    }
+    if (mainAvatarFrame && src) {
+      mainAvatarFrame.dataset.img = src;
+      mainAvatarFrame.dataset.title = `Rafly Ridho' Sukardi — ${title}`;
+    }
+    if (poseActiveName) poseActiveName.textContent = title;
+    if (poseCounter) poseCounter.textContent = `${activePoseIdx + 1} / ${poseBtns.length}`;
+    if (!silent) SFX.tap();
+  }
+
+  poseBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectPose(idx);
+    });
+  });
+
+  // Physical D-Pad & A/B/Select/Start bindings
+  const dpadUp = document.getElementById('dpad-up');
+  const dpadDown = document.getElementById('dpad-down');
+  const dpadLeft = document.getElementById('dpad-left');
+  const dpadRight = document.getElementById('dpad-right');
+  const hwBtnA = document.getElementById('hw-btn-a');
+  const hwBtnB = document.getElementById('hw-btn-b');
+  const hwSelect = document.getElementById('hw-select');
+  const hwStart = document.getElementById('hw-start');
+
+  if (dpadUp) dpadUp.addEventListener('click', () => selectLcdTab(activeLcdTab - 1));
+  if (dpadDown) dpadDown.addEventListener('click', () => selectLcdTab(activeLcdTab + 1));
+  if (dpadLeft) dpadLeft.addEventListener('click', () => selectPose(activePoseIdx - 1));
+  if (dpadRight) dpadRight.addEventListener('click', () => selectPose(activePoseIdx + 1));
+  if (hwSelect) hwSelect.addEventListener('click', toggleShellTheme);
+  if (hwStart) {
+    hwStart.addEventListener('click', () => {
+      SFX.confirm();
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  if (hwBtnA) {
+    hwBtnA.addEventListener('click', () => {
+      SFX.confirm();
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  if (hwBtnB) {
+    hwBtnB.addEventListener('click', () => openDownloadCenter(null));
+  }
+
+  // ==================== 5. Skills LED Meters & Category Filter ====================
+  document.querySelectorAll('.led-meter').forEach((meter) => {
+    const level = Math.max(0, Math.min(10, parseInt(meter.dataset.level || '8', 10)));
+    meter.innerHTML = '';
+    for (let i = 0; i < 10; i++) {
+      const seg = document.createElement('span');
+      seg.className = 'led-seg' + (i < level ? ' filled' : '');
+      meter.appendChild(seg);
+    }
+  });
+
+  const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
+  const skillCards = document.querySelectorAll('.chip-card[data-skill-cat]');
+
+  skillFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.skillFilter;
+      skillFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      skillCards.forEach((card) => {
+        card.hidden = cat !== 'all' && card.dataset.skillCat !== cat;
+      });
+      SFX.tap();
+    });
+  });
+
+  // ==================== 6. Download Detection & Transfer Engine ====================
+  // Cache HEAD probe status for local download paths: { exists: boolean, sizeText: string }
+  const fileAvailability = new Map();
+
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '';
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  async function probeDownloadFiles() {
+    const canFetch = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    const tasks = [];
+
+    PROJECTS.forEach((project) => {
+      (project.downloads || []).forEach((item) => {
+        if (item.externalUrl) {
+          fileAvailability.set(item.id, { exists: true, sizeText: 'Tautan Eksternal' });
+          return;
+        }
+        if (item.isBrief) {
+          fileAvailability.set(item.id, { exists: true, sizeText: 'Siap Unduh (.md)' });
+          return;
+        }
+        if (!canFetch || !item.localPath) {
+          fileAvailability.set(item.id, { exists: false, sizeText: `Taruh file: ${item.localPath}` });
+          return;
+        }
+
+        const p = fetch(item.localPath, { method: 'HEAD', cache: 'no-store' })
+          .then((res) => {
+            if (res.ok) {
+              const len = parseInt(res.headers.get('content-length') || '0', 10);
+              const sizeLabel = len ? `Siap Unduh (${formatBytes(len)})` : 'Siap Unduh';
+              fileAvailability.set(item.id, { exists: true, sizeText: sizeLabel });
+            } else {
+              fileAvailability.set(item.id, {
+                exists: false,
+                sizeText: `Belum diunggah (${item.localPath})`
+              });
+            }
+          })
+          .catch(() => {
+            fileAvailability.set(item.id, {
+              exists: false,
+              sizeText: `Belum diunggah (${item.localPath})`
+            });
+          });
+        tasks.push(p);
+      });
     });
 
-    ctx.globalAlpha = 1.0;
-    requestAnimationFrame(renderStars);
+    await Promise.all(tasks);
+    // Refresh UI once availability probes finish
+    renderActiveProjectBay();
+    if (dlModal && dlModal.classList.contains('open')) {
+      renderDownloadModalContent(activeDlModalProjectId);
+    }
   }
-  renderStars();
-}
 
-// ================= 5. Pixel Modal / Lightbox (NO DOWNLOADS) =================
-const modal = document.getElementById('pixel-modal');
-const modalCloseBtn = document.getElementById('modal-close');
-const modalTitleText = document.getElementById('modal-title-text');
-const modalImg = document.getElementById('modal-img');
-const modalMetaText = document.getElementById('modal-meta-text');
-const modalHeadingText = document.getElementById('modal-heading-text');
-const modalDescText = document.getElementById('modal-desc-text');
-const modalActionsBar = document.getElementById('modal-actions-bar');
-const modalLinkBtn = document.getElementById('modal-link-btn');
+  function buildBriefMarkdown(project) {
+    const lines = [
+      `# ${project.title}`,
+      '',
+      `- **Kode:** ${project.code}`,
+      `- **Pengembang:** Rafly Ridho' Sukardi (${project.role})`,
+      `- **Institusi / Keterangan:** ${project.org}`,
+      `- **Tahun:** ${project.year}`,
+      `- **Status:** ${project.status}`,
+      `- **Tech Stack:** ${project.tags.join(', ')}`,
+      project.liveUrl ? `- **Live Demo:** ${project.liveUrl}` : null,
+      project.repoUrl ? `- **GitHub:** ${project.repoUrl}` : null,
+      '',
+      '## Ringkasan Proyek',
+      project.description,
+      '',
+      '## Sorotan Utama',
+      ...(project.highlights || []).map((h) => `- ${h}`),
+      '',
+      '## Kontak',
+      "- Nama: Rafly Ridho' Sukardi",
+      '- Email: www.inya2830@gmail.com',
+      '- GitHub: https://github.com/ridho2830',
+      '- LinkedIn: https://www.linkedin.com/in/rafly-sukardi-58b7061aa/'
+    ].filter((line) => line !== null);
 
-function openModal(title, mediaSrc, desc, meta, link) {
-  if (!modal) return;
-  modalTitleText.textContent = 'INSPECT // ' + title.toUpperCase();
-  modalHeadingText.textContent = title;
-  modalDescText.textContent = desc;
-  modalMetaText.textContent = meta || 'Item Verified';
+    return lines.join('\n');
+  }
 
-  if (modalActionsBar && modalLinkBtn) {
-    if (link) {
-      modalLinkBtn.href = link;
-      if (link.includes('dicoding.com')) {
-        modalLinkBtn.textContent = '🎓 VERIFIKASI KREDENSIAL DICODING';
-      } else if (link.includes('github.com')) {
-        modalLinkBtn.textContent = '💻 LIHAT REPOSITORY GITHUB';
-      } else {
-        modalLinkBtn.textContent = '🚀 BUKA WEBSITE (LIVE)';
-      }
-      modalActionsBar.style.display = 'block';
+  function buildFullCatalogMarkdown() {
+    const header = [
+      "# Katalog Proyek Portofolio — Rafly Ridho' Sukardi",
+      '',
+      '- **Peran:** Web Developer, AR/Unity Builder & Asisten Lab Informatika Universitas Mataram',
+      '- **GitHub:** https://github.com/ridho2830',
+      '- **LinkedIn:** https://www.linkedin.com/in/rafly-sukardi-58b7061aa/',
+      '- **Email:** www.inya2830@gmail.com',
+      '',
+      '---',
+      ''
+    ];
+
+    const body = PROJECTS.map((p, idx) =>
+      [
+        `## ${idx + 1}. ${p.title} (${p.year})`,
+        `- **Peran:** ${p.role}`,
+        `- **Institusi / Status:** ${p.org} (${p.status})`,
+        `- **Tech Stack:** ${p.tags.join(', ')}`,
+        p.liveUrl ? `- **Live URL:** ${p.liveUrl}` : null,
+        '',
+        p.description,
+        '',
+        ...(p.highlights || []).map((h) => `- ${h}`),
+        ''
+      ]
+        .filter((l) => l !== null)
+        .join('\n')
+    );
+
+    return header.concat(body).join('\n');
+  }
+
+  function triggerBlobDownload(filename, textContent) {
+    const blob = new Blob([textContent], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function triggerUrlDownload(url, suggestedName) {
+    const a = document.createElement('a');
+    a.href = url;
+    if (suggestedName) a.download = suggestedName;
+    if (/^https?:\/\//i.test(url)) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function executeProjectDownload(project, item) {
+    const status = fileAvailability.get(item.id) || { exists: Boolean(item.isBrief || item.externalUrl) };
+
+    if (item.externalUrl) {
+      SFX.download();
+      showToast('DOWNLOADING', `Membuka tautan unduhan: ${item.label}`, true);
+      triggerUrlDownload(item.externalUrl, '');
+      return;
+    }
+
+    if (item.isBrief) {
+      const filename = (item.localPath || `${project.id}-brief.md`).split('/').pop();
+      SFX.download();
+      showToast('FILE TRANSFER', `Mengunduh ${filename}`, true);
+      // Use Blob directly so it works reliably on both http:// and file://
+      triggerBlobDownload(filename, buildBriefMarkdown(project));
+      return;
+    }
+
+    if (status.exists && item.localPath) {
+      const filename = item.localPath.split('/').pop();
+      SFX.download();
+      showToast('FILE TRANSFER', `Mengunduh ${filename}`, true);
+      triggerUrlDownload(item.localPath, filename);
+      return;
+    }
+
+    // File not yet dropped into downloads/
+    SFX.tap();
+    showToast(
+      'PAKET BELUM DIUNGGAH',
+      `Taruh file di "${item.localPath}" atau isi externalUrl di projects-data.js. Sementara itu kamu bisa unduh Project Dossier (.md).`,
+      false
+    );
+  }
+
+  // ==================== 7. Projects Cartridge Bay & Grid Renderer ====================
+  const cartridgeRack = document.getElementById('cartridge-rack');
+  const activeBay = document.getElementById('active-project-bay');
+  const projectsDeckView = document.getElementById('projects-deck-view');
+  const projectsGridView = document.getElementById('projects-grid-view');
+  const slotIndicator = document.getElementById('slot-indicator');
+  const prevProjectBtn = document.getElementById('project-prev-btn');
+  const nextProjectBtn = document.getElementById('project-next-btn');
+  const viewModeDeckBtn = document.getElementById('view-mode-deck');
+  const viewModeGridBtn = document.getElementById('view-mode-grid');
+  const deckStepControls = document.getElementById('deck-step-controls');
+
+  let activeProjectIndex = 0;
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderCartridgeRack() {
+    if (!cartridgeRack) return;
+    cartridgeRack.innerHTML = PROJECTS.map((p, idx) => {
+      const isActive = idx === activeProjectIndex;
+      return `
+        <button
+          type="button"
+          class="cartridge-item ${isActive ? 'active' : ''}"
+          role="tab"
+          aria-selected="${isActive}"
+          data-accent="${escapeHtml(p.accent)}"
+          data-project-idx="${idx}"
+        >
+          <span class="cart-code">${escapeHtml(p.code)}</span>
+          <span class="cart-label">${escapeHtml(p.shortLabel)}</span>
+          <span class="cart-cat">${escapeHtml(p.category)}</span>
+        </button>
+      `;
+    }).join('');
+
+    cartridgeRack.querySelectorAll('.cartridge-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.projectIdx || '0', 10);
+        selectProject(idx);
+      });
+    });
+  }
+
+  function renderDownloadRowHTML(project, item) {
+    const state = fileAvailability.get(item.id) || {
+      exists: Boolean(item.isBrief || item.externalUrl),
+      sizeText: item.isBrief ? 'Siap Unduh (.md)' : `Taruh di ${item.localPath}`
+    };
+    const fmtClass = `fmt-${(item.format || 'md').toLowerCase()}`;
+    const ready = state.exists;
+    const btnClass = ready ? (item.isBrief ? 'btn-shell' : 'btn-emerald') : 'btn-shell';
+    const btnText = ready ? 'Unduh' : 'Info File';
+
+    return `
+      <div class="dl-file-row">
+        <div class="dl-file-info">
+          <span class="dl-format-badge ${fmtClass}">${escapeHtml(item.format)}</span>
+          <div class="dl-file-text">
+            <div class="dl-file-name">${escapeHtml(item.label)}</div>
+            <div class="dl-file-meta ${ready ? 'ready' : ''}">${escapeHtml(state.sizeText)}</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="tactile-btn btn-xs ${btnClass} trigger-dl-btn"
+          data-project-id="${escapeHtml(project.id)}"
+          data-dl-id="${escapeHtml(item.id)}"
+        >
+          ${btnText}
+        </button>
+      </div>
+    `;
+  }
+
+  function bindDownloadButtons(container) {
+    if (!container) return;
+    container.querySelectorAll('.trigger-dl-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const proj = PROJECTS.find((p) => p.id === btn.dataset.projectId);
+        if (!proj) return;
+        const item = (proj.downloads || []).find((d) => d.id === btn.dataset.dlId);
+        if (!item) return;
+        executeProjectDownload(proj, item);
+      });
+    });
+  }
+
+  function renderActiveProjectBay() {
+    if (!activeBay || !PROJECTS.length) return;
+    const p = PROJECTS[activeProjectIndex];
+    if (slotIndicator) {
+      slotIndicator.textContent = `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(
+        PROJECTS.length
+      ).padStart(2, '0')}`;
+    }
+
+    const downloadRows = (p.downloads || []).map((item) => renderDownloadRowHTML(p, item)).join('');
+    const highlightsHTML = (p.highlights || [])
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join('');
+    const tagsHTML = (p.tags || [])
+      .map((tag) => `<span class="stack-tag">${escapeHtml(tag)}</span>`)
+      .join('');
+
+    activeBay.innerHTML = `
+      <div class="bay-monitor-col">
+        <div class="bay-monitor-bezel">
+          <div class="bay-monitor-top">
+            <span>${escapeHtml(p.code)} // ${escapeHtml(p.category)}</span>
+            <span class="bay-status-pill">${escapeHtml(p.status)}</span>
+          </div>
+          <div
+            class="bay-screen-frame inspect-dynamic-btn"
+            role="button"
+            tabindex="0"
+            title="Klik untuk memperbesar gambar proyek"
+          >
+            <img src="${escapeHtml(p.image)}" alt="Tampilan ${escapeHtml(p.title)}" />
+            <span class="bay-zoom-hint">Perbesar</span>
+          </div>
+        </div>
+
+        <div class="download-tray">
+          <div class="download-tray-head">
+            <span>PAKET UNDUHAN PROYEK</span>
+            <span>${(p.downloads || []).length} FILE</span>
+          </div>
+          <div class="download-tray-list">
+            ${downloadRows}
+          </div>
+        </div>
+      </div>
+
+      <div class="bay-details-col">
+        <div class="bay-meta-strip">
+          <span class="bay-meta-chip">${escapeHtml(p.year)}</span>
+          <span class="bay-meta-chip">${escapeHtml(p.role)}</span>
+        </div>
+
+        <h3 class="bay-title">${escapeHtml(p.title)}</h3>
+        <div class="bay-org">${escapeHtml(p.org)}</div>
+        <p class="bay-desc">${escapeHtml(p.description)}</p>
+
+        <ul class="bay-highlights">${highlightsHTML}</ul>
+
+        <div class="bay-tags">${tagsHTML}</div>
+
+        <div class="bay-action-row">
+          <button
+            type="button"
+            class="tactile-btn btn-sm btn-primary open-project-dl-modal"
+            data-project-id="${escapeHtml(p.id)}"
+          >
+            Unduh Proyek
+          </button>
+          ${
+            p.liveUrl
+              ? `<a href="${escapeHtml(
+                  p.liveUrl
+                )}" target="_blank" rel="noopener noreferrer" class="tactile-btn btn-sm btn-emerald">Live Demo ↗</a>`
+              : ''
+          }
+          <a
+            href="${escapeHtml(p.repoUrl || 'https://github.com/ridho2830')}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tactile-btn btn-sm btn-shell"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    `;
+
+    // Bind dynamic inspect & downloads
+    const inspectBox = activeBay.querySelector('.inspect-dynamic-btn');
+    if (inspectBox) {
+      const openProjectInspect = () => {
+        openModal(
+          p.title,
+          p.image,
+          p.description,
+          `${p.year} • ${p.role} • ${p.org}`,
+          p.liveUrl || p.repoUrl || ''
+        );
+      };
+      inspectBox.addEventListener('click', openProjectInspect);
+      inspectBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openProjectInspect();
+        }
+      });
+    }
+
+    const dlModalBtn = activeBay.querySelector('.open-project-dl-modal');
+    if (dlModalBtn) {
+      dlModalBtn.addEventListener('click', () => openDownloadCenter(p.id));
+    }
+
+    bindDownloadButtons(activeBay);
+  }
+
+  function renderProjectsGridView() {
+    if (!projectsGridView) return;
+    projectsGridView.innerHTML = PROJECTS.map(
+      (p, idx) => `
+      <article class="catalog-card">
+        <div class="catalog-thumb" data-inspect-idx="${idx}" role="button" tabindex="0">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+          <span class="catalog-badge">${escapeHtml(p.code)} • ${escapeHtml(p.status)}</span>
+        </div>
+        <div class="catalog-body">
+          <div class="bay-meta-strip">
+            <span class="bay-meta-chip">${escapeHtml(p.year)}</span>
+            <span class="bay-meta-chip">${escapeHtml(p.category)}</span>
+          </div>
+          <h3 class="catalog-title">${escapeHtml(p.title)}</h3>
+          <p class="catalog-summary">${escapeHtml(p.summary)}</p>
+          <div class="bay-tags">
+            ${(p.tags || [])
+              .slice(0, 4)
+              .map((t) => `<span class="stack-tag">${escapeHtml(t)}</span>`)
+              .join('')}
+          </div>
+          <div class="catalog-actions">
+            <button
+              type="button"
+              class="tactile-btn btn-xs btn-primary grid-dl-btn"
+              data-project-id="${escapeHtml(p.id)}"
+            >
+              Unduh Proyek
+            </button>
+            <button
+              type="button"
+              class="tactile-btn btn-xs btn-shell grid-open-deck-btn"
+              data-project-idx="${idx}"
+            >
+              Buka di Console
+            </button>
+            ${
+              p.liveUrl
+                ? `<a href="${escapeHtml(
+                    p.liveUrl
+                  )}" target="_blank" rel="noopener noreferrer" class="tactile-btn btn-xs btn-emerald">Live ↗</a>`
+                : ''
+            }
+          </div>
+        </div>
+      </article>
+    `
+    ).join('');
+
+    projectsGridView.querySelectorAll('.grid-dl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openDownloadCenter(btn.dataset.projectId));
+    });
+
+    projectsGridView.querySelectorAll('.grid-open-deck-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.projectIdx || '0', 10);
+        setProjectViewMode('deck');
+        selectProject(idx);
+      });
+    });
+
+    projectsGridView.querySelectorAll('.catalog-thumb').forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        const idx = parseInt(thumb.dataset.inspectIdx || '0', 10);
+        const p = PROJECTS[idx];
+        if (p) {
+          openModal(
+            p.title,
+            p.image,
+            p.description,
+            `${p.year} • ${p.role} • ${p.org}`,
+            p.liveUrl || p.repoUrl || ''
+          );
+        }
+      });
+    });
+  }
+
+  function selectProject(index) {
+    if (!PROJECTS.length) return;
+    activeProjectIndex = (index + PROJECTS.length) % PROJECTS.length;
+    renderCartridgeRack();
+    renderActiveProjectBay();
+    SFX.snap();
+  }
+
+  function setProjectViewMode(mode) {
+    const isDeck = mode === 'deck';
+    if (projectsDeckView) projectsDeckView.hidden = !isDeck;
+    if (projectsGridView) projectsGridView.hidden = isDeck;
+    if (deckStepControls) deckStepControls.style.display = isDeck ? 'flex' : 'none';
+    if (viewModeDeckBtn) viewModeDeckBtn.setAttribute('aria-pressed', String(isDeck));
+    if (viewModeGridBtn) viewModeGridBtn.setAttribute('aria-pressed', String(!isDeck));
+    SFX.tap();
+  }
+
+  if (prevProjectBtn) prevProjectBtn.addEventListener('click', () => selectProject(activeProjectIndex - 1));
+  if (nextProjectBtn) nextProjectBtn.addEventListener('click', () => selectProject(activeProjectIndex + 1));
+  if (viewModeDeckBtn) viewModeDeckBtn.addEventListener('click', () => setProjectViewMode('deck'));
+  if (viewModeGridBtn) viewModeGridBtn.addEventListener('click', () => setProjectViewMode('grid'));
+
+  // Initial projects render
+  renderCartridgeRack();
+  renderActiveProjectBay();
+  renderProjectsGridView();
+
+  // ==================== 8. Download Center Modal ====================
+  const dlModal = document.getElementById('download-modal');
+  const dlModalClose = document.getElementById('dl-modal-close');
+  const dlModalHeading = document.getElementById('dl-modal-heading');
+  const dlModalSub = document.getElementById('dl-modal-sub');
+  const dlModalList = document.getElementById('dl-modal-list');
+  const downloadCatalogBtn = document.getElementById('download-catalog-btn');
+  const heroDownloadCenterBtn = document.getElementById('hero-download-center-btn');
+  const openDownloadCenterBtn = document.getElementById('open-download-center-btn');
+
+  let activeDlModalProjectId = null;
+
+  function renderDownloadModalContent(projectId) {
+    if (!dlModalList) return;
+    const filtered = projectId ? PROJECTS.filter((p) => p.id === projectId) : PROJECTS;
+
+    if (projectId && filtered.length === 1) {
+      dlModalHeading.textContent = `Unduh Paket — ${filtered[0].shortLabel}`;
+      dlModalSub.textContent = `Pilih paket file untuk ${filtered[0].title}. File Project Dossier (.md) selalu siap diunduh langsung.`;
     } else {
-      modalActionsBar.style.display = 'none';
-      modalLinkBtn.href = '#';
+      dlModalHeading.textContent = 'Pusat Unduhan Semua Proyek';
+      dlModalSub.textContent =
+        'Unduh dokumentasi teknis (.md), installer Android (.apk), atau source code (.zip) dari 6 proyek yang telah dikerjakan.';
     }
+
+    dlModalList.innerHTML = filtered
+      .map(
+        (p) => `
+      <div class="dl-project-group">
+        <div class="dl-project-head">
+          <span class="dl-project-head-title">${escapeHtml(p.title)}</span>
+          <span class="dl-project-head-code">${escapeHtml(p.code)} • ${escapeHtml(p.year)}</span>
+        </div>
+        <div class="download-tray-list">
+          ${(p.downloads || []).map((item) => renderDownloadRowHTML(p, item)).join('')}
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    if (projectId && filtered.length === 1) {
+      const showAllWrap = document.createElement('div');
+      showAllWrap.style.marginTop = '4px';
+      showAllWrap.innerHTML = `<button type="button" class="tactile-btn btn-xs btn-shell" id="dl-show-all-btn">Lihat Paket Semua 6 Proyek</button>`;
+      dlModalList.appendChild(showAllWrap);
+      showAllWrap.querySelector('#dl-show-all-btn').addEventListener('click', () => {
+        activeDlModalProjectId = null;
+        renderDownloadModalContent(null);
+        SFX.tap();
+      });
+    }
+
+    bindDownloadButtons(dlModalList);
   }
 
-  const isPdf = mediaSrc.toLowerCase().endsWith('.pdf');
+  function openDownloadCenter(projectId) {
+    if (!dlModal) return;
+    activeDlModalProjectId = projectId || null;
+    renderDownloadModalContent(activeDlModalProjectId);
+    dlModal.classList.add('open');
+    dlModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    SFX.confirm();
+  }
+
+  function closeDownloadCenter() {
+    if (!dlModal) return;
+    dlModal.classList.remove('open');
+    dlModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    SFX.close();
+  }
+
+  if (heroDownloadCenterBtn) heroDownloadCenterBtn.addEventListener('click', () => openDownloadCenter(null));
+  if (openDownloadCenterBtn) openDownloadCenterBtn.addEventListener('click', () => openDownloadCenter(null));
+  if (dlModalClose) dlModalClose.addEventListener('click', closeDownloadCenter);
+  if (dlModal) {
+    dlModal.addEventListener('click', (e) => {
+      if (e.target === dlModal) closeDownloadCenter();
+    });
+  }
+
+  if (downloadCatalogBtn) {
+    downloadCatalogBtn.addEventListener('click', () => {
+      SFX.download();
+      showToast('CATALOG EXPORT', 'Mengunduh Rafly-Ridho-Portfolio-Catalog.md', true);
+      triggerBlobDownload('Rafly-Ridho-Portfolio-Catalog.md', buildFullCatalogMarkdown());
+    });
+  }
+
+  // ==================== 9. Achievements Category Filter ====================
+  const questFilterBtns = document.querySelectorAll('[data-quest-filter]');
+  const archiveCards = document.querySelectorAll('.archive-card[data-quest-cat]');
+
+  questFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.questFilter;
+      questFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      archiveCards.forEach((card) => {
+        card.hidden = cat !== 'all' && card.dataset.questCat !== cat;
+      });
+      SFX.tap();
+    });
+  });
+
+  // ==================== 10. Inspector Lightbox Modal ====================
+  const modal = document.getElementById('pixel-modal');
+  const modalCloseBtn = document.getElementById('modal-close');
+  const modalTitleText = document.getElementById('modal-title-text');
   const modalImg = document.getElementById('modal-img');
   const modalPdf = document.getElementById('modal-pdf');
+  const modalMetaText = document.getElementById('modal-meta-text');
+  const modalHeadingText = document.getElementById('modal-heading-text');
+  const modalDescText = document.getElementById('modal-desc-text');
+  const modalActionsBar = document.getElementById('modal-actions-bar');
+  const modalLinkBtn = document.getElementById('modal-link-btn');
 
-  if (isPdf) {
-    if (modalImg) {
-      modalImg.src = '';
-      modalImg.style.display = 'none';
-    }
-    if (modalPdf) {
-      modalPdf.src = mediaSrc;
-      modalPdf.style.display = 'block';
-    }
-  } else {
-    if (modalPdf) {
-      modalPdf.src = '';
-      modalPdf.style.display = 'none';
-    }
-    if (modalImg) {
-      modalImg.src = mediaSrc;
-      modalImg.alt = title;
-      modalImg.style.display = 'block';
-    }
-  }
+  function openModal(title, mediaSrc, desc, meta, link) {
+    if (!modal) return;
+    if (modalTitleText) modalTitleText.textContent = `INSPECT // ${title.slice(0, 34)}`;
+    if (modalHeadingText) modalHeadingText.textContent = title;
+    if (modalDescText) modalDescText.textContent = desc;
+    if (modalMetaText) modalMetaText.textContent = meta || 'Terverifikasi';
 
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  SFX.modalOpen();
-}
-
-function closeModal() {
-  if (!modal) return;
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  
-  const modalPdf = document.getElementById('modal-pdf');
-  if (modalPdf) modalPdf.src = '';
-  if (modalActionsBar) modalActionsBar.style.display = 'none';
-  
-  SFX.modalClose();
-}
-
-// Attach inspect triggers
-document.querySelectorAll('.inspect-btn').forEach((trigger) => {
-  trigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const title = trigger.getAttribute('data-title') || trigger.querySelector('.quest-title, .project-name')?.textContent || 'Item';
-    const imgSrc = trigger.getAttribute('data-img') || trigger.querySelector('img')?.src || '';
-    const desc = trigger.getAttribute('data-desc') || trigger.querySelector('.quest-desc, .project-summary')?.textContent || '';
-    const meta = trigger.getAttribute('data-meta') || 'Sertifikat Terverifikasi';
-    const link = trigger.getAttribute('data-link') || '';
-
-    openModal(title, imgSrc, desc, meta, link);
-  });
-});
-
-if (modalCloseBtn) {
-  modalCloseBtn.addEventListener('click', closeModal);
-}
-
-if (modal) {
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closeModal();
-    }
-  });
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
-    closeModal();
-  }
-});
-
-// Smooth scroll for nav links & button clicks
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', function (e) {
-    const targetId = this.getAttribute('href');
-    if (targetId && targetId !== '#') {
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        SFX.click();
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-
-        if (navMenu && navMenu.classList.contains('mobile-open')) {
-          navMenu.classList.remove('mobile-open');
-        }
-      }
-    }
-  });
-});
-
-// ================= 6. Interactive Avatar Pose / Skin Switcher =================
-const mainAvatarImg = document.getElementById('main-avatar-img');
-const mainAvatarFrame = document.getElementById('main-avatar-frame');
-const poseButtons = document.querySelectorAll('.skin-thumb-btn');
-
-if (poseButtons.length > 0 && mainAvatarImg) {
-  poseButtons.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation(); // prevent triggering modal immediately when switching pose
-      const newSrc = btn.getAttribute('data-src');
-      const poseTitle = btn.getAttribute('data-title');
-
-      if (newSrc) {
-        mainAvatarImg.style.opacity = '0.3';
-        setTimeout(() => {
-          mainAvatarImg.src = newSrc;
-          mainAvatarImg.style.opacity = '1';
-        }, 100);
-
-        if (mainAvatarFrame) {
-          mainAvatarFrame.setAttribute('data-img', newSrc);
-          mainAvatarFrame.setAttribute('data-title', `Rafly Ridho' Sukardi - ${poseTitle}`);
-        }
-
-        poseButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        // Play retro skin select audio chime
-        play8BitTone(680, 'triangle', 0.05, 0.08);
-        setTimeout(() => play8BitTone(880, 'square', 0.08, 0.08), 50);
-      }
-    });
-  });
-}
-
-// ================= 7. Horizontal Projects Showcase Carousel Controller =================
-const projectTrack = document.getElementById('projects-carousel-track');
-const projectPrevBtn = document.getElementById('project-prev-btn');
-const projectNextBtn = document.getElementById('project-next-btn');
-const projectPills = document.querySelectorAll('.stage-pill');
-const projectSlides = document.querySelectorAll('.project-slide-card');
-
-if (projectTrack) {
-  function getActiveSlideIndex() {
-    const scrollLeft = projectTrack.scrollLeft;
-    let closestIndex = 0;
-    let minDiff = Infinity;
-    projectSlides.forEach((slide, index) => {
-      const diff = Math.abs(slide.offsetLeft - projectTrack.offsetLeft - scrollLeft);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closestIndex = index;
-      }
-    });
-    return closestIndex;
-  }
-
-  function updateActivePills(index) {
-    projectPills.forEach((pill, i) => {
-      if (i === index) {
-        pill.classList.add('active');
+    const isPdf = (mediaSrc || '').toLowerCase().endsWith('.pdf');
+    if (modalImg && modalPdf) {
+      if (isPdf) {
+        modalImg.hidden = true;
+        modalImg.src = '';
+        modalPdf.hidden = false;
+        modalPdf.src = mediaSrc;
       } else {
-        pill.classList.remove('active');
+        modalPdf.hidden = true;
+        modalPdf.src = '';
+        modalImg.hidden = false;
+        modalImg.src = mediaSrc;
+        modalImg.alt = title;
+      }
+    }
+
+    if (modalActionsBar && modalLinkBtn) {
+      if (link) {
+        modalLinkBtn.href = link;
+        if (link.includes('dicoding.com')) {
+          modalLinkBtn.textContent = 'Verifikasi Kredensial Dicoding ↗';
+        } else if (link.includes('github.com')) {
+          modalLinkBtn.textContent = 'Lihat GitHub ↗';
+        } else {
+          modalLinkBtn.textContent = 'Buka Website Live ↗';
+        }
+        modalActionsBar.hidden = false;
+      } else {
+        modalActionsBar.hidden = true;
+        modalLinkBtn.href = '#';
+      }
+    }
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    SFX.confirm();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (modalPdf) modalPdf.src = '';
+    SFX.close();
+  }
+
+  document.querySelectorAll('.inspect-btn').forEach((trigger) => {
+    const handler = (e) => {
+      if (e.target.closest('a')) return;
+      e.stopPropagation();
+      openModal(
+        trigger.dataset.title || 'Preview',
+        trigger.dataset.img || '',
+        trigger.dataset.desc || '',
+        trigger.dataset.meta || '',
+        trigger.dataset.link || ''
+      );
+    };
+    trigger.addEventListener('click', handler);
+    if (trigger.getAttribute('role') === 'button') {
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handler(e);
+        }
+      });
+    }
+  });
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  // ==================== 11. Copy Email & Global Keyboard Shortcuts ====================
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = 'www.inya2830@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        SFX.confirm();
+        showToast('CLIPBOARD', `Email disalin: ${email}`);
+      } catch (_) {
+        showToast('EMAIL', email);
       }
     });
   }
 
-  function scrollToSlide(index) {
-    if (index >= 0 && index < projectSlides.length) {
-      const targetSlide = projectSlides[index];
-      const targetX = targetSlide.offsetLeft - projectTrack.offsetLeft;
-      projectTrack.scrollTo({ left: targetX, behavior: 'smooth' });
-      updateActivePills(index);
-      SFX.click();
-    }
-  }
-
-  if (projectPrevBtn) {
-    projectPrevBtn.addEventListener('click', () => {
-      const currentIndex = getActiveSlideIndex();
-      const prevIndex = Math.max(0, currentIndex - 1);
-      scrollToSlide(prevIndex);
-    });
-  }
-
-  if (projectNextBtn) {
-    projectNextBtn.addEventListener('click', () => {
-      const currentIndex = getActiveSlideIndex();
-      const nextIndex = Math.min(projectSlides.length - 1, currentIndex + 1);
-      scrollToSlide(nextIndex);
-    });
-  }
-
-  projectPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const index = parseInt(pill.getAttribute('data-index') || '0', 10);
-      scrollToSlide(index);
-    });
-  });
-
-  // Track scroll listener for updating active pill
-  let scrollTimeout = null;
-  projectTrack.addEventListener('scroll', () => {
-    if (scrollTimeout) cancelAnimationFrame(scrollTimeout);
-    scrollTimeout = requestAnimationFrame(() => {
-      const activeIdx = getActiveSlideIndex();
-      updateActivePills(activeIdx);
-    });
-  }, { passive: true });
-
-  // Mouse Drag to Scroll on desktop
-  let isDown = false;
-  let startX;
-  let scrollLeftPos;
-
-  projectTrack.addEventListener('mousedown', (e) => {
-    if (e.target.closest('button, a, .inspect-btn')) return;
-    isDown = true;
-    projectTrack.style.cursor = 'grabbing';
-    startX = e.pageX - projectTrack.offsetLeft;
-    scrollLeftPos = projectTrack.scrollLeft;
-  });
-
-  projectTrack.addEventListener('mouseleave', () => {
-    isDown = false;
-    projectTrack.style.cursor = '';
-  });
-
-  projectTrack.addEventListener('mouseup', () => {
-    isDown = false;
-    projectTrack.style.cursor = '';
-  });
-
-  projectTrack.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - projectTrack.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    projectTrack.scrollLeft = scrollLeftPos - walk;
-  });
-
-  // Arrow key navigation when focused
-  projectTrack.setAttribute('tabindex', '0');
-  projectTrack.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') {
-      const currentIndex = getActiveSlideIndex();
-      scrollToSlide(Math.max(0, currentIndex - 1));
-    } else if (e.key === 'ArrowRight') {
-      const currentIndex = getActiveSlideIndex();
-      scrollToSlide(Math.min(projectSlides.length - 1, currentIndex + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (dlModal && dlModal.classList.contains('open')) closeDownloadCenter();
+      else if (modal && modal.classList.contains('open')) closeModal();
     }
   });
-}
 
-// Setup hover effects initially
-setupCursorHovers();
+  // Start async probe for local download files
+  probeDownloadFiles();
+})();
