@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-shell="dmg">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261128" />
+    <link rel="stylesheet" href="styles.css?v=20261128b" />
   </head>
   <body>
     <!-- Optional CRT Scanline Overlay -->
@@ -63,11 +63,12 @@
           </button>
           <button
             type="button"
-            id="theme-toggle"
-            class="hw-switch"
-            title="Ganti warna casing (DMG Terang / DevKit Gelap)"
+            id="mascot-ping-nav"
+            class="hw-switch hw-switch-wolf"
+            title="Panggil maskot Cyber Werewolf (LYCAN-01)"
           >
-            <span class="switch-label" id="theme-toggle-label">DARK</span>
+            <span class="switch-led on" aria-hidden="true"></span>
+            <span class="switch-label">LYCAN</span>
           </button>
           <span class="os-clock" id="os-clock" aria-label="Jam lokal">00:00</span>
           <button
@@ -157,12 +158,33 @@
                       </button>
                     </div>
 
-                    <div class="lcd-readout" id="lcd-readout" aria-live="polite">
-                      <span class="readout-prompt">&gt;</span>
-                      <span id="lcd-readout-text">
-                        6 proyek selesai (Web Enterprise, AR Unity, &amp; AI Web) dengan 14
-                        sertifikat &amp; penghargaan terverifikasi.
-                      </span>
+                    <div class="lcd-codec-box" id="lcd-readout" aria-live="polite">
+                      <button
+                        type="button"
+                        class="codec-wolf-btn"
+                        id="hero-wolf-btn"
+                        title="Klik LYCAN-01 (Cyber Werewolf Mascot)"
+                      >
+                        <img
+                          src="assets/cyber-werewolf.jpg"
+                          alt="LYCAN-01 Cyber Werewolf Mascot"
+                          class="codec-wolf-img"
+                        />
+                        <span class="codec-wolf-id">LYCAN-01</span>
+                      </button>
+                      <div class="codec-dialogue">
+                        <div class="codec-speaker-line">
+                          <span class="codec-speaker">CYBER WEREWOLF // GUARDIAN</span>
+                          <span class="codec-signal">CH-01</span>
+                        </div>
+                        <div class="codec-text-row">
+                          <span class="readout-prompt">&gt;</span>
+                          <span id="lcd-readout-text">
+                            6 proyek selesai (Web Enterprise, AR Unity, &amp; AI Web) dengan 14
+                            sertifikat &amp; penghargaan terverifikasi.
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -375,9 +397,9 @@
 
                 <div class="deck-bottom-row">
                   <div class="rubber-pills">
-                    <button type="button" class="rubber-pill" id="hw-select" title="Ganti tema casing">
+                    <button type="button" class="rubber-pill" id="hw-select" title="Panggil & interaksi dengan LYCAN-01">
                       <span></span>
-                      <small>SELECT</small>
+                      <small>LYCAN</small>
                     </button>
                     <button type="button" class="rubber-pill" id="hw-start" title="Mulai jelajah proyek">
                       <span></span>
@@ -1307,6 +1329,48 @@
       </div>
     </div>
 
+    <!-- Collapsible Cyber Werewolf Companion Dock -->
+    <aside class="wolf-dock" id="wolf-dock" aria-label="Maskot Cyber Werewolf LYCAN-01">
+      <div class="wolf-dock-header">
+        <span class="wolf-dock-title">
+          <span class="wolf-led" aria-hidden="true"></span>
+          LYCAN-01
+        </span>
+        <button
+          type="button"
+          class="wolf-dock-toggle"
+          id="wolf-dock-toggle"
+          aria-expanded="true"
+          title="Kecilkan / perbesar maskot"
+        >
+          −
+        </button>
+      </div>
+      <div class="wolf-dock-body" id="wolf-dock-body">
+        <button
+          type="button"
+          class="wolf-avatar-trigger"
+          id="wolf-pet-btn"
+          title="Klik untuk menyapa Cyber Werewolf"
+        >
+          <img
+            src="assets/cyber-werewolf.jpg"
+            alt="Maskot Cyber Werewolf LYCAN-01"
+            class="wolf-avatar-img"
+          />
+        </button>
+        <div class="wolf-speech-wrap">
+          <p class="wolf-speech" id="wolf-speech">
+            Sistem aktif, bro. Pilih cartridge proyek di atas atau klik aku buat cek info cepat!
+          </p>
+          <div class="wolf-quick-row">
+            <button type="button" class="wolf-mini-btn" id="wolf-howl-btn">Howl SFX</button>
+            <button type="button" class="wolf-mini-btn" id="wolf-dl-shortcut">Download</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
     <!-- Retro File Transfer / System Toast -->
     <div class="os-toast" id="os-toast" role="status" aria-live="polite" hidden>
       <div class="toast-top">
@@ -1319,7 +1383,7 @@
       </div>
     </div>
 
-    <script src="projects-data.js?v=20261128"></script>
-    <script src="script.js?v=20261128"></script>
+    <script src="projects-data.js?v=20261128b"></script>
+    <script src="script.js?v=20261128b"></script>
   </body>
 </html>

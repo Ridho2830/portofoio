@@ -1,43 +1,42 @@
 /* ==========================================================================
-   RAFLY.OS // Retro Handheld & Workstation Design System
-   DMG-01 Putty Shell (Default Light) & Matte Graphite DevKit (Dark Mode)
+   RAFLY.OS // Dark Retro Handheld DevKit & Cyber Werewolf Design System
+   Matte Graphite Hardware Shell • Phosphor LCD • Crimson-Magenta Accents
    ========================================================================== */
 
-:root,
-[data-shell="dmg"] {
-  /* Hardware Shell Palette (Game Boy DMG-01 & Classic Workstation) */
-  --desktop-bg: #c7c3b7;
-  --desktop-dot: rgba(29, 32, 38, 0.14);
-  --shell-surface: #dedad0;
-  --shell-raised: #ebe8df;
-  --shell-recessed: #cdc8bc;
-  --shell-bezel: #4b4f5c;
-  --shell-bezel-dark: #333742;
+:root {
+  /* Matte Graphite DevKit Dark Hardware Palette */
+  --desktop-bg: #0f1116;
+  --desktop-dot: rgba(98, 232, 155, 0.08);
+  --shell-surface: #1b1e26;
+  --shell-raised: #242833;
+  --shell-recessed: #13161d;
+  --shell-bezel: #0d1016;
+  --shell-bezel-dark: #080a0e;
 
-  /* Ink & Rules */
-  --ink-primary: #1a1d24;
-  --ink-secondary: #414654;
-  --ink-muted: #626776;
-  --border-hard: #1f232c;
-  --border-soft: rgba(31, 35, 44, 0.22);
-  --shadow-hard: #1c1f28;
-  --highlight-edge: rgba(255, 255, 255, 0.72);
+  /* Ink & Structural Borders */
+  --ink-primary: #eef0f4;
+  --ink-secondary: #bcc2d0;
+  --ink-muted: #848c9f;
+  --border-hard: #07090d;
+  --border-soft: rgba(255, 255, 255, 0.13);
+  --shadow-hard: #040508;
+  --highlight-edge: rgba(255, 255, 255, 0.08);
 
-  /* Backlit Handheld LCD Screen */
-  --lcd-bg: #12211a;
-  --lcd-bg-deep: #0b1611;
-  --lcd-grid: rgba(114, 240, 165, 0.06);
-  --lcd-ink: #e4f7ea;
-  --lcd-accent: #6ce89d;
-  --lcd-dim: #8bb59c;
+  /* Backlit Handheld LCD Screen (Matches LYCAN-01 Background #0C1713) */
+  --lcd-bg: #0c1713;
+  --lcd-bg-deep: #07100c;
+  --lcd-grid: rgba(98, 232, 155, 0.06);
+  --lcd-ink: #eafcf2;
+  --lcd-accent: #62e89b;
+  --lcd-dim: #7ea891;
 
-  /* Authentic Retro Hardware Accents */
-  --accent-primary: #b82552;       /* DMG-01 Burgundy Magenta */
-  --accent-primary-hover: #cf2f60;
-  --accent-cobalt: #2946a8;        /* Cartridge Label Indigo */
-  --accent-cobalt-hover: #3556c4;
-  --accent-gold: #c98c18;          /* Cartridge Gold Pin */
-  --accent-emerald: #1c8556;       /* Ready / Online LED */
+  /* Cyber-Retro Hardware Accents */
+  --accent-primary: #e04372;       /* Crimson-Magenta Action / Wolf LED */
+  --accent-primary-hover: #f05986;
+  --accent-cobalt: #4c6ef5;        /* Cartridge Label Indigo */
+  --accent-cobalt-hover: #6583ff;
+  --accent-gold: #e6b134;          /* Cartridge Gold Pin */
+  --accent-emerald: #38c783;       /* Ready / Online LED */
 
   --font-pixel: 'Silkscreen', monospace;
   --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -46,39 +45,6 @@
   --radius-chassis: 14px;
   --radius-window: 6px;
   --radius-control: 4px;
-}
-
-[data-shell="midnight"] {
-  /* Matte Graphite DevKit Dark Mode */
-  --desktop-bg: #111318;
-  --desktop-dot: rgba(255, 255, 255, 0.07);
-  --shell-surface: #1d2028;
-  --shell-raised: #262a34;
-  --shell-recessed: #15171e;
-  --shell-bezel: #0d0f14;
-  --shell-bezel-dark: #090b0f;
-
-  --ink-primary: #eceae4;
-  --ink-secondary: #c1c5d1;
-  --ink-muted: #8a90a2;
-  --border-hard: #090b0f;
-  --border-soft: rgba(255, 255, 255, 0.14);
-  --shadow-hard: #050608;
-  --highlight-edge: rgba(255, 255, 255, 0.08);
-
-  --lcd-bg: #0c1713;
-  --lcd-bg-deep: #070f0c;
-  --lcd-grid: rgba(98, 232, 155, 0.06);
-  --lcd-ink: #e8faf0;
-  --lcd-accent: #62e89b;
-  --lcd-dim: #7fa890;
-
-  --accent-primary: #de4371;
-  --accent-primary-hover: #ef5885;
-  --accent-cobalt: #4c6ef5;
-  --accent-cobalt-hover: #6482ff;
-  --accent-gold: #e6b134;
-  --accent-emerald: #38c783;
 }
 
 /* ==================== Reset & Base ==================== */
@@ -564,19 +530,94 @@ section {
   border-color: var(--lcd-accent);
 }
 
-.lcd-readout {
+.lcd-codec-box {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--lcd-bg-deep);
+  border: 1.5px solid rgba(98, 232, 155, 0.32);
+  border-radius: 5px;
+}
+
+.codec-wolf-btn {
+  position: relative;
+  width: 76px;
+  padding: 0;
+  background: #0c1713;
+  border: 2px solid var(--lcd-accent);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(98, 232, 155, 0.18);
+  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.codec-wolf-btn:hover {
+  transform: scale(1.04);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 14px rgba(224, 67, 114, 0.38);
+}
+
+.codec-wolf-btn.wolf-pulse {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 18px rgba(224, 67, 114, 0.55);
+}
+
+.codec-wolf-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.codec-wolf-id {
+  display: block;
+  width: 100%;
+  padding: 2px 0;
+  background: rgba(7, 16, 12, 0.92);
+  border-top: 1px solid rgba(98, 232, 155, 0.3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--lcd-accent);
+  text-align: center;
+}
+
+.codec-dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.codec-speaker-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--lcd-accent);
+  padding-bottom: 4px;
+  border-bottom: 1px dashed rgba(98, 232, 155, 0.25);
+}
+
+.codec-signal {
+  color: var(--accent-primary);
+}
+
+.codec-text-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  background: var(--lcd-bg-deep);
-  border: 1px solid rgba(108, 232, 157, 0.25);
-  border-radius: 4px;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.52;
   color: var(--lcd-ink);
-  min-height: 64px;
+  min-height: 44px;
 }
 
 .readout-prompt {
@@ -1928,6 +1969,152 @@ section {
   border-radius: 3px;
 }
 
+/* ==================== CYBER WEREWOLF COMPANION DOCK ==================== */
+.hw-switch-wolf {
+  border-color: var(--lcd-accent);
+}
+
+.wolf-dock {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9500;
+  width: 292px;
+  background: var(--shell-surface);
+  border: 2.5px solid var(--border-hard);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 var(--highlight-edge), 5px 5px 0 var(--shadow-hard);
+  overflow: hidden;
+  transition: width 0.16s ease;
+}
+
+.wolf-dock.collapsed {
+  width: 146px;
+}
+
+.wolf-dock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--shell-raised);
+  border-bottom: 2px solid var(--border-hard);
+}
+
+.wolf-dock.collapsed .wolf-dock-header {
+  border-bottom: none;
+}
+
+.wolf-dock-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  color: var(--lcd-accent);
+}
+
+.wolf-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lcd-accent);
+  box-shadow: 0 0 7px var(--lcd-accent);
+}
+
+.wolf-dock-toggle {
+  width: 22px;
+  height: 20px;
+  background: var(--shell-recessed);
+  border: 1.5px solid var(--border-hard);
+  border-radius: 3px;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wolf-dock-body {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  background: var(--lcd-bg);
+  align-items: start;
+}
+
+.wolf-dock.collapsed .wolf-dock-body {
+  display: none;
+}
+
+.wolf-avatar-trigger {
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  background: #0c1713;
+  border: 2px solid var(--lcd-accent);
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wolf-avatar-trigger:hover {
+  transform: scale(1.04);
+  border-color: var(--accent-primary);
+}
+
+.wolf-avatar-trigger.wolf-pulse {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 14px rgba(224, 67, 114, 0.55);
+}
+
+.wolf-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.wolf-speech-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wolf-speech {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--lcd-ink);
+}
+
+.wolf-quick-row {
+  display: flex;
+  gap: 6px;
+}
+
+.wolf-mini-btn {
+  flex: 1;
+  padding: 4px 6px;
+  background: rgba(98, 232, 155, 0.1);
+  border: 1px solid rgba(98, 232, 155, 0.35);
+  border-radius: 3px;
+  color: var(--lcd-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.wolf-mini-btn:hover {
+  background: var(--lcd-accent);
+  color: #07100c;
+}
+
 /* ==================== RETRO TRANSFER TOAST ==================== */
 .os-toast {
   position: fixed;
@@ -2052,6 +2239,21 @@ section {
   }
   .window-code {
     display: none;
+  }
+  .lcd-codec-box {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .codec-wolf-btn {
+    width: 62px;
+  }
+  .wolf-dock {
+    left: 12px;
+    bottom: 12px;
+    width: 256px;
+  }
+  .wolf-dock.collapsed {
+    width: 132px;
   }
 }
 

@@ -64,6 +64,28 @@
       setTimeout(() => tone(587.33, 'square', 0.05, 0.055), 55);
       setTimeout(() => tone(880, 'square', 0.09, 0.055), 115);
     },
+    howl: () => {
+      // 8-bit Cyber Werewolf synth howl glide
+      if (!sfxEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(540, now + 0.28);
+        osc.frequency.exponentialRampToValueAtTime(310, now + 0.42);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } catch (_) {}
+    },
     close: () => {
       tone(480, 'square', 0.04, 0.045);
       setTimeout(() => tone(310, 'square', 0.06, 0.045), 40);
@@ -74,8 +96,7 @@
   const sfxToggle = document.getElementById('sfx-toggle');
   const crtToggle = document.getElementById('crt-toggle');
   const crtOverlay = document.getElementById('crt-overlay');
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeToggleLabel = document.getElementById('theme-toggle-label');
+  const mascotPingNav = document.getElementById('mascot-ping-nav');
   const menuToggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
   const osClock = document.getElementById('os-clock');
@@ -116,24 +137,77 @@
     });
   }
 
-  function applyShell(shell) {
-    document.documentElement.setAttribute('data-shell', shell);
-    localStorage.setItem('rafly_shell', shell);
-    if (themeToggleLabel) {
-      themeToggleLabel.textContent = shell === 'dmg' ? 'DARK' : 'DMG';
+  // ==================== 2B. Cyber Werewolf Mascot (LYCAN-01) ====================
+  const wolfDock = document.getElementById('wolf-dock');
+  const wolfDockToggle = document.getElementById('wolf-dock-toggle');
+  const wolfPetBtn = document.getElementById('wolf-pet-btn');
+  const wolfHowlBtn = document.getElementById('wolf-howl-btn');
+  const wolfDlShortcut = document.getElementById('wolf-dl-shortcut');
+  const wolfSpeech = document.getElementById('wolf-speech');
+  const heroWolfBtn = document.getElementById('hero-wolf-btn');
+
+  const WOLF_QUIPS = [
+    'LYCAN-01 siaga! Semua 6 cartridge proyek siap dipasang dan diunduh.',
+    'Visor hijau aktif — tidak ada bug terdeteksi di sektor ini, bro.',
+    'Coba klik cartridge ASAK AR atau LaptoWise buat cek detail & paket unduhannya!',
+    'Mode malam penuh terkunci. Mata aman buat jelajah kode tengah malam.',
+    'Awooo-01! Tekan tombol Download buat ambil Project Dossier (.md) atau katalog lengkap.'
+  ];
+  let wolfQuipIdx = 0;
+
+  function pulseWolfAvatars() {
+    [heroWolfBtn, wolfPetBtn].forEach((el) => {
+      if (!el) return;
+      el.classList.remove('wolf-pulse');
+      void el.offsetWidth;
+      el.classList.add('wolf-pulse');
+      setTimeout(() => el.classList.remove('wolf-pulse'), 500);
+    });
+  }
+
+  function wolfSpeak(text, withHowl = false) {
+    if (wolfSpeech) wolfSpeech.textContent = text;
+    pulseWolfAvatars();
+    if (withHowl) SFX.howl();
+  }
+
+  function setWolfCollapsed(collapsed) {
+    if (!wolfDock || !wolfDockToggle) return;
+    wolfDock.classList.toggle('collapsed', collapsed);
+    wolfDockToggle.textContent = collapsed ? '+' : '−';
+    wolfDockToggle.setAttribute('aria-expanded', String(!collapsed));
+    localStorage.setItem('rafly_wolf_collapsed', String(collapsed));
+  }
+
+  const savedWolfCollapsed =
+    localStorage.getItem('rafly_wolf_collapsed') !== null
+      ? localStorage.getItem('rafly_wolf_collapsed') === 'true'
+      : window.innerWidth <= 768;
+  setWolfCollapsed(savedWolfCollapsed);
+
+  function triggerWolfGreeting() {
+    if (wolfDock && wolfDock.classList.contains('collapsed')) {
+      setWolfCollapsed(false);
     }
-  }
-  applyShell(localStorage.getItem('rafly_shell') || 'dmg');
-
-  function toggleShellTheme() {
-    const cur = document.documentElement.getAttribute('data-shell') || 'dmg';
-    applyShell(cur === 'dmg' ? 'midnight' : 'dmg');
-    SFX.snap();
+    const line = WOLF_QUIPS[wolfQuipIdx % WOLF_QUIPS.length];
+    wolfQuipIdx += 1;
+    wolfSpeak(line, true);
+    if (lcdReadoutText) lcdReadoutText.textContent = line;
   }
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', toggleShellTheme);
+  if (wolfDockToggle) {
+    wolfDockToggle.addEventListener('click', () => {
+      const next = !wolfDock.classList.contains('collapsed');
+      setWolfCollapsed(next);
+      SFX.tap();
+    });
   }
+
+  if (wolfPetBtn) wolfPetBtn.addEventListener('click', triggerWolfGreeting);
+  if (wolfHowlBtn) wolfHowlBtn.addEventListener('click', triggerWolfGreeting);
+  if (heroWolfBtn) heroWolfBtn.addEventListener('click', triggerWolfGreeting);
+  if (mascotPingNav) mascotPingNav.addEventListener('click', triggerWolfGreeting);
+  if (wolfDlShortcut) wolfDlShortcut.addEventListener('click', () => openDownloadCenter(null));
 
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
@@ -283,7 +357,10 @@
     }
     if (poseActiveName) poseActiveName.textContent = title;
     if (poseCounter) poseCounter.textContent = `${activePoseIdx + 1} / ${poseBtns.length}`;
-    if (!silent) SFX.tap();
+    if (!silent) {
+      SFX.tap();
+      wolfSpeak(`Pose aktif diganti ke "${title}". Cocok!`);
+    }
   }
 
   poseBtns.forEach((btn, idx) => {
@@ -293,7 +370,7 @@
     });
   });
 
-  // Physical D-Pad & A/B/Select/Start bindings
+  // Physical D-Pad & A/B/LYCAN/Start bindings
   const dpadUp = document.getElementById('dpad-up');
   const dpadDown = document.getElementById('dpad-down');
   const dpadLeft = document.getElementById('dpad-left');
@@ -307,7 +384,7 @@
   if (dpadDown) dpadDown.addEventListener('click', () => selectLcdTab(activeLcdTab + 1));
   if (dpadLeft) dpadLeft.addEventListener('click', () => selectPose(activePoseIdx - 1));
   if (dpadRight) dpadRight.addEventListener('click', () => selectPose(activePoseIdx + 1));
-  if (hwSelect) hwSelect.addEventListener('click', toggleShellTheme);
+  if (hwSelect) hwSelect.addEventListener('click', triggerWolfGreeting);
   if (hwStart) {
     hwStart.addEventListener('click', () => {
       SFX.confirm();
@@ -503,6 +580,7 @@
     if (item.externalUrl) {
       SFX.download();
       showToast('DOWNLOADING', `Membuka tautan unduhan: ${item.label}`, true);
+      wolfSpeak(`Link unduhan ${project.shortLabel} dibuka. Gas cek filenya!`);
       triggerUrlDownload(item.externalUrl, '');
       return;
     }
@@ -511,6 +589,7 @@
       const filename = (item.localPath || `${project.id}-brief.md`).split('/').pop();
       SFX.download();
       showToast('FILE TRANSFER', `Mengunduh ${filename}`, true);
+      wolfSpeak(`Transfer selesai! Dossier ${project.shortLabel} (${filename}) sudah dikirim.`);
       // Use Blob directly so it works reliably on both http:// and file://
       triggerBlobDownload(filename, buildBriefMarkdown(project));
       return;
@@ -520,6 +599,7 @@
       const filename = item.localPath.split('/').pop();
       SFX.download();
       showToast('FILE TRANSFER', `Mengunduh ${filename}`, true);
+      wolfSpeak(`Mantap! File ${filename} lagi diunduh ke perangkatmu.`);
       triggerUrlDownload(item.localPath, filename);
       return;
     }
@@ -829,6 +909,10 @@
     renderCartridgeRack();
     renderActiveProjectBay();
     SFX.snap();
+    const p = PROJECTS[activeProjectIndex];
+    if (p) {
+      wolfSpeak(`Cartridge ${p.code}: ${p.shortLabel} terpasang! ${p.downloads.length} slot paket unduhan tersedia.`);
+    }
   }
 
   function setProjectViewMode(mode) {
