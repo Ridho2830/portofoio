@@ -1525,6 +1525,282 @@ section {
   transition: width 0.25s ease;
 }
 
+/* ==================== ANIMATED TRACE RIM BORDER + MICRO-LIFT ==================== */
+@property --rim-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rimTrace {
+  from {
+    --rim-angle: 0deg;
+  }
+  to {
+    --rim-angle: 360deg;
+  }
+}
+
+/* Shared Animated Trace Rim Primitive for Buttons & Bordered Frames */
+.action-btn,
+.step-btn,
+.tab-filter,
+.modal-close-btn,
+.menu-trigger,
+.portrait-frame,
+.pose-thumb,
+.project-stage,
+.stage-visual,
+.download-box,
+.grid-project,
+.contact-panel,
+.dl-project-group {
+  position: relative;
+  isolation: isolate;
+}
+
+.action-btn,
+.step-btn,
+.tab-filter,
+.modal-close-btn,
+.menu-trigger,
+.pose-thumb,
+.grid-project {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease,
+    opacity 0.2s ease;
+}
+
+.action-btn::before,
+.step-btn::before,
+.tab-filter::before,
+.modal-close-btn::before,
+.menu-trigger::before,
+.portrait-frame::before,
+.pose-thumb::before,
+.project-stage::before,
+.stage-visual::before,
+.download-box::before,
+.grid-project::before,
+.contact-panel::before,
+.dl-project-group::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--rim-angle),
+    transparent 0deg 225deg,
+    rgba(212, 148, 58, 0.45) 265deg,
+    #f3c677 315deg,
+    var(--accent) 348deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.22s ease;
+}
+
+/* Inset exact perimeter inside overflow:hidden media & panel containers */
+.portrait-frame::before,
+.pose-thumb::before,
+.stage-visual::before,
+.download-box::before,
+.grid-project::before,
+.dl-project-group::before {
+  inset: 0;
+}
+
+/* Primary Brass Buttons: bright warm-chalk + gold trace rim */
+.action-primary::before {
+  background: conic-gradient(
+    from var(--rim-angle),
+    transparent 0deg 215deg,
+    rgba(237, 234, 228, 0.45) 265deg,
+    #fff7e6 318deg,
+    rgba(237, 234, 228, 0.85) 348deg,
+    transparent 360deg
+  );
+}
+
+/* Ready / Live Buttons: muted sage trace rim */
+.action-ready::before {
+  background: conic-gradient(
+    from var(--rim-angle),
+    transparent 0deg 220deg,
+    rgba(111, 176, 130, 0.4) 265deg,
+    #b6e3c2 318deg,
+    var(--status-ready) 348deg,
+    transparent 360deg
+  );
+}
+
+/* Activate Animated Trace Rim on Hover & Keyboard Focus */
+.action-btn:hover::before,
+.action-btn:focus-visible::before,
+.step-btn:hover::before,
+.step-btn:focus-visible::before,
+.tab-filter:hover::before,
+.tab-filter:focus-visible::before,
+.modal-close-btn:hover::before,
+.menu-trigger:hover::before,
+.portrait-frame:hover::before,
+.pose-thumb:hover::before,
+.project-stage:hover::before,
+.stage-visual:hover::before,
+.download-box:hover::before,
+.grid-project:hover::before,
+.contact-panel:hover::before,
+.dl-project-group:hover::before {
+  opacity: 1;
+  animation: rimTrace 2.2s linear infinite;
+}
+
+/* Micro-Lift & Tactile Feedback on Hover / Active */
+.action-btn:hover,
+.step-btn:hover,
+.tab-filter:hover,
+.modal-close-btn:hover,
+.menu-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.action-primary:hover {
+  box-shadow: 0 8px 22px rgba(212, 148, 58, 0.22);
+}
+
+.action-btn:active,
+.step-btn:active,
+.tab-filter:active,
+.modal-close-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.pose-thumb:hover {
+  transform: translateY(-2px);
+}
+
+.grid-project:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Project Index Rail & View Switcher Trace Hover */
+.rail-item {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.18s ease, border-left-color 0.18s ease, padding-left 0.2s ease;
+}
+
+.rail-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), rgba(243, 198, 119, 0.55), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-item:hover {
+  padding-left: 18px;
+}
+
+.rail-item:hover::after {
+  transform: scaleX(1);
+}
+
+.switch-btn {
+  position: relative;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.switch-btn:hover:not(.active) {
+  color: var(--accent);
+  background: rgba(212, 148, 58, 0.07);
+}
+
+/* Archive Ledger Row Trace Underline + Subtle Thumb Lift */
+.ledger-entry {
+  position: relative;
+}
+
+.ledger-entry::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), rgba(243, 198, 119, 0.35), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ledger-entry:hover::after {
+  transform: scaleX(1);
+}
+
+.ledger-entry .entry-thumb {
+  transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ledger-entry:hover .entry-thumb {
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+/* Smooth Hairline Trace on Navigation, Quiet Tools & Inline Links */
+.nav-link,
+.quiet-tool,
+.text-link,
+.social-link,
+.entry-link {
+  position: relative;
+}
+
+.nav-link::after,
+.quiet-tool::after,
+.social-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.quiet-tool:hover::after,
+.social-link:hover::after {
+  transform: scaleX(1);
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 980px) {
   .hero-grid,
