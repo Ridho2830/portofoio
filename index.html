@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261206d" />
+    <link rel="stylesheet" href="styles.css?v=20261206e" />
   </head>
   <body>
     <!-- Sticky Header -->
@@ -24,6 +24,7 @@
 
         <nav class="site-nav" id="nav-menu" aria-label="Navigasi utama">
           <a href="#about" class="nav-link">Profil</a>
+          <a href="#spatial" class="nav-link">3D Lab</a>
           <a href="#skills" class="nav-link">Keahlian</a>
           <a href="#projects" class="nav-link">Karya</a>
           <a href="#experience" class="nav-link">Arsip</a>
@@ -31,6 +32,15 @@
         </nav>
 
         <div class="header-tools">
+          <button
+            type="button"
+            id="toggle-3d-btn"
+            class="quiet-tool"
+            aria-pressed="true"
+            title="Aktifkan atau jeda animasi 3D Three.js"
+          >
+            3D: On
+          </button>
           <button
             type="button"
             id="sfx-toggle"
@@ -67,7 +77,8 @@
     <main>
       <!-- ==================== HERO ==================== -->
       <section id="hero" class="hero-band">
-        <div class="container">
+        <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+        <div class="container hero-container">
           <div class="hero-grid">
             <div class="hero-editorial">
               <p class="hero-context">Informatika Universitas Mataram, Lombok</p>
@@ -264,6 +275,79 @@
                   <dd>Vulnerability Disclosure UNRAM</dd>
                 </div>
               </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== INTERACTIVE 3D LAB (THREE.JS) ==================== -->
+      <section id="spatial" class="band">
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="section-heading">Eksplorasi 3D Interaktif</h2>
+              <p class="band-subtitle">
+                Dibangun langsung dengan Three.js WebGL — seret objek untuk memutar 360° atau ganti
+                model dan mode wireframe.
+              </p>
+            </div>
+          </div>
+
+          <div class="spatial-grid">
+            <div class="spatial-viewport" id="spatial-3d-stage">
+              <canvas
+                id="spatial-3d-canvas"
+                class="spatial-3d-canvas"
+                aria-label="Kanvas 3D Interaktif Three.js"
+              ></canvas>
+              <span class="spatial-hint">Seret untuk putar 360°</span>
+            </div>
+
+            <div class="spatial-panel">
+              <div>
+                <div class="spatial-meta" id="spatial-model-meta">
+                  Procedural Low-Poly • Three.js PBR
+                </div>
+                <h3 class="spatial-title" id="spatial-model-title">Cyber Wolf Emblem</h3>
+                <p class="spatial-desc" id="spatial-model-desc">
+                  Sculpting poligon rendah serigala cyber dengan material matte-graphite dan visor
+                  kuningan bercahaya.
+                </p>
+              </div>
+
+              <div class="spatial-model-switcher" role="group" aria-label="Pilih objek 3D">
+                <button type="button" class="tab-filter active" data-3d-model="wolf">
+                  Cyber Wolf
+                </button>
+                <button type="button" class="tab-filter" data-3d-model="relic">AR Relic</button>
+                <button type="button" class="tab-filter" data-3d-model="torus">Dev Torus</button>
+              </div>
+
+              <div class="spatial-controls">
+                <button
+                  type="button"
+                  id="spatial-wireframe-btn"
+                  class="action-btn action-outline action-sm"
+                  aria-pressed="false"
+                >
+                  Mode: Solid
+                </button>
+                <button
+                  type="button"
+                  id="spatial-spin-btn"
+                  class="action-btn action-outline action-sm"
+                  aria-pressed="true"
+                >
+                  Putar Otomatis: On
+                </button>
+                <button
+                  type="button"
+                  id="spatial-reset-btn"
+                  class="action-btn action-outline action-sm"
+                >
+                  Reset Sudut
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1102,8 +1186,9 @@
       </div>
     </div>
 
-    <script src="projects-data.js?v=20261206d"></script>
-    <script src="wolf-mascot.js?v=20261206d"></script>
-    <script src="script.js?v=20261206d"></script>
+    <script src="projects-data.js?v=20261206e"></script>
+    <script src="wolf-mascot.js?v=20261206e"></script>
+    <script src="script.js?v=20261206e"></script>
+    <script type="module" src="scene-3d.js?v=20261206e"></script>
   </body>
 </html>

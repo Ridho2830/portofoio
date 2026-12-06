@@ -245,8 +245,28 @@ section {
 
 /* ==================== HERO ==================== */
 .hero-band {
+  position: relative;
+  overflow: hidden;
   padding: 56px 0 48px;
   border-bottom: 1px solid var(--rule);
+}
+
+.hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+  transition: opacity 0.25s ease;
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 62% 48%, #000 35%, transparent 92%);
+  mask-image: radial-gradient(ellipse 85% 85% at 62% 48%, #000 35%, transparent 92%);
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -520,6 +540,106 @@ section {
   color: var(--ink-primary);
   font-weight: 500;
   text-align: right;
+}
+
+/* ==================== INTERACTIVE 3D LAB (THREE.JS) ==================== */
+.spatial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.spatial-viewport {
+  position: relative;
+  min-height: 360px;
+  background: radial-gradient(circle at 50% 45%, #201f1b 0%, #141412 72%);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.spatial-viewport.grabbing {
+  cursor: grabbing;
+}
+
+.spatial-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.spatial-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 4px 10px;
+  background: rgba(18, 18, 17, 0.85);
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  pointer-events: none;
+}
+
+.spatial-fallback {
+  height: 100%;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.spatial-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.spatial-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.spatial-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 10px;
+}
+
+.spatial-desc {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.spatial-model-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.spatial-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
 }
 
 /* ==================== SKILLS (CLEAN 3-COL GRID) ==================== */
@@ -1569,6 +1689,8 @@ section {
 .pose-thumb,
 .about-card,
 .facts-card,
+.spatial-viewport,
+.spatial-panel,
 .skill-tile,
 .project-stage,
 .stage-visual,
@@ -1610,6 +1732,8 @@ section {
 .pose-thumb::before,
 .about-card::before,
 .facts-card::before,
+.spatial-viewport::before,
+.spatial-panel::before,
 .skill-tile::before,
 .project-stage::before,
 .stage-visual::before,
@@ -1647,6 +1771,7 @@ section {
 
 .portrait-frame::before,
 .pose-thumb::before,
+.spatial-viewport::before,
 .stage-visual::before,
 .download-box::before,
 .grid-project::before,
@@ -1690,6 +1815,8 @@ section {
 .pose-thumb:hover::before,
 .about-card:hover::before,
 .facts-card:hover::before,
+.spatial-viewport:hover::before,
+.spatial-panel:hover::before,
 .skill-tile:hover::before,
 .project-stage:hover::before,
 .stage-visual:hover::before,
@@ -1764,6 +1891,7 @@ section {
 @media (max-width: 1024px) {
   .hero-grid,
   .about-grid,
+  .spatial-grid,
   .stage-top-grid,
   .contact-layout {
     grid-template-columns: 1fr;
