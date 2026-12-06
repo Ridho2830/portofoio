@@ -245,9 +245,9 @@
     });
   });
 
-  // ==================== 6. Stack Index Filter ====================
+  // ==================== 6. Skills Grid Filter ====================
   const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
-  const skillItems = document.querySelectorAll('.stack-row-item[data-skill-cat]');
+  const skillItems = document.querySelectorAll('.skill-tile[data-skill-cat]');
 
   skillFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -472,21 +472,21 @@
       return `
         <button
           type="button"
-          class="rail-item ${isActive ? 'active' : ''}"
+          class="selector-tab ${isActive ? 'active' : ''}"
           role="tab"
           aria-selected="${isActive}"
           data-project-idx="${idx}"
         >
-          <span class="rail-item-top">
-            <span class="rail-item-title">${escapeHtml(p.shortLabel)}</span>
-            <span class="rail-item-year">${escapeHtml(p.year.split(' ')[0])}</span>
+          <span class="selector-tab-top">
+            <span class="selector-tab-title">${escapeHtml(p.shortLabel)}</span>
+            <span class="selector-tab-year">${escapeHtml(p.year.split(' ')[0])}</span>
           </span>
-          <span class="rail-item-cat">${escapeHtml(p.category)}</span>
+          <span class="selector-tab-cat">${escapeHtml(p.category)}</span>
         </button>
       `;
     }).join('');
 
-    cartridgeRack.querySelectorAll('.rail-item').forEach((btn) => {
+    cartridgeRack.querySelectorAll('.selector-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectProject(parseInt(btn.dataset.projectIdx || '0', 10));
       });
@@ -552,19 +552,19 @@
       .join('');
 
     activeBay.innerHTML = `
-      <div
-        class="stage-visual inspect-dynamic-btn"
-        role="button"
-        tabindex="0"
-        title="Klik untuk memperbesar gambar proyek"
-      >
-        <img src="${escapeHtml(p.image)}" alt="Tampilan ${escapeHtml(p.title)}" />
-        <span class="stage-status">${escapeHtml(p.status)}</span>
-        <span class="frame-caption">Perbesar</span>
-      </div>
+      <div class="stage-top-grid">
+        <div
+          class="stage-visual inspect-dynamic-btn"
+          role="button"
+          tabindex="0"
+          title="Klik untuk memperbesar gambar proyek"
+        >
+          <img src="${escapeHtml(p.image)}" alt="Tampilan ${escapeHtml(p.title)}" />
+          <span class="stage-status">${escapeHtml(p.status)}</span>
+          <span class="frame-caption">Perbesar</span>
+        </div>
 
-      <div class="stage-content-grid">
-        <div>
+        <div class="stage-details">
           <div class="stage-meta-line">${escapeHtml(p.year)} — ${escapeHtml(p.role)}</div>
           <h3 class="stage-title">${escapeHtml(p.title)}</h3>
           <div class="stage-org">${escapeHtml(p.org)}</div>
@@ -596,14 +596,14 @@
             </a>
           </div>
         </div>
+      </div>
 
-        <div class="download-box">
-          <div class="download-box-head">
-            <span>Paket Unduhan</span>
-            <span>${(p.downloads || []).length} berkas</span>
-          </div>
-          <div>${downloadRows}</div>
+      <div class="download-box">
+        <div class="download-box-head">
+          <span>Paket Unduhan Proyek</span>
+          <span>${(p.downloads || []).length} berkas</span>
         </div>
+        <div class="download-grid-strip">${downloadRows}</div>
       </div>
     `;
 

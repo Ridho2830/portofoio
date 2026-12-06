@@ -14,18 +14,17 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261206c" />
+    <link rel="stylesheet" href="styles.css?v=20261206d" />
   </head>
   <body>
-    <!-- Minimal Architectural Header -->
+    <!-- Sticky Header -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
-        <a href="#hero" class="brand-mark">
-          <span class="brand-name">Rafly Ridho' Sukardi</span>
-        </a>
+        <a href="#hero" class="brand-mark">Rafly Ridho' Sukardi</a>
 
         <nav class="site-nav" id="nav-menu" aria-label="Navigasi utama">
           <a href="#about" class="nav-link">Profil</a>
+          <a href="#skills" class="nav-link">Keahlian</a>
           <a href="#projects" class="nav-link">Karya</a>
           <a href="#experience" class="nav-link">Arsip</a>
           <a href="#contact" class="nav-link">Kontak</a>
@@ -66,15 +65,13 @@
     </header>
 
     <main>
-      <!-- ==================== HERO EXHIBITION ==================== -->
+      <!-- ==================== HERO ==================== -->
       <section id="hero" class="hero-band">
         <div class="container">
           <div class="hero-grid">
             <div class="hero-editorial">
               <p class="hero-context">Informatika Universitas Mataram, Lombok</p>
-
               <h1 class="hero-headline">Rafly Ridho' Sukardi</h1>
-
               <p class="hero-statement">
                 Full-stack web developer, pembangun aplikasi Augmented Reality di Unity, dan asisten
                 praktikum laboratorium Informatika. Fokus merancang sistem yang rapi, fungsional,
@@ -94,7 +91,7 @@
               </div>
             </div>
 
-            <!-- Right Editorial Portrait & 7-Pose Selector -->
+            <!-- Balanced Right Portrait Card -->
             <div class="hero-portrait-col">
               <div
                 class="portrait-frame inspect-btn"
@@ -189,7 +186,7 @@
             </div>
           </div>
 
-          <!-- Architectural Fact Ledger -->
+          <!-- Symmetrical 4-Column Summary Strip -->
           <div class="hero-ledger" aria-label="Ringkasan rekam jejak">
             <div class="ledger-cell">
               <span class="ledger-key">Karya selesai</span>
@@ -204,22 +201,30 @@
               <span class="ledger-val">Asisten lab 4 mata kuliah</span>
             </div>
             <div class="ledger-cell">
-              <span class="ledger-key">Pengalaman industri</span>
+              <span class="ledger-key">Industri</span>
               <span class="ledger-val">PKL PT PLN Indonesia Power</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== ABOUT & STACK MATRIX ==================== -->
+      <!-- ==================== ABOUT (SYMMETRICAL 2-COL) ==================== -->
       <section id="about" class="band">
         <div class="container">
-          <div class="split-section">
-            <div class="about-narrative">
+          <div class="band-header">
+            <div>
               <h2 class="section-heading">Profil &amp; Praktik Kerja</h2>
+              <p class="band-subtitle">
+                Latar belakang akademik, fokus pengembangan, dan peran di kampus maupun industri.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-card">
               <p>
                 Saya mengembangkan aplikasi web dari sisi antarmuka hingga basis data dengan
-                perhatian khusus pada struktur kode yang mudah dirawat dan pengalaman pengguna yang
+                perhatian khusus pada struktur kode yang mudah dirawat dan alur penggunaan yang
                 jelas. Di Fakultas Teknik Universitas Mataram, saya aktif membimbing mahasiswa
                 sebagai asisten praktikum Algoritma &amp; Pemrograman, Struktur Data, Sistem
                 Digital, dan Jaringan Komputer.
@@ -227,10 +232,12 @@
               <p>
                 Di luar ranah web, saya membangun aplikasi Augmented Reality berbasis Unity &amp;
                 C# untuk edukasi dan pelestarian budaya lokal—termasuk aplikasi ASAK yang terdaftar
-                resmi pada HKI Kemenkumham RI—serta berkontribusi pada keamanan web lewat pelaporan
-                kerentanan etis di lingkungan kampus.
+                resmi pada HKI Kemenkumham RI—serta berkontribusi pada keamanan web melalui
+                pelaporan kerentanan etis di lingkungan kampus.
               </p>
+            </div>
 
+            <div class="facts-card">
               <dl class="profile-facts">
                 <div class="profile-fact">
                   <dt>Institusi</dt>
@@ -238,78 +245,121 @@
                 </div>
                 <div class="profile-fact">
                   <dt>Organisasi</dt>
-                  <dd>Himpunan Mahasiswa Informatika (HMIF FT-UNRAM)</dd>
+                  <dd>HMIF FT-UNRAM</dd>
+                </div>
+                <div class="profile-fact">
+                  <dt>Fokus Utama</dt>
+                  <dd>Full-Stack Web, AR/Unity &amp; AI</dd>
+                </div>
+                <div class="profile-fact">
+                  <dt>Pengalaman PKL</dt>
+                  <dd>PT PLN Indonesia Power UBP Jeranjang</dd>
+                </div>
+                <div class="profile-fact">
+                  <dt>Asisten Lab</dt>
+                  <dd>Alpro, Sisdig, Algodat &amp; Jarkom</dd>
                 </div>
                 <div class="profile-fact">
                   <dt>Keamanan Web</dt>
-                  <dd>Apresiasi Vulnerability Disclosure (Broken Access Control) UNRAM</dd>
+                  <dd>Vulnerability Disclosure UNRAM</dd>
                 </div>
               </dl>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- Honest Domain-Based Skill Matrix (No Fake Percentage Bars) -->
-            <div class="stack-index" id="skills">
-              <div class="stack-index-head">
-                <h3 class="sub-heading">Keahlian &amp; Perangkat</h3>
-                <div class="inline-filters" role="tablist" aria-label="Filter keahlian">
-                  <button type="button" class="tab-filter active" data-skill-filter="all">
-                    Semua
-                  </button>
-                  <button type="button" class="tab-filter" data-skill-filter="web">Web</button>
-                  <button type="button" class="tab-filter" data-skill-filter="ar">AR &amp; 3D</button>
-                  <button type="button" class="tab-filter" data-skill-filter="core">
-                    AI &amp; CS
-                  </button>
-                </div>
-              </div>
-
-              <ul class="stack-list" id="skills-grid">
-                <li class="stack-row-item" data-skill-cat="web">
-                  <span class="stack-name">HTML5, CSS3, JavaScript &amp; TypeScript</span>
-                  <span class="stack-proof">Antarmuka web modern, Next.js, React &amp; Tailwind</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="web">
-                  <span class="stack-name">PHP &amp; Laravel</span>
-                  <span class="stack-proof">Backend MVC untuk WMS PLN &amp; Reservasi Kampus</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="web">
-                  <span class="stack-name">MySQL &amp; Supabase</span>
-                  <span class="stack-proof">Skema inventaris, relasi data &amp; autentikasi</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="web">
-                  <span class="stack-name">Git, Vercel &amp; Android Build</span>
-                  <span class="stack-proof">Kolaborasi repositori, deploy produksi &amp; rilis APK</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="ar">
-                  <span class="stack-name">Unity 3D &amp; Unity 6</span>
-                  <span class="stack-proof">Pengembangan aplikasi edukasi ASAK &amp; KimiAR</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="ar">
-                  <span class="stack-name">Vuforia Augmented Reality</span>
-                  <span class="stack-proof">Pelacakan marker &amp; interaksi objek 3D mobile</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="ar">
-                  <span class="stack-name">C# (.NET / Unity)</span>
-                  <span class="stack-proof">Skrip logika aplikasi, animasi &amp; alur edukasi</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="core">
-                  <span class="stack-name">C, C++ &amp; Java</span>
-                  <span class="stack-proof">Algoritma, struktur data &amp; asistensi praktikum</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="core">
-                  <span class="stack-name">Python &amp; Machine Learning</span>
-                  <span class="stack-proof">Scripting, Scikit-Learn &amp; sertifikasi Dicoding</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="core">
-                  <span class="stack-name">AI &amp; Google Gemini API</span>
-                  <span class="stack-proof">Integrasi AI Advisor pada platform LaptoWise</span>
-                </li>
-                <li class="stack-row-item" data-skill-cat="core">
-                  <span class="stack-name">Web Security &amp; Audit</span>
-                  <span class="stack-proof">Pengujian Broken Access Control &amp; pelaporan etis</span>
-                </li>
-              </ul>
+      <!-- ==================== SKILLS (DEDICATED CLEAN 3-COL GRID) ==================== -->
+      <section id="skills" class="band">
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="section-heading">Keahlian &amp; Perangkat</h2>
+              <p class="band-subtitle">
+                Teknologi inti yang digunakan langsung dalam proyek produksi dan riset.
+              </p>
             </div>
+
+            <div class="inline-filters" role="tablist" aria-label="Filter keahlian">
+              <button type="button" class="tab-filter active" data-skill-filter="all">
+                Semua (11)
+              </button>
+              <button type="button" class="tab-filter" data-skill-filter="web">Web (4)</button>
+              <button type="button" class="tab-filter" data-skill-filter="ar">
+                AR &amp; 3D (3)
+              </button>
+              <button type="button" class="tab-filter" data-skill-filter="core">
+                AI &amp; CS (4)
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skills-grid">
+            <article class="skill-tile" data-skill-cat="web">
+              <span class="skill-domain">Web Frontend</span>
+              <h3 class="skill-title">HTML5, CSS3, JavaScript &amp; TypeScript</h3>
+              <p class="skill-proof">Antarmuka responsif, Next.js, React &amp; Tailwind CSS</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="web">
+              <span class="skill-domain">Web Backend</span>
+              <h3 class="skill-title">PHP &amp; Laravel</h3>
+              <p class="skill-proof">Arsitektur MVC untuk WMS PLN &amp; Reservasi Kampus</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="web">
+              <span class="skill-domain">Database</span>
+              <h3 class="skill-title">MySQL &amp; Supabase</h3>
+              <p class="skill-proof">Skema inventaris, relasi data &amp; autentikasi pengguna</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="web">
+              <span class="skill-domain">Deployment</span>
+              <h3 class="skill-title">Git, Vercel &amp; Android Build</h3>
+              <p class="skill-proof">Kolaborasi kode, deploy web produksi &amp; rilis APK</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="ar">
+              <span class="skill-domain">Game &amp; AR Engine</span>
+              <h3 class="skill-title">Unity 3D &amp; Unity 6</h3>
+              <p class="skill-proof">Pengembangan aplikasi edukasi ASAK &amp; KimiAR</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="ar">
+              <span class="skill-domain">3D Tracking</span>
+              <h3 class="skill-title">Vuforia Augmented Reality</h3>
+              <p class="skill-proof">Pelacakan marker real-time &amp; interaksi objek 3D</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="ar">
+              <span class="skill-domain">Scripting</span>
+              <h3 class="skill-title">C# (.NET / Unity)</h3>
+              <p class="skill-proof">Logika aplikasi AR, state, animasi &amp; UI mobile</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="core">
+              <span class="skill-domain">Core CS</span>
+              <h3 class="skill-title">C, C++ &amp; Java</h3>
+              <p class="skill-proof">Algoritma, struktur data &amp; asistensi laboratorium</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="core">
+              <span class="skill-domain">Data &amp; ML</span>
+              <h3 class="skill-title">Python &amp; Machine Learning</h3>
+              <p class="skill-proof">Scripting, Scikit-Learn &amp; sertifikasi Dicoding</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="core">
+              <span class="skill-domain">AI Integration</span>
+              <h3 class="skill-title">AI &amp; Google Gemini API</h3>
+              <p class="skill-proof">Integrasi AI Advisor pada platform LaptoWise</p>
+            </article>
+
+            <article class="skill-tile" data-skill-cat="core">
+              <span class="skill-domain">Security</span>
+              <h3 class="skill-title">Web Security &amp; Audit</h3>
+              <p class="skill-proof">Temuan Broken Access Control &amp; pelaporan etis UNRAM</p>
+            </article>
           </div>
         </div>
       </section>
@@ -321,7 +371,7 @@
             <div>
               <h2 class="section-heading">Karya Terpilih &amp; Unduhan</h2>
               <p class="band-subtitle">
-                Telusuri proyek yang telah diselesaikan dan unduh dokumentasi atau paket aplikasinya.
+                Pilih proyek untuk melihat detail, demo langsung, dan mengunduh paket berkasnya.
               </p>
             </div>
 
@@ -354,17 +404,17 @@
             </div>
           </div>
 
-          <!-- MODE A: Editorial Index Rail + Exhibition Stage -->
-          <div id="projects-deck-view" class="projects-exhibition">
-            <div class="project-rail-col">
+          <!-- MODE A: Full-Width Project Selector Bar + Spacious Showcase -->
+          <div id="projects-deck-view">
+            <div class="project-nav-bar">
               <div
-                class="project-rail"
+                class="project-selector-grid"
                 id="cartridge-rack"
                 role="tablist"
                 aria-label="Daftar proyek"
               ></div>
 
-              <div class="rail-stepper" id="deck-step-controls">
+              <div class="project-stepper" id="deck-step-controls">
                 <button
                   type="button"
                   id="project-prev-btn"
@@ -390,7 +440,7 @@
             </article>
           </div>
 
-          <!-- MODE B: All 6 Projects Exhibition Grid -->
+          <!-- MODE B: All 6 Projects Grid -->
           <div id="projects-grid-view" class="projects-grid" hidden>
             <!-- Populated dynamically from projects-data.js -->
           </div>
@@ -427,7 +477,7 @@
             </div>
           </div>
 
-          <div class="archive-ledger" id="archive-grid">
+          <div class="archive-grid" id="archive-grid">
             <!-- 1: Dicoding ML -->
             <article
               class="ledger-entry inspect-btn"
@@ -866,7 +916,7 @@
         </div>
       </section>
 
-      <!-- ==================== CONTACT BAND ==================== -->
+      <!-- ==================== CONTACT ==================== -->
       <section id="contact" class="band contact-band">
         <div class="container">
           <div class="contact-layout">
@@ -1052,8 +1102,8 @@
       </div>
     </div>
 
-    <script src="projects-data.js?v=20261206b"></script>
-    <script src="wolf-mascot.js?v=20261206b"></script>
-    <script src="script.js?v=20261206b"></script>
+    <script src="projects-data.js?v=20261206d"></script>
+    <script src="wolf-mascot.js?v=20261206d"></script>
+    <script src="script.js?v=20261206d"></script>
   </body>
 </html>
