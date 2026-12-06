@@ -12,16 +12,16 @@
 
   const PALETTE = {
     '.': null,
-    K: '#090d16', // crisp obsidian outline
-    W: '#f1f5f9', // fluffy ice-white cheeks, chest, paws, tail tip
-    G: '#94a3b8', // sleek silver-slate wolf fur
-    D: '#64748b', // fur shading
-    P: '#f472b6', // cute soft pink inner ears
-    C: '#38bdf8', // glowing ice-cyan cyber visor
-    L: '#bae6fd', // bright ice visor highlight
-    B: '#1e293b', // dark navy visor frame & collar
-    M: '#3b82f6', // electric blue collar LED & heart accent
-    Z: '#7dd3fc'  // sleepy floating ice-blue Zzz
+    K: '#121211', // matte warm carbon outline
+    W: '#edeae4', // unbleached chalk fluff
+    G: '#a19e95', // warm stone-silver wolf fur
+    D: '#6e6b64', // fur shading
+    P: '#d98982', // muted warm inner ears
+    C: '#e2a54e', // anodized brass/amber cyber visor
+    L: '#fae2b8', // warm brass visor highlight
+    B: '#2c2b28', // charcoal visor band & collar
+    M: '#d4943a', // brass collar LED & heart
+    Z: '#c8c3b8'  // calm chalk-stone sleep Zzz
   };
 
   // 22x18 Cute Chibi Cyber Wolf (facing RIGHT)
@@ -237,12 +237,12 @@
     if (ctx) ctx.imageSmoothingEnabled = false;
 
     const QUIPS = [
-      'Awoo~ ^-^ Klik salah satu proyek di atas buat lihat & unduh filenya!',
-      'Hehe, lagi patroli cari bug... aman semua bro!',
+      'Awoo~ Klik salah satu karya di atas untuk lihat detail dan unduh filenya.',
+      'Lagi patroli santai di lantai bawah... aman semua, bro.',
       'Double-click aku kalau mau aku ikutin kursor kamu~',
-      'Tema Obsidian + Ice Cyan ini cocok banget sama visor aku!',
-      'Klik tombol Download Center buat unduh Project Dossier (.md) ya~',
-      'Lagi santai di bawah layar. Elus aku lagi kalau bosen ^-^'
+      'Visor kuningan ini cocok banget sama tema gelap studio ini.',
+      'Buka Pusat Unduhan buat ambil Project Dossier (.md) atau katalog lengkap.',
+      'Kalau bosen, klik aku lagi ya ^-^'
     ];
     let quipIdx = 0;
 

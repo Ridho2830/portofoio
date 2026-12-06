@@ -1,12 +1,12 @@
 /**
- * Rafly Ridho' Sukardi — Modern Bento Portfolio Controller
+ * Rafly Ridho' Sukardi — Architectural Dark Studio Portfolio Controller
  * Features:
- * - Subtle optional 8-bit Web Audio SFX
- * - 7-Pose Portrait Switcher & Inspector Lightbox
- * - Interactive Featured Project Showcase + All-6 Bento Grid
+ * - Quiet optional 8-bit Web Audio SFX
+ * - 7-Pose Editorial Portrait Switcher & Inspector Lightbox
+ * - Exhibition Project Rail + All-6 Grid View
  * - Project Download Engine (auto-detects local files in downloads/, supports external URLs,
- *   and always downloads Project Dossier .md & Full Catalog via Blob fallback)
- * - Category Filters (Skills & Achievements) + Roaming Chibi Cyber Wolf Bridge
+ *   and always provides Project Dossier .md & Full Catalog via Blob fallback)
+ * - Category Filters (Stack & Archive) + Roaming Chibi Cyber Wolf Bridge
  */
 
 (function () {
@@ -14,7 +14,7 @@
 
   const PROJECTS = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
 
-  // ==================== 1. Subtle 8-Bit Web Audio SFX ====================
+  // ==================== 1. Optional Subtle Audio SFX ====================
   let audioCtx = null;
   let sfxEnabled = localStorage.getItem('rafly_sfx') !== 'false';
 
@@ -28,7 +28,7 @@
     }
   }
 
-  function tone(freq, type = 'triangle', duration = 0.05, vol = 0.04) {
+  function tone(freq, type = 'triangle', duration = 0.045, vol = 0.032) {
     if (!sfxEnabled) return;
     try {
       ensureAudio();
@@ -47,19 +47,19 @@
   }
 
   const SFX = {
-    tap: () => tone(520, 'triangle', 0.04, 0.035),
+    tap: () => tone(480, 'triangle', 0.035, 0.03),
     snap: () => {
-      tone(420, 'triangle', 0.045, 0.04);
-      setTimeout(() => tone(660, 'triangle', 0.06, 0.04), 40);
+      tone(380, 'triangle', 0.04, 0.035);
+      setTimeout(() => tone(600, 'triangle', 0.055, 0.035), 40);
     },
     confirm: () => {
-      tone(523.25, 'triangle', 0.045, 0.04);
-      setTimeout(() => tone(783.99, 'triangle', 0.07, 0.04), 50);
+      tone(523.25, 'triangle', 0.045, 0.035);
+      setTimeout(() => tone(783.99, 'triangle', 0.065, 0.035), 45);
     },
     download: () => {
-      tone(440, 'triangle', 0.045, 0.045);
-      setTimeout(() => tone(659.25, 'triangle', 0.05, 0.045), 55);
-      setTimeout(() => tone(880, 'triangle', 0.08, 0.045), 110);
+      tone(440, 'triangle', 0.045, 0.04);
+      setTimeout(() => tone(659.25, 'triangle', 0.045, 0.04), 50);
+      setTimeout(() => tone(880, 'triangle', 0.075, 0.04), 100);
     },
     bark: () => {
       if (!sfxEnabled) return;
@@ -70,10 +70,10 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(540, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-        osc.frequency.exponentialRampToValueAtTime(680, now + 0.16);
-        gain.gain.setValueAtTime(0.055, now);
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(840, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.16);
+        gain.gain.setValueAtTime(0.05, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -81,7 +81,7 @@
         osc.stop(now + 0.2);
       } catch (_) {}
     },
-    close: () => tone(360, 'triangle', 0.05, 0.035)
+    close: () => tone(340, 'triangle', 0.045, 0.03)
   };
 
   // ==================== 2. Header Controls & Scrollspy ====================
@@ -94,8 +94,7 @@
   function syncSfxUI() {
     if (!sfxToggle) return;
     sfxToggle.setAttribute('aria-pressed', String(sfxEnabled));
-    const dot = sfxToggle.querySelector('.status-dot');
-    if (dot) dot.classList.toggle('on', sfxEnabled);
+    sfxToggle.textContent = sfxEnabled ? 'Suara: On' : 'Suara: Off';
   }
   syncSfxUI();
 
@@ -154,9 +153,9 @@
       ? window.initCyberWolfPet({
           playCuteBark: () => SFX.bark(),
           onVisibilityChange: (visible) => {
-            if (!mascotPingNav) return;
-            const dot = mascotPingNav.querySelector('.status-dot');
-            if (dot) dot.classList.toggle('on', visible);
+            if (mascotPingNav) {
+              mascotPingNav.textContent = visible ? 'Lycan' : 'Lycan (Off)';
+            }
           }
         })
       : null;
@@ -194,16 +193,16 @@
 
     if (withProgress && toastTrack && toastFill) {
       toastTrack.hidden = false;
-      toastPct.textContent = '20%';
-      toastFill.style.width = '20%';
+      toastPct.textContent = '25%';
+      toastFill.style.width = '25%';
       setTimeout(() => {
-        toastPct.textContent = '72%';
-        toastFill.style.width = '72%';
+        toastPct.textContent = '78%';
+        toastFill.style.width = '78%';
       }, 110);
       setTimeout(() => {
         toastPct.textContent = '100%';
         toastFill.style.width = '100%';
-      }, 300);
+      }, 280);
     } else if (toastTrack) {
       toastTrack.hidden = true;
       toastPct.textContent = '';
@@ -242,20 +241,20 @@
       if (poseActiveName) poseActiveName.textContent = title;
       if (poseCounter) poseCounter.textContent = `${idx + 1} / ${poseBtns.length}`;
       SFX.tap();
-      wolfSpeak(`Pose diganti ke "${title}"~`);
+      wolfSpeak(`Foto profil diganti ke "${title}".`);
     });
   });
 
-  // ==================== 6. Skills Category Filter ====================
+  // ==================== 6. Stack Index Filter ====================
   const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
-  const skillCards = document.querySelectorAll('.skill-card[data-skill-cat]');
+  const skillItems = document.querySelectorAll('.stack-row-item[data-skill-cat]');
 
   skillFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.skillFilter;
       skillFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      skillCards.forEach((card) => {
-        card.hidden = cat !== 'all' && card.dataset.skillCat !== cat;
+      skillItems.forEach((item) => {
+        item.hidden = cat !== 'all' && item.dataset.skillCat !== cat;
       });
       SFX.tap();
     });
@@ -278,11 +277,11 @@
     PROJECTS.forEach((project) => {
       (project.downloads || []).forEach((item) => {
         if (item.externalUrl) {
-          fileAvailability.set(item.id, { exists: true, sizeText: 'Tautan Eksternal' });
+          fileAvailability.set(item.id, { exists: true, sizeText: 'Tautan eksternal' });
           return;
         }
         if (item.isBrief) {
-          fileAvailability.set(item.id, { exists: true, sizeText: 'Siap Unduh (.md)' });
+          fileAvailability.set(item.id, { exists: true, sizeText: 'Siap diunduh (.md)' });
           return;
         }
         if (!canFetch || !item.localPath) {
@@ -294,7 +293,7 @@
           .then((res) => {
             if (res.ok) {
               const len = parseInt(res.headers.get('content-length') || '0', 10);
-              const sizeLabel = len ? `Siap Unduh (${formatBytes(len)})` : 'Siap Unduh';
+              const sizeLabel = len ? `Siap diunduh (${formatBytes(len)})` : 'Siap diunduh';
               fileAvailability.set(item.id, { exists: true, sizeText: sizeLabel });
             } else {
               fileAvailability.set(item.id, {
@@ -413,8 +412,8 @@
 
     if (item.externalUrl) {
       SFX.download();
-      showToast('DOWNLOADING', `Membuka tautan unduhan: ${item.label}`, true);
-      wolfSpeak(`Link unduhan ${project.shortLabel} dibuka! ^-^`);
+      showToast('Mengunduh', `Membuka tautan unduhan: ${item.label}`, true);
+      wolfSpeak(`Link unduhan ${project.shortLabel} dibuka.`);
       triggerUrlDownload(item.externalUrl, '');
       return;
     }
@@ -422,8 +421,8 @@
     if (item.isBrief) {
       const filename = (item.localPath || `${project.id}-brief.md`).split('/').pop();
       SFX.download();
-      showToast('UNDUHAN BERHASIL', `Mengunduh ${filename}`, true);
-      wolfSpeak(`Yeay! Dossier ${project.shortLabel} (${filename}) sudah diunduh~`);
+      showToast('Unduhan selesai', `File ${filename} berhasil diunduh.`, true);
+      wolfSpeak(`Dossier ${project.shortLabel} (${filename}) sudah diunduh~`);
       triggerBlobDownload(filename, buildBriefMarkdown(project));
       return;
     }
@@ -431,21 +430,21 @@
     if (status.exists && item.localPath) {
       const filename = item.localPath.split('/').pop();
       SFX.download();
-      showToast('UNDUHAN BERHASIL', `Mengunduh ${filename}`, true);
-      wolfSpeak(`Sip! File ${filename} lagi dikirim ke perangkatmu~`);
+      showToast('Unduhan dimulai', `Mengunduh ${filename}`, true);
+      wolfSpeak(`File ${filename} sedang dikirim ke perangkatmu.`);
       triggerUrlDownload(item.localPath, filename);
       return;
     }
 
     SFX.tap();
     showToast(
-      'FILE BELUM TERSEDIA',
-      `Taruh file di "${item.localPath}" atau isi externalUrl di projects-data.js. Sementara itu kamu bisa unduh Project Dossier (.md).`,
+      'File belum diunggah',
+      `Letakkan file di "${item.localPath}" atau isi externalUrl di projects-data.js. Sementara itu kamu bisa unduh Project Dossier (.md).`,
       false
     );
   }
 
-  // ==================== 8. Projects Showcase & All-6 Grid ====================
+  // ==================== 8. Projects Exhibition Rail & Grid ====================
   const cartridgeRack = document.getElementById('cartridge-rack');
   const activeBay = document.getElementById('active-project-bay');
   const projectsDeckView = document.getElementById('projects-deck-view');
@@ -473,18 +472,21 @@
       return `
         <button
           type="button"
-          class="project-tab-btn ${isActive ? 'active' : ''}"
+          class="rail-item ${isActive ? 'active' : ''}"
           role="tab"
           aria-selected="${isActive}"
           data-project-idx="${idx}"
         >
-          <span class="tab-num">${String(idx + 1).padStart(2, '0')}</span>
-          <span>${escapeHtml(p.shortLabel)}</span>
+          <span class="rail-item-top">
+            <span class="rail-item-title">${escapeHtml(p.shortLabel)}</span>
+            <span class="rail-item-year">${escapeHtml(p.year.split(' ')[0])}</span>
+          </span>
+          <span class="rail-item-cat">${escapeHtml(p.category)}</span>
         </button>
       `;
     }).join('');
 
-    cartridgeRack.querySelectorAll('.project-tab-btn').forEach((btn) => {
+    cartridgeRack.querySelectorAll('.rail-item').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectProject(parseInt(btn.dataset.projectIdx || '0', 10));
       });
@@ -494,12 +496,12 @@
   function renderDownloadRowHTML(project, item) {
     const state = fileAvailability.get(item.id) || {
       exists: Boolean(item.isBrief || item.externalUrl),
-      sizeText: item.isBrief ? 'Siap Unduh (.md)' : `Taruh di ${item.localPath}`
+      sizeText: item.isBrief ? 'Siap diunduh (.md)' : `Taruh di ${item.localPath}`
     };
     const fmtClass = `fmt-${(item.format || 'md').toLowerCase()}`;
     const ready = state.exists;
-    const btnClass = ready ? (item.isBrief ? 'btn-secondary' : 'btn-mint') : 'btn-ghost';
-    const btnText = ready ? 'Unduh' : 'Info File';
+    const btnClass = ready ? (item.isBrief ? 'action-outline' : 'action-ready') : 'action-outline';
+    const btnText = ready ? 'Unduh' : 'Info';
 
     return `
       <div class="dl-file-row">
@@ -512,7 +514,7 @@
         </div>
         <button
           type="button"
-          class="btn btn-xs ${btnClass} trigger-dl-btn"
+          class="action-btn action-xs ${btnClass} trigger-dl-btn"
           data-project-id="${escapeHtml(project.id)}"
           data-dl-id="${escapeHtml(item.id)}"
         >
@@ -540,79 +542,67 @@
     if (!activeBay || !PROJECTS.length) return;
     const p = PROJECTS[activeProjectIndex];
     if (slotIndicator) {
-      slotIndicator.textContent = `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(
-        PROJECTS.length
-      ).padStart(2, '0')}`;
+      slotIndicator.textContent = `${activeProjectIndex + 1} / ${PROJECTS.length}`;
     }
 
     const downloadRows = (p.downloads || []).map((item) => renderDownloadRowHTML(p, item)).join('');
     const highlightsHTML = (p.highlights || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
     const tagsHTML = (p.tags || [])
-      .map((tag) => `<span class="stack-tag">${escapeHtml(tag)}</span>`)
+      .map((tag) => `<span class="tag-item">${escapeHtml(tag)}</span>`)
       .join('');
 
     activeBay.innerHTML = `
-      <div class="project-left-col">
-        <div
-          class="project-preview-box inspect-dynamic-btn"
-          role="button"
-          tabindex="0"
-          title="Klik untuk memperbesar tampilan proyek"
-        >
-          <img src="${escapeHtml(p.image)}" alt="Tampilan ${escapeHtml(p.title)}" />
-          <span class="preview-status-badge">${escapeHtml(p.status)}</span>
-          <span class="zoom-pill">Perbesar</span>
-        </div>
-
-        <div class="download-panel">
-          <div class="download-panel-head">
-            <span>Paket Unduhan Proyek</span>
-            <span>${(p.downloads || []).length} File</span>
-          </div>
-          <div>
-            ${downloadRows}
-          </div>
-        </div>
+      <div
+        class="stage-visual inspect-dynamic-btn"
+        role="button"
+        tabindex="0"
+        title="Klik untuk memperbesar gambar proyek"
+      >
+        <img src="${escapeHtml(p.image)}" alt="Tampilan ${escapeHtml(p.title)}" />
+        <span class="stage-status">${escapeHtml(p.status)}</span>
+        <span class="frame-caption">Perbesar</span>
       </div>
 
-      <div class="project-right-col">
-        <div class="project-meta-row">
-          <span class="meta-pill">${escapeHtml(p.year)}</span>
-          <span class="meta-pill">${escapeHtml(p.category)}</span>
-          <span class="meta-pill">${escapeHtml(p.role)}</span>
+      <div class="stage-content-grid">
+        <div>
+          <div class="stage-meta-line">${escapeHtml(p.year)} — ${escapeHtml(p.role)}</div>
+          <h3 class="stage-title">${escapeHtml(p.title)}</h3>
+          <div class="stage-org">${escapeHtml(p.org)}</div>
+          <p class="stage-desc">${escapeHtml(p.description)}</p>
+          <ul class="stage-highlights">${highlightsHTML}</ul>
+          <div class="stage-tags">${tagsHTML}</div>
+          <div class="stage-actions">
+            <button
+              type="button"
+              class="action-btn action-primary action-sm open-project-dl-modal"
+              data-project-id="${escapeHtml(p.id)}"
+            >
+              Unduh Proyek
+            </button>
+            ${
+              p.liveUrl
+                ? `<a href="${escapeHtml(
+                    p.liveUrl
+                  )}" target="_blank" rel="noopener noreferrer" class="action-btn action-ready action-sm">Buka Live Demo ↗</a>`
+                : ''
+            }
+            <a
+              href="${escapeHtml(p.repoUrl || 'https://github.com/ridho2830')}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-btn action-outline action-sm"
+            >
+              GitHub ↗
+            </a>
+          </div>
         </div>
 
-        <h3 class="project-title">${escapeHtml(p.title)}</h3>
-        <div class="project-org">${escapeHtml(p.org)}</div>
-        <p class="project-desc">${escapeHtml(p.description)}</p>
-
-        <ul class="project-highlights">${highlightsHTML}</ul>
-
-        <div class="stack-row">${tagsHTML}</div>
-
-        <div class="project-cta-row">
-          <button
-            type="button"
-            class="btn btn-primary btn-sm open-project-dl-modal"
-            data-project-id="${escapeHtml(p.id)}"
-          >
-            Unduh Proyek
-          </button>
-          ${
-            p.liveUrl
-              ? `<a href="${escapeHtml(
-                  p.liveUrl
-                )}" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-sm">Live Demo ↗</a>`
-              : ''
-          }
-          <a
-            href="${escapeHtml(p.repoUrl || 'https://github.com/ridho2830')}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-ghost btn-sm"
-          >
-            GitHub ↗
-          </a>
+        <div class="download-box">
+          <div class="download-box-head">
+            <span>Paket Unduhan</span>
+            <span>${(p.downloads || []).length} berkas</span>
+          </div>
+          <div>${downloadRows}</div>
         </div>
       </div>
     `;
@@ -624,7 +614,7 @@
           p.title,
           p.image,
           p.description,
-          `${p.year} • ${p.role} • ${p.org}`,
+          `${p.year} — ${p.role}, ${p.org}`,
           p.liveUrl || p.repoUrl || ''
         );
       };
@@ -649,44 +639,41 @@
     if (!projectsGridView) return;
     projectsGridView.innerHTML = PROJECTS.map(
       (p, idx) => `
-      <article class="bento-card grid-project-card">
-        <div class="grid-project-thumb" data-inspect-idx="${idx}" role="button" tabindex="0">
+      <article class="grid-project">
+        <div class="grid-project-visual" data-inspect-idx="${idx}" role="button" tabindex="0">
           <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />
-          <span class="preview-status-badge">${escapeHtml(p.status)}</span>
+          <span class="stage-status">${escapeHtml(p.status)}</span>
         </div>
         <div class="grid-project-body">
-          <div class="project-meta-row">
-            <span class="meta-pill">${escapeHtml(p.year)}</span>
-            <span class="meta-pill">${escapeHtml(p.category)}</span>
-          </div>
+          <div class="stage-meta-line">${escapeHtml(p.year)} — ${escapeHtml(p.category)}</div>
           <h3 class="grid-project-title">${escapeHtml(p.title)}</h3>
           <p class="grid-project-summary">${escapeHtml(p.summary)}</p>
-          <div class="stack-row">
+          <div class="stage-tags">
             ${(p.tags || [])
               .slice(0, 4)
-              .map((t) => `<span class="stack-tag">${escapeHtml(t)}</span>`)
+              .map((t) => `<span class="tag-item">${escapeHtml(t)}</span>`)
               .join('')}
           </div>
           <div class="grid-project-actions">
             <button
               type="button"
-              class="btn btn-primary btn-xs grid-dl-btn"
+              class="action-btn action-primary action-xs grid-dl-btn"
               data-project-id="${escapeHtml(p.id)}"
             >
               Unduh Proyek
             </button>
             <button
               type="button"
-              class="btn btn-ghost btn-xs grid-open-deck-btn"
+              class="action-btn action-outline action-xs grid-open-deck-btn"
               data-project-idx="${idx}"
             >
-              Detail
+              Lihat Detail
             </button>
             ${
               p.liveUrl
                 ? `<a href="${escapeHtml(
                     p.liveUrl
-                  )}" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-xs">Live ↗</a>`
+                  )}" target="_blank" rel="noopener noreferrer" class="action-btn action-ready action-xs">Live ↗</a>`
                 : ''
             }
           </div>
@@ -707,7 +694,7 @@
       });
     });
 
-    projectsGridView.querySelectorAll('.grid-project-thumb').forEach((thumb) => {
+    projectsGridView.querySelectorAll('.grid-project-visual').forEach((thumb) => {
       thumb.addEventListener('click', () => {
         const idx = parseInt(thumb.dataset.inspectIdx || '0', 10);
         const p = PROJECTS[idx];
@@ -716,7 +703,7 @@
             p.title,
             p.image,
             p.description,
-            `${p.year} • ${p.role} • ${p.org}`,
+            `${p.year} — ${p.role}, ${p.org}`,
             p.liveUrl || p.repoUrl || ''
           );
         }
@@ -732,7 +719,7 @@
     SFX.snap();
     const p = PROJECTS[activeProjectIndex];
     if (p) {
-      wolfSpeak(`Lihat ${p.shortLabel}: ${p.downloads.length} paket unduhan tersedia~`);
+      wolfSpeak(`Menampilkan ${p.shortLabel} (${p.downloads.length} berkas unduhan).`);
     }
   }
 
@@ -777,8 +764,8 @@
     const filtered = projectId ? PROJECTS.filter((p) => p.id === projectId) : PROJECTS;
 
     if (projectId && filtered.length === 1) {
-      dlModalHeading.textContent = `Unduh Paket — ${filtered[0].shortLabel}`;
-      dlModalSub.textContent = `Pilih file untuk ${filtered[0].title}. Dokumentasi Project Dossier (.md) selalu siap diunduh langsung.`;
+      dlModalHeading.textContent = `Paket Unduhan — ${filtered[0].shortLabel}`;
+      dlModalSub.textContent = `Pilih berkas untuk ${filtered[0].title}. Project Dossier (.md) selalu siap diunduh langsung.`;
     } else {
       dlModalHeading.textContent = 'Pusat Unduhan Semua Proyek';
       dlModalSub.textContent =
@@ -791,7 +778,7 @@
       <div class="dl-project-group">
         <div class="dl-project-head">
           <span class="dl-project-head-title">${escapeHtml(p.title)}</span>
-          <span class="dl-project-head-code">${escapeHtml(p.code)} • ${escapeHtml(p.year)}</span>
+          <span class="dl-project-head-code">${escapeHtml(p.year)}</span>
         </div>
         <div>
           ${(p.downloads || []).map((item) => renderDownloadRowHTML(p, item)).join('')}
@@ -804,7 +791,7 @@
     if (projectId && filtered.length === 1) {
       const showAllWrap = document.createElement('div');
       showAllWrap.style.marginTop = '4px';
-      showAllWrap.innerHTML = `<button type="button" class="btn btn-ghost btn-xs" id="dl-show-all-btn">Lihat Paket Semua 6 Proyek</button>`;
+      showAllWrap.innerHTML = `<button type="button" class="action-btn action-outline action-xs" id="dl-show-all-btn">Tampilkan Semua 6 Proyek</button>`;
       dlModalList.appendChild(showAllWrap);
       showAllWrap.querySelector('#dl-show-all-btn').addEventListener('click', () => {
         activeDlModalProjectId = null;
@@ -847,22 +834,22 @@
   if (downloadCatalogBtn) {
     downloadCatalogBtn.addEventListener('click', () => {
       SFX.download();
-      showToast('KATALOG DIUNDUH', 'Mengunduh Rafly-Ridho-Portfolio-Catalog.md', true);
-      wolfSpeak('Katalog lengkap 6 proyek sudah terunduh! ^-^');
+      showToast('Katalog diunduh', 'Rafly-Ridho-Portfolio-Catalog.md berhasil dibuat.', true);
+      wolfSpeak('Katalog lengkap 6 proyek sudah diunduh!');
       triggerBlobDownload('Rafly-Ridho-Portfolio-Catalog.md', buildFullCatalogMarkdown());
     });
   }
 
-  // ==================== 10. Achievements Filter ====================
+  // ==================== 10. Archive Filter ====================
   const questFilterBtns = document.querySelectorAll('[data-quest-filter]');
-  const archiveCards = document.querySelectorAll('.archive-card[data-quest-cat]');
+  const archiveEntries = document.querySelectorAll('.ledger-entry[data-quest-cat]');
 
   questFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.questFilter;
       questFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      archiveCards.forEach((card) => {
-        card.hidden = cat !== 'all' && card.dataset.questCat !== cat;
+      archiveEntries.forEach((entry) => {
+        entry.hidden = cat !== 'all' && entry.dataset.questCat !== cat;
       });
       SFX.tap();
     });
@@ -882,7 +869,7 @@
 
   function openModal(title, mediaSrc, desc, meta, link) {
     if (!modal) return;
-    if (modalTitleText) modalTitleText.textContent = 'Preview';
+    if (modalTitleText) modalTitleText.textContent = 'Pratinjau';
     if (modalHeadingText) modalHeadingText.textContent = title;
     if (modalDescText) modalDescText.textContent = desc;
     if (modalMetaText) modalMetaText.textContent = meta || 'Terverifikasi';
@@ -940,7 +927,7 @@
       if (e.target.closest('a')) return;
       e.stopPropagation();
       openModal(
-        trigger.dataset.title || 'Preview',
+        trigger.dataset.title || 'Pratinjau',
         trigger.dataset.img || '',
         trigger.dataset.desc || '',
         trigger.dataset.meta || '',
@@ -973,10 +960,10 @@
       try {
         await navigator.clipboard.writeText(email);
         SFX.confirm();
-        showToast('DISALIN', `Email disalin: ${email}`);
-        wolfSpeak('Alamat email masuk clipboard! Siap kirim pesan~');
+        showToast('Disalin', `Alamat email disalin: ${email}`);
+        wolfSpeak('Alamat email masuk clipboard!');
       } catch (_) {
-        showToast('EMAIL', email);
+        showToast('Email', email);
       }
     });
   }
