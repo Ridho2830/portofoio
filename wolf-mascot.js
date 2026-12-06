@@ -12,16 +12,16 @@
 
   const PALETTE = {
     '.': null,
-    K: '#0e1118', // crisp dark outline
-    W: '#edf4fc', // fluffy white cheeks, chest, paws, tail tip
-    G: '#94a3b8', // soft silver-blue wolf fur
+    K: '#090d16', // crisp obsidian outline
+    W: '#f1f5f9', // fluffy ice-white cheeks, chest, paws, tail tip
+    G: '#94a3b8', // sleek silver-slate wolf fur
     D: '#64748b', // fur shading
-    P: '#f48fb1', // cute pink inner ears
-    C: '#62e89b', // glowing mint cyber visor
-    L: '#c8ffe0', // bright visor highlight
-    B: '#262c3a', // dark cyber visor band & collar
-    M: '#e04372', // crimson-magenta collar LED & heart
-    Z: '#68d5ff'  // sleepy floating Zzz
+    P: '#f472b6', // cute soft pink inner ears
+    C: '#38bdf8', // glowing ice-cyan cyber visor
+    L: '#bae6fd', // bright ice visor highlight
+    B: '#1e293b', // dark navy visor frame & collar
+    M: '#3b82f6', // electric blue collar LED & heart accent
+    Z: '#7dd3fc'  // sleepy floating ice-blue Zzz
   };
 
   // 22x18 Cute Chibi Cyber Wolf (facing RIGHT)
@@ -219,36 +219,7 @@
     const onVisibilityChange =
       typeof options.onVisibilityChange === 'function' ? options.onVisibilityChange : () => {};
 
-    // 1. Hero LCD Codec Mini Animated Wolf
-    const heroCanvas = document.getElementById('hero-wolf-canvas');
-    let heroCtx = null;
-    let heroHappyUntil = 0;
-    let heroTick = 0;
-
-    if (heroCanvas) {
-      heroCanvas.width = 66;
-      heroCanvas.height = 54;
-      heroCtx = heroCanvas.getContext('2d');
-      if (heroCtx) heroCtx.imageSmoothingEnabled = false;
-    }
-
-    function renderHeroWolf() {
-      if (!heroCtx) return;
-      heroTick++;
-      const now = Date.now();
-      let frame = 'idle1';
-      if (now < heroHappyUntil) frame = 'happy';
-      else if (heroTick % 17 === 0) frame = 'blink';
-      else if (heroTick % 2 === 1) frame = 'idle2';
-      drawFrame(heroCtx, frame, 3, false, 0);
-    }
-
-    if (heroCtx) {
-      renderHeroWolf();
-      setInterval(renderHeroWolf, 340);
-    }
-
-    // 2. Live Roaming Wolf Pet at Bottom of Viewport
+    // Live Roaming Wolf Pet at Bottom of Viewport
     const stage = document.getElementById('wolf-pet');
     const spriteBtn = document.getElementById('wolf-sprite-btn');
     const canvas = document.getElementById('wolf-canvas');
@@ -266,10 +237,10 @@
     if (ctx) ctx.imageSmoothingEnabled = false;
 
     const QUIPS = [
-      'Awoo~ ^-^ Klik cartridge proyek di atas buat liat & download filenya!',
-      'Hehe, lagi jalan-jalan patroli cari bug... aman semua bro!',
+      'Awoo~ ^-^ Klik salah satu proyek di atas buat lihat & unduh filenya!',
+      'Hehe, lagi patroli cari bug... aman semua bro!',
       'Double-click aku kalau mau aku ikutin kursor kamu~',
-      'Keren kan portofolio Rafly? Cobain tombol D-Pad konsolnya juga!',
+      'Tema Obsidian + Ice Cyan ini cocok banget sama visor aku!',
       'Klik tombol Download Center buat unduh Project Dossier (.md) ya~',
       'Lagi santai di bawah layar. Elus aku lagi kalau bosen ^-^'
     ];
@@ -316,8 +287,6 @@
       pet.stateUntil = Date.now() + 1450;
       pet.hopUntil = Date.now() + 420;
       pet.idleStreak = 0;
-      heroHappyUntil = Date.now() + 1600;
-      renderHeroWolf();
       if (withBark) playCuteBark();
       onSpeak(text);
 

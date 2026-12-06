@@ -1,13 +1,12 @@
 /**
- * RAFLY.OS // Handheld DevKit Portfolio Engine
+ * Rafly Ridho' Sukardi — Modern Bento Portfolio Controller
  * Features:
- * - 8-Bit Web Audio Synthesizer (SFX Toggle)
- * - DMG Light / Midnight Graphite Shell Switcher + CRT Scanline Toggle
- * - Interactive LCD Tabs, 7-Pose Portrait Switcher & Working D-Pad / A-B Hardware Controls
- * - Tactile Project Cartridge Bay + All-6 Grid Mode
- * - Project Download Engine (Auto-detects local files in downloads/, supports external URLs,
- *   and always provides working Project Brief .md & Full Catalog downloads with Blob fallback)
- * - Category Filters (Skills & Achievements) + Retro OS Inspector Lightbox
+ * - Subtle optional 8-bit Web Audio SFX
+ * - 7-Pose Portrait Switcher & Inspector Lightbox
+ * - Interactive Featured Project Showcase + All-6 Bento Grid
+ * - Project Download Engine (auto-detects local files in downloads/, supports external URLs,
+ *   and always downloads Project Dossier .md & Full Catalog via Blob fallback)
+ * - Category Filters (Skills & Achievements) + Roaming Chibi Cyber Wolf Bridge
  */
 
 (function () {
@@ -15,7 +14,7 @@
 
   const PROJECTS = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
 
-  // ==================== 1. Web Audio 8-Bit Synth ====================
+  // ==================== 1. Subtle 8-Bit Web Audio SFX ====================
   let audioCtx = null;
   let sfxEnabled = localStorage.getItem('rafly_sfx') !== 'false';
 
@@ -29,7 +28,7 @@
     }
   }
 
-  function tone(freq, type = 'square', duration = 0.06, vol = 0.05) {
+  function tone(freq, type = 'triangle', duration = 0.05, vol = 0.04) {
     if (!sfxEnabled) return;
     try {
       ensureAudio();
@@ -44,28 +43,25 @@
       gain.connect(audioCtx.destination);
       osc.start();
       osc.stop(audioCtx.currentTime + duration);
-    } catch (_) {
-      // Ignore autoplay errors
-    }
+    } catch (_) {}
   }
 
   const SFX = {
-    tap: () => tone(520, 'square', 0.04, 0.045),
+    tap: () => tone(520, 'triangle', 0.04, 0.035),
     snap: () => {
-      tone(340, 'triangle', 0.05, 0.06);
-      setTimeout(() => tone(640, 'square', 0.07, 0.05), 45);
+      tone(420, 'triangle', 0.045, 0.04);
+      setTimeout(() => tone(660, 'triangle', 0.06, 0.04), 40);
     },
     confirm: () => {
-      tone(523.25, 'square', 0.05, 0.05);
-      setTimeout(() => tone(783.99, 'square', 0.08, 0.05), 55);
+      tone(523.25, 'triangle', 0.045, 0.04);
+      setTimeout(() => tone(783.99, 'triangle', 0.07, 0.04), 50);
     },
     download: () => {
-      tone(440, 'triangle', 0.05, 0.055);
-      setTimeout(() => tone(587.33, 'square', 0.05, 0.055), 55);
-      setTimeout(() => tone(880, 'square', 0.09, 0.055), 115);
+      tone(440, 'triangle', 0.045, 0.045);
+      setTimeout(() => tone(659.25, 'triangle', 0.05, 0.045), 55);
+      setTimeout(() => tone(880, 'triangle', 0.08, 0.045), 110);
     },
-    howl: () => {
-      // Cute 8-bit chibi cyber-wolf puppy yip/chirp!
+    bark: () => {
       if (!sfxEnabled) return;
       try {
         ensureAudio();
@@ -74,39 +70,32 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(860, now + 0.08);
-        osc.frequency.exponentialRampToValueAtTime(660, now + 0.16);
-        gain.gain.setValueAtTime(0.06, now);
+        osc.frequency.setValueAtTime(540, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.16);
+        gain.gain.setValueAtTime(0.055, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + 0.2);
-
-        setTimeout(() => tone(940, 'square', 0.055, 0.035), 110);
       } catch (_) {}
     },
-    close: () => {
-      tone(480, 'square', 0.04, 0.045);
-      setTimeout(() => tone(310, 'square', 0.06, 0.045), 40);
-    }
+    close: () => tone(360, 'triangle', 0.05, 0.035)
   };
 
-  // ==================== 2. Hardware Switches & Live Clock ====================
+  // ==================== 2. Header Controls & Scrollspy ====================
   const sfxToggle = document.getElementById('sfx-toggle');
-  const crtToggle = document.getElementById('crt-toggle');
-  const crtOverlay = document.getElementById('crt-overlay');
   const mascotPingNav = document.getElementById('mascot-ping-nav');
+  const navDownloadBtn = document.getElementById('nav-download-btn');
   const menuToggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
-  const osClock = document.getElementById('os-clock');
 
   function syncSfxUI() {
     if (!sfxToggle) return;
     sfxToggle.setAttribute('aria-pressed', String(sfxEnabled));
-    const led = sfxToggle.querySelector('.switch-led');
-    if (led) led.classList.toggle('on', sfxEnabled);
+    const dot = sfxToggle.querySelector('.status-dot');
+    if (dot) dot.classList.toggle('on', sfxEnabled);
   }
   syncSfxUI();
 
@@ -119,81 +108,6 @@
     });
   }
 
-  let crtEnabled = localStorage.getItem('rafly_crt') === 'true';
-  function syncCrtUI() {
-    if (crtOverlay) crtOverlay.style.display = crtEnabled ? 'block' : 'none';
-    if (!crtToggle) return;
-    crtToggle.setAttribute('aria-pressed', String(crtEnabled));
-    const led = crtToggle.querySelector('.switch-led');
-    if (led) led.classList.toggle('on', crtEnabled);
-  }
-  syncCrtUI();
-
-  if (crtToggle) {
-    crtToggle.addEventListener('click', () => {
-      crtEnabled = !crtEnabled;
-      localStorage.setItem('rafly_crt', String(crtEnabled));
-      syncCrtUI();
-      SFX.tap();
-    });
-  }
-
-  // ==================== 2B. Roaming Chibi Cyber Wolf Mascot (LYCAN) ====================
-  const heroWolfBtn = document.getElementById('hero-wolf-btn');
-
-  function pulseHeroWolf() {
-    if (!heroWolfBtn) return;
-    heroWolfBtn.classList.remove('wolf-pulse');
-    void heroWolfBtn.offsetWidth;
-    heroWolfBtn.classList.add('wolf-pulse');
-    setTimeout(() => heroWolfBtn.classList.remove('wolf-pulse'), 450);
-  }
-
-  const wolfPet =
-    typeof window.initCyberWolfPet === 'function'
-      ? window.initCyberWolfPet({
-          playCuteBark: () => SFX.howl(),
-          onSpeak: (msg) => {
-            pulseHeroWolf();
-            if (lcdReadoutText) lcdReadoutText.textContent = msg;
-          },
-          onVisibilityChange: (visible) => {
-            if (!mascotPingNav) return;
-            const led = mascotPingNav.querySelector('.switch-led');
-            if (led) led.classList.toggle('on', visible);
-          }
-        })
-      : null;
-
-  function wolfSpeak(text, withBark = false) {
-    pulseHeroWolf();
-    if (wolfPet) {
-      wolfPet.say(text, 4000, withBark);
-    }
-    if (withBark) SFX.howl();
-  }
-
-  function triggerWolfGreeting() {
-    if (wolfPet) {
-      wolfPet.pet();
-    } else {
-      SFX.howl();
-      pulseHeroWolf();
-    }
-  }
-
-  if (heroWolfBtn) heroWolfBtn.addEventListener('click', triggerWolfGreeting);
-  if (mascotPingNav) {
-    mascotPingNav.addEventListener('click', (e) => {
-      if (e.shiftKey && wolfPet) {
-        wolfPet.setVisible(!wolfPet.isVisible());
-        SFX.tap();
-      } else {
-        triggerWolfGreeting();
-      }
-    });
-  }
-
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
       const open = navMenu.classList.toggle('mobile-open');
@@ -202,18 +116,7 @@
     });
   }
 
-  function updateClock() {
-    if (!osClock) return;
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    osClock.textContent = `${hh}:${mm}`;
-  }
-  updateClock();
-  setInterval(updateClock, 30000);
-
-  // Scrollspy for top nav
-  const navLinks = Array.from(document.querySelectorAll('.os-nav .nav-link'));
+  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
   const observedSections = navLinks
     .map((a) => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
@@ -245,7 +148,35 @@
     });
   });
 
-  // ==================== 3. Retro Transfer Toast ====================
+  // ==================== 3. Roaming Cyber Wolf Mascot Bridge ====================
+  const wolfPet =
+    typeof window.initCyberWolfPet === 'function'
+      ? window.initCyberWolfPet({
+          playCuteBark: () => SFX.bark(),
+          onVisibilityChange: (visible) => {
+            if (!mascotPingNav) return;
+            const dot = mascotPingNav.querySelector('.status-dot');
+            if (dot) dot.classList.toggle('on', visible);
+          }
+        })
+      : null;
+
+  function wolfSpeak(text, withBark = false) {
+    if (wolfPet) wolfPet.say(text, 3800, withBark);
+  }
+
+  if (mascotPingNav) {
+    mascotPingNav.addEventListener('click', (e) => {
+      if (e.shiftKey && wolfPet) {
+        wolfPet.setVisible(!wolfPet.isVisible());
+        SFX.tap();
+      } else if (wolfPet) {
+        wolfPet.pet();
+      }
+    });
+  }
+
+  // ==================== 4. Toast Notification ====================
   const toastEl = document.getElementById('os-toast');
   const toastTitle = document.getElementById('toast-title');
   const toastPct = document.getElementById('toast-pct');
@@ -263,16 +194,16 @@
 
     if (withProgress && toastTrack && toastFill) {
       toastTrack.hidden = false;
-      toastPct.textContent = '15%';
-      toastFill.style.width = '15%';
+      toastPct.textContent = '20%';
+      toastFill.style.width = '20%';
       setTimeout(() => {
-        toastPct.textContent = '68%';
-        toastFill.style.width = '68%';
-      }, 120);
+        toastPct.textContent = '72%';
+        toastFill.style.width = '72%';
+      }, 110);
       setTimeout(() => {
         toastPct.textContent = '100%';
         toastFill.style.width = '100%';
-      }, 340);
+      }, 300);
     } else if (toastTrack) {
       toastTrack.hidden = true;
       toastPct.textContent = '';
@@ -283,122 +214,41 @@
     }, 3400);
   }
 
-  // ==================== 4. Hero LCD Tabs, Pose Selector & D-Pad ====================
-  const LCD_MESSAGES = [
-    '6 proyek selesai (Web Enterprise, AR Unity, & AI Web) dengan 14 sertifikat & penghargaan terverifikasi.',
-    'Stack utama: Laravel, Next.js 16, TypeScript, MySQL, Supabase, Unity 6 + Vuforia AR, Python & Gemini API.',
-    'Juara II Inovasi Daerah Mataram 2025, Juara BudayaGo! 2025, HKI Kemenkumham RI, & Security Disclosure UNRAM.'
-  ];
-
-  const lcdTabs = Array.from(document.querySelectorAll('.lcd-tab'));
-  const lcdReadoutText = document.getElementById('lcd-readout-text');
-  let activeLcdTab = 0;
-
-  function selectLcdTab(index) {
-    activeLcdTab = (index + LCD_MESSAGES.length) % LCD_MESSAGES.length;
-    lcdTabs.forEach((tab, i) => {
-      const isCurrent = i === activeLcdTab;
-      tab.classList.toggle('active', isCurrent);
-      tab.setAttribute('aria-selected', String(isCurrent));
-    });
-    if (lcdReadoutText) {
-      lcdReadoutText.textContent = LCD_MESSAGES[activeLcdTab];
-    }
-    SFX.tap();
-  }
-
-  lcdTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      selectLcdTab(parseInt(tab.dataset.lcdTab || '0', 10));
-    });
-  });
-
-  // 7-Pose Portrait Switcher
-  const poseBtns = Array.from(document.querySelectorAll('.pose-chip'));
+  // ==================== 5. 7-Pose Portrait Switcher ====================
+  const poseBtns = Array.from(document.querySelectorAll('.pose-thumb'));
   const mainAvatarImg = document.getElementById('main-avatar-img');
   const mainAvatarFrame = document.getElementById('main-avatar-frame');
   const poseActiveName = document.getElementById('pose-active-name');
   const poseCounter = document.getElementById('pose-counter');
-  let activePoseIdx = 0;
-
-  function selectPose(index, silent = false) {
-    if (!poseBtns.length) return;
-    activePoseIdx = (index + poseBtns.length) % poseBtns.length;
-    const btn = poseBtns[activePoseIdx];
-    const src = btn.dataset.src;
-    const title = btn.dataset.title || `Pose ${activePoseIdx + 1}`;
-
-    poseBtns.forEach((b, i) => b.classList.toggle('active', i === activePoseIdx));
-    if (mainAvatarImg && src) {
-      mainAvatarImg.style.opacity = '0.35';
-      setTimeout(() => {
-        mainAvatarImg.src = src;
-        mainAvatarImg.style.opacity = '1';
-      }, 90);
-    }
-    if (mainAvatarFrame && src) {
-      mainAvatarFrame.dataset.img = src;
-      mainAvatarFrame.dataset.title = `Rafly Ridho' Sukardi — ${title}`;
-    }
-    if (poseActiveName) poseActiveName.textContent = title;
-    if (poseCounter) poseCounter.textContent = `${activePoseIdx + 1} / ${poseBtns.length}`;
-    if (!silent) {
-      SFX.tap();
-      wolfSpeak(`Pose aktif diganti ke "${title}". Cocok!`);
-    }
-  }
 
   poseBtns.forEach((btn, idx) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      selectPose(idx);
+      const src = btn.dataset.src;
+      const title = btn.dataset.title || `Pose ${idx + 1}`;
+      poseBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+
+      if (mainAvatarImg && src) {
+        mainAvatarImg.style.opacity = '0.35';
+        setTimeout(() => {
+          mainAvatarImg.src = src;
+          mainAvatarImg.style.opacity = '1';
+        }, 90);
+      }
+      if (mainAvatarFrame && src) {
+        mainAvatarFrame.dataset.img = src;
+        mainAvatarFrame.dataset.title = `Rafly Ridho' Sukardi — ${title}`;
+      }
+      if (poseActiveName) poseActiveName.textContent = title;
+      if (poseCounter) poseCounter.textContent = `${idx + 1} / ${poseBtns.length}`;
+      SFX.tap();
+      wolfSpeak(`Pose diganti ke "${title}"~`);
     });
   });
 
-  // Physical D-Pad & A/B/LYCAN/Start bindings
-  const dpadUp = document.getElementById('dpad-up');
-  const dpadDown = document.getElementById('dpad-down');
-  const dpadLeft = document.getElementById('dpad-left');
-  const dpadRight = document.getElementById('dpad-right');
-  const hwBtnA = document.getElementById('hw-btn-a');
-  const hwBtnB = document.getElementById('hw-btn-b');
-  const hwSelect = document.getElementById('hw-select');
-  const hwStart = document.getElementById('hw-start');
-
-  if (dpadUp) dpadUp.addEventListener('click', () => selectLcdTab(activeLcdTab - 1));
-  if (dpadDown) dpadDown.addEventListener('click', () => selectLcdTab(activeLcdTab + 1));
-  if (dpadLeft) dpadLeft.addEventListener('click', () => selectPose(activePoseIdx - 1));
-  if (dpadRight) dpadRight.addEventListener('click', () => selectPose(activePoseIdx + 1));
-  if (hwSelect) hwSelect.addEventListener('click', triggerWolfGreeting);
-  if (hwStart) {
-    hwStart.addEventListener('click', () => {
-      SFX.confirm();
-      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-  if (hwBtnA) {
-    hwBtnA.addEventListener('click', () => {
-      SFX.confirm();
-      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-  if (hwBtnB) {
-    hwBtnB.addEventListener('click', () => openDownloadCenter(null));
-  }
-
-  // ==================== 5. Skills LED Meters & Category Filter ====================
-  document.querySelectorAll('.led-meter').forEach((meter) => {
-    const level = Math.max(0, Math.min(10, parseInt(meter.dataset.level || '8', 10)));
-    meter.innerHTML = '';
-    for (let i = 0; i < 10; i++) {
-      const seg = document.createElement('span');
-      seg.className = 'led-seg' + (i < level ? ' filled' : '');
-      meter.appendChild(seg);
-    }
-  });
-
+  // ==================== 6. Skills Category Filter ====================
   const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
-  const skillCards = document.querySelectorAll('.chip-card[data-skill-cat]');
+  const skillCards = document.querySelectorAll('.skill-card[data-skill-cat]');
 
   skillFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -411,8 +261,7 @@
     });
   });
 
-  // ==================== 6. Download Detection & Transfer Engine ====================
-  // Cache HEAD probe status for local download paths: { exists: boolean, sizeText: string }
+  // ==================== 7. Download Detection & Transfer Engine ====================
   const fileAvailability = new Map();
 
   function formatBytes(bytes) {
@@ -465,7 +314,6 @@
     });
 
     await Promise.all(tasks);
-    // Refresh UI once availability probes finish
     renderActiveProjectBay();
     if (dlModal && dlModal.classList.contains('open')) {
       renderDownloadModalContent(activeDlModalProjectId);
@@ -497,7 +345,6 @@
       '- GitHub: https://github.com/ridho2830',
       '- LinkedIn: https://www.linkedin.com/in/rafly-sukardi-58b7061aa/'
     ].filter((line) => line !== null);
-
     return lines.join('\n');
   }
 
@@ -505,7 +352,7 @@
     const header = [
       "# Katalog Proyek Portofolio — Rafly Ridho' Sukardi",
       '',
-      '- **Peran:** Web Developer, AR/Unity Builder & Asisten Lab Informatika Universitas Mataram',
+      '- **Peran:** Full-Stack Web Developer, AR/Unity Builder & Asisten Lab Informatika UNRAM',
       '- **GitHub:** https://github.com/ridho2830',
       '- **LinkedIn:** https://www.linkedin.com/in/rafly-sukardi-58b7061aa/',
       '- **Email:** www.inya2830@gmail.com',
@@ -560,12 +407,14 @@
   }
 
   function executeProjectDownload(project, item) {
-    const status = fileAvailability.get(item.id) || { exists: Boolean(item.isBrief || item.externalUrl) };
+    const status = fileAvailability.get(item.id) || {
+      exists: Boolean(item.isBrief || item.externalUrl)
+    };
 
     if (item.externalUrl) {
       SFX.download();
       showToast('DOWNLOADING', `Membuka tautan unduhan: ${item.label}`, true);
-      wolfSpeak(`Link unduhan ${project.shortLabel} dibuka. Gas cek filenya!`);
+      wolfSpeak(`Link unduhan ${project.shortLabel} dibuka! ^-^`);
       triggerUrlDownload(item.externalUrl, '');
       return;
     }
@@ -573,9 +422,8 @@
     if (item.isBrief) {
       const filename = (item.localPath || `${project.id}-brief.md`).split('/').pop();
       SFX.download();
-      showToast('FILE TRANSFER', `Mengunduh ${filename}`, true);
-      wolfSpeak(`Transfer selesai! Dossier ${project.shortLabel} (${filename}) sudah dikirim.`);
-      // Use Blob directly so it works reliably on both http:// and file://
+      showToast('UNDUHAN BERHASIL', `Mengunduh ${filename}`, true);
+      wolfSpeak(`Yeay! Dossier ${project.shortLabel} (${filename}) sudah diunduh~`);
       triggerBlobDownload(filename, buildBriefMarkdown(project));
       return;
     }
@@ -583,22 +431,21 @@
     if (status.exists && item.localPath) {
       const filename = item.localPath.split('/').pop();
       SFX.download();
-      showToast('FILE TRANSFER', `Mengunduh ${filename}`, true);
-      wolfSpeak(`Mantap! File ${filename} lagi diunduh ke perangkatmu.`);
+      showToast('UNDUHAN BERHASIL', `Mengunduh ${filename}`, true);
+      wolfSpeak(`Sip! File ${filename} lagi dikirim ke perangkatmu~`);
       triggerUrlDownload(item.localPath, filename);
       return;
     }
 
-    // File not yet dropped into downloads/
     SFX.tap();
     showToast(
-      'PAKET BELUM DIUNGGAH',
+      'FILE BELUM TERSEDIA',
       `Taruh file di "${item.localPath}" atau isi externalUrl di projects-data.js. Sementara itu kamu bisa unduh Project Dossier (.md).`,
       false
     );
   }
 
-  // ==================== 7. Projects Cartridge Bay & Grid Renderer ====================
+  // ==================== 8. Projects Showcase & All-6 Grid ====================
   const cartridgeRack = document.getElementById('cartridge-rack');
   const activeBay = document.getElementById('active-project-bay');
   const projectsDeckView = document.getElementById('projects-deck-view');
@@ -608,7 +455,6 @@
   const nextProjectBtn = document.getElementById('project-next-btn');
   const viewModeDeckBtn = document.getElementById('view-mode-deck');
   const viewModeGridBtn = document.getElementById('view-mode-grid');
-  const deckStepControls = document.getElementById('deck-step-controls');
 
   let activeProjectIndex = 0;
 
@@ -627,23 +473,20 @@
       return `
         <button
           type="button"
-          class="cartridge-item ${isActive ? 'active' : ''}"
+          class="project-tab-btn ${isActive ? 'active' : ''}"
           role="tab"
           aria-selected="${isActive}"
-          data-accent="${escapeHtml(p.accent)}"
           data-project-idx="${idx}"
         >
-          <span class="cart-code">${escapeHtml(p.code)}</span>
-          <span class="cart-label">${escapeHtml(p.shortLabel)}</span>
-          <span class="cart-cat">${escapeHtml(p.category)}</span>
+          <span class="tab-num">${String(idx + 1).padStart(2, '0')}</span>
+          <span>${escapeHtml(p.shortLabel)}</span>
         </button>
       `;
     }).join('');
 
-    cartridgeRack.querySelectorAll('.cartridge-item').forEach((btn) => {
+    cartridgeRack.querySelectorAll('.project-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.projectIdx || '0', 10);
-        selectProject(idx);
+        selectProject(parseInt(btn.dataset.projectIdx || '0', 10));
       });
     });
   }
@@ -655,7 +498,7 @@
     };
     const fmtClass = `fmt-${(item.format || 'md').toLowerCase()}`;
     const ready = state.exists;
-    const btnClass = ready ? (item.isBrief ? 'btn-shell' : 'btn-emerald') : 'btn-shell';
+    const btnClass = ready ? (item.isBrief ? 'btn-secondary' : 'btn-mint') : 'btn-ghost';
     const btnText = ready ? 'Unduh' : 'Info File';
 
     return `
@@ -669,7 +512,7 @@
         </div>
         <button
           type="button"
-          class="tactile-btn btn-xs ${btnClass} trigger-dl-btn"
+          class="btn btn-xs ${btnClass} trigger-dl-btn"
           data-project-id="${escapeHtml(project.id)}"
           data-dl-id="${escapeHtml(item.id)}"
         >
@@ -703,60 +546,54 @@
     }
 
     const downloadRows = (p.downloads || []).map((item) => renderDownloadRowHTML(p, item)).join('');
-    const highlightsHTML = (p.highlights || [])
-      .map((item) => `<li>${escapeHtml(item)}</li>`)
-      .join('');
+    const highlightsHTML = (p.highlights || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
     const tagsHTML = (p.tags || [])
       .map((tag) => `<span class="stack-tag">${escapeHtml(tag)}</span>`)
       .join('');
 
     activeBay.innerHTML = `
-      <div class="bay-monitor-col">
-        <div class="bay-monitor-bezel">
-          <div class="bay-monitor-top">
-            <span>${escapeHtml(p.code)} // ${escapeHtml(p.category)}</span>
-            <span class="bay-status-pill">${escapeHtml(p.status)}</span>
-          </div>
-          <div
-            class="bay-screen-frame inspect-dynamic-btn"
-            role="button"
-            tabindex="0"
-            title="Klik untuk memperbesar gambar proyek"
-          >
-            <img src="${escapeHtml(p.image)}" alt="Tampilan ${escapeHtml(p.title)}" />
-            <span class="bay-zoom-hint">Perbesar</span>
-          </div>
+      <div class="project-left-col">
+        <div
+          class="project-preview-box inspect-dynamic-btn"
+          role="button"
+          tabindex="0"
+          title="Klik untuk memperbesar tampilan proyek"
+        >
+          <img src="${escapeHtml(p.image)}" alt="Tampilan ${escapeHtml(p.title)}" />
+          <span class="preview-status-badge">${escapeHtml(p.status)}</span>
+          <span class="zoom-pill">Perbesar</span>
         </div>
 
-        <div class="download-tray">
-          <div class="download-tray-head">
-            <span>PAKET UNDUHAN PROYEK</span>
-            <span>${(p.downloads || []).length} FILE</span>
+        <div class="download-panel">
+          <div class="download-panel-head">
+            <span>Paket Unduhan Proyek</span>
+            <span>${(p.downloads || []).length} File</span>
           </div>
-          <div class="download-tray-list">
+          <div>
             ${downloadRows}
           </div>
         </div>
       </div>
 
-      <div class="bay-details-col">
-        <div class="bay-meta-strip">
-          <span class="bay-meta-chip">${escapeHtml(p.year)}</span>
-          <span class="bay-meta-chip">${escapeHtml(p.role)}</span>
+      <div class="project-right-col">
+        <div class="project-meta-row">
+          <span class="meta-pill">${escapeHtml(p.year)}</span>
+          <span class="meta-pill">${escapeHtml(p.category)}</span>
+          <span class="meta-pill">${escapeHtml(p.role)}</span>
         </div>
 
-        <h3 class="bay-title">${escapeHtml(p.title)}</h3>
-        <div class="bay-org">${escapeHtml(p.org)}</div>
-        <p class="bay-desc">${escapeHtml(p.description)}</p>
+        <h3 class="project-title">${escapeHtml(p.title)}</h3>
+        <div class="project-org">${escapeHtml(p.org)}</div>
+        <p class="project-desc">${escapeHtml(p.description)}</p>
 
-        <ul class="bay-highlights">${highlightsHTML}</ul>
+        <ul class="project-highlights">${highlightsHTML}</ul>
 
-        <div class="bay-tags">${tagsHTML}</div>
+        <div class="stack-row">${tagsHTML}</div>
 
-        <div class="bay-action-row">
+        <div class="project-cta-row">
           <button
             type="button"
-            class="tactile-btn btn-sm btn-primary open-project-dl-modal"
+            class="btn btn-primary btn-sm open-project-dl-modal"
             data-project-id="${escapeHtml(p.id)}"
           >
             Unduh Proyek
@@ -765,14 +602,14 @@
             p.liveUrl
               ? `<a href="${escapeHtml(
                   p.liveUrl
-                )}" target="_blank" rel="noopener noreferrer" class="tactile-btn btn-sm btn-emerald">Live Demo ↗</a>`
+                )}" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-sm">Live Demo ↗</a>`
               : ''
           }
           <a
             href="${escapeHtml(p.repoUrl || 'https://github.com/ridho2830')}"
             target="_blank"
             rel="noopener noreferrer"
-            class="tactile-btn btn-sm btn-shell"
+            class="btn btn-ghost btn-sm"
           >
             GitHub ↗
           </a>
@@ -780,7 +617,6 @@
       </div>
     `;
 
-    // Bind dynamic inspect & downloads
     const inspectBox = activeBay.querySelector('.inspect-dynamic-btn');
     if (inspectBox) {
       const openProjectInspect = () => {
@@ -813,44 +649,44 @@
     if (!projectsGridView) return;
     projectsGridView.innerHTML = PROJECTS.map(
       (p, idx) => `
-      <article class="catalog-card">
-        <div class="catalog-thumb" data-inspect-idx="${idx}" role="button" tabindex="0">
+      <article class="bento-card grid-project-card">
+        <div class="grid-project-thumb" data-inspect-idx="${idx}" role="button" tabindex="0">
           <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />
-          <span class="catalog-badge">${escapeHtml(p.code)} • ${escapeHtml(p.status)}</span>
+          <span class="preview-status-badge">${escapeHtml(p.status)}</span>
         </div>
-        <div class="catalog-body">
-          <div class="bay-meta-strip">
-            <span class="bay-meta-chip">${escapeHtml(p.year)}</span>
-            <span class="bay-meta-chip">${escapeHtml(p.category)}</span>
+        <div class="grid-project-body">
+          <div class="project-meta-row">
+            <span class="meta-pill">${escapeHtml(p.year)}</span>
+            <span class="meta-pill">${escapeHtml(p.category)}</span>
           </div>
-          <h3 class="catalog-title">${escapeHtml(p.title)}</h3>
-          <p class="catalog-summary">${escapeHtml(p.summary)}</p>
-          <div class="bay-tags">
+          <h3 class="grid-project-title">${escapeHtml(p.title)}</h3>
+          <p class="grid-project-summary">${escapeHtml(p.summary)}</p>
+          <div class="stack-row">
             ${(p.tags || [])
               .slice(0, 4)
               .map((t) => `<span class="stack-tag">${escapeHtml(t)}</span>`)
               .join('')}
           </div>
-          <div class="catalog-actions">
+          <div class="grid-project-actions">
             <button
               type="button"
-              class="tactile-btn btn-xs btn-primary grid-dl-btn"
+              class="btn btn-primary btn-xs grid-dl-btn"
               data-project-id="${escapeHtml(p.id)}"
             >
               Unduh Proyek
             </button>
             <button
               type="button"
-              class="tactile-btn btn-xs btn-shell grid-open-deck-btn"
+              class="btn btn-ghost btn-xs grid-open-deck-btn"
               data-project-idx="${idx}"
             >
-              Buka di Console
+              Detail
             </button>
             ${
               p.liveUrl
                 ? `<a href="${escapeHtml(
                     p.liveUrl
-                  )}" target="_blank" rel="noopener noreferrer" class="tactile-btn btn-xs btn-emerald">Live ↗</a>`
+                  )}" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-xs">Live ↗</a>`
                 : ''
             }
           </div>
@@ -871,7 +707,7 @@
       });
     });
 
-    projectsGridView.querySelectorAll('.catalog-thumb').forEach((thumb) => {
+    projectsGridView.querySelectorAll('.grid-project-thumb').forEach((thumb) => {
       thumb.addEventListener('click', () => {
         const idx = parseInt(thumb.dataset.inspectIdx || '0', 10);
         const p = PROJECTS[idx];
@@ -896,7 +732,7 @@
     SFX.snap();
     const p = PROJECTS[activeProjectIndex];
     if (p) {
-      wolfSpeak(`Cartridge ${p.code}: ${p.shortLabel} terpasang! ${p.downloads.length} slot paket unduhan tersedia.`);
+      wolfSpeak(`Lihat ${p.shortLabel}: ${p.downloads.length} paket unduhan tersedia~`);
     }
   }
 
@@ -904,9 +740,14 @@
     const isDeck = mode === 'deck';
     if (projectsDeckView) projectsDeckView.hidden = !isDeck;
     if (projectsGridView) projectsGridView.hidden = isDeck;
-    if (deckStepControls) deckStepControls.style.display = isDeck ? 'flex' : 'none';
-    if (viewModeDeckBtn) viewModeDeckBtn.setAttribute('aria-pressed', String(isDeck));
-    if (viewModeGridBtn) viewModeGridBtn.setAttribute('aria-pressed', String(!isDeck));
+    if (viewModeDeckBtn) {
+      viewModeDeckBtn.classList.toggle('active', isDeck);
+      viewModeDeckBtn.setAttribute('aria-pressed', String(isDeck));
+    }
+    if (viewModeGridBtn) {
+      viewModeGridBtn.classList.toggle('active', !isDeck);
+      viewModeGridBtn.setAttribute('aria-pressed', String(!isDeck));
+    }
     SFX.tap();
   }
 
@@ -915,12 +756,11 @@
   if (viewModeDeckBtn) viewModeDeckBtn.addEventListener('click', () => setProjectViewMode('deck'));
   if (viewModeGridBtn) viewModeGridBtn.addEventListener('click', () => setProjectViewMode('grid'));
 
-  // Initial projects render
   renderCartridgeRack();
   renderActiveProjectBay();
   renderProjectsGridView();
 
-  // ==================== 8. Download Center Modal ====================
+  // ==================== 9. Download Center Modal ====================
   const dlModal = document.getElementById('download-modal');
   const dlModalClose = document.getElementById('dl-modal-close');
   const dlModalHeading = document.getElementById('dl-modal-heading');
@@ -938,11 +778,11 @@
 
     if (projectId && filtered.length === 1) {
       dlModalHeading.textContent = `Unduh Paket — ${filtered[0].shortLabel}`;
-      dlModalSub.textContent = `Pilih paket file untuk ${filtered[0].title}. File Project Dossier (.md) selalu siap diunduh langsung.`;
+      dlModalSub.textContent = `Pilih file untuk ${filtered[0].title}. Dokumentasi Project Dossier (.md) selalu siap diunduh langsung.`;
     } else {
       dlModalHeading.textContent = 'Pusat Unduhan Semua Proyek';
       dlModalSub.textContent =
-        'Unduh dokumentasi teknis (.md), installer Android (.apk), atau source code (.zip) dari 6 proyek yang telah dikerjakan.';
+        'Unduh dokumentasi teknis (.md), installer Android (.apk), atau source code (.zip) dari 6 proyek selesai.';
     }
 
     dlModalList.innerHTML = filtered
@@ -953,7 +793,7 @@
           <span class="dl-project-head-title">${escapeHtml(p.title)}</span>
           <span class="dl-project-head-code">${escapeHtml(p.code)} • ${escapeHtml(p.year)}</span>
         </div>
-        <div class="download-tray-list">
+        <div>
           ${(p.downloads || []).map((item) => renderDownloadRowHTML(p, item)).join('')}
         </div>
       </div>
@@ -964,7 +804,7 @@
     if (projectId && filtered.length === 1) {
       const showAllWrap = document.createElement('div');
       showAllWrap.style.marginTop = '4px';
-      showAllWrap.innerHTML = `<button type="button" class="tactile-btn btn-xs btn-shell" id="dl-show-all-btn">Lihat Paket Semua 6 Proyek</button>`;
+      showAllWrap.innerHTML = `<button type="button" class="btn btn-ghost btn-xs" id="dl-show-all-btn">Lihat Paket Semua 6 Proyek</button>`;
       dlModalList.appendChild(showAllWrap);
       showAllWrap.querySelector('#dl-show-all-btn').addEventListener('click', () => {
         activeDlModalProjectId = null;
@@ -994,6 +834,7 @@
     SFX.close();
   }
 
+  if (navDownloadBtn) navDownloadBtn.addEventListener('click', () => openDownloadCenter(null));
   if (heroDownloadCenterBtn) heroDownloadCenterBtn.addEventListener('click', () => openDownloadCenter(null));
   if (openDownloadCenterBtn) openDownloadCenterBtn.addEventListener('click', () => openDownloadCenter(null));
   if (dlModalClose) dlModalClose.addEventListener('click', closeDownloadCenter);
@@ -1006,12 +847,13 @@
   if (downloadCatalogBtn) {
     downloadCatalogBtn.addEventListener('click', () => {
       SFX.download();
-      showToast('CATALOG EXPORT', 'Mengunduh Rafly-Ridho-Portfolio-Catalog.md', true);
+      showToast('KATALOG DIUNDUH', 'Mengunduh Rafly-Ridho-Portfolio-Catalog.md', true);
+      wolfSpeak('Katalog lengkap 6 proyek sudah terunduh! ^-^');
       triggerBlobDownload('Rafly-Ridho-Portfolio-Catalog.md', buildFullCatalogMarkdown());
     });
   }
 
-  // ==================== 9. Achievements Category Filter ====================
+  // ==================== 10. Achievements Filter ====================
   const questFilterBtns = document.querySelectorAll('[data-quest-filter]');
   const archiveCards = document.querySelectorAll('.archive-card[data-quest-cat]');
 
@@ -1026,7 +868,7 @@
     });
   });
 
-  // ==================== 10. Inspector Lightbox Modal ====================
+  // ==================== 11. Inspector Lightbox Modal ====================
   const modal = document.getElementById('pixel-modal');
   const modalCloseBtn = document.getElementById('modal-close');
   const modalTitleText = document.getElementById('modal-title-text');
@@ -1040,7 +882,7 @@
 
   function openModal(title, mediaSrc, desc, meta, link) {
     if (!modal) return;
-    if (modalTitleText) modalTitleText.textContent = `INSPECT // ${title.slice(0, 34)}`;
+    if (modalTitleText) modalTitleText.textContent = 'Preview';
     if (modalHeadingText) modalHeadingText.textContent = title;
     if (modalDescText) modalDescText.textContent = desc;
     if (modalMetaText) modalMetaText.textContent = meta || 'Terverifikasi';
@@ -1123,7 +965,7 @@
     });
   }
 
-  // ==================== 11. Copy Email & Global Keyboard Shortcuts ====================
+  // ==================== 12. Copy Email & Escape Shortcut ====================
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
@@ -1131,7 +973,8 @@
       try {
         await navigator.clipboard.writeText(email);
         SFX.confirm();
-        showToast('CLIPBOARD', `Email disalin: ${email}`);
+        showToast('DISALIN', `Email disalin: ${email}`);
+        wolfSpeak('Alamat email masuk clipboard! Siap kirim pesan~');
       } catch (_) {
         showToast('EMAIL', email);
       }
@@ -1145,6 +988,5 @@
     }
   });
 
-  // Start async probe for local download files
   probeDownloadFiles();
 })();
