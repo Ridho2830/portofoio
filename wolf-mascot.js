@@ -12,16 +12,16 @@
 
   const PALETTE = {
     '.': null,
-    K: '#121211', // matte warm carbon outline
-    W: '#edeae4', // unbleached chalk fluff
-    G: '#a19e95', // warm stone-silver wolf fur
-    D: '#6e6b64', // fur shading
-    P: '#d98982', // muted warm inner ears
-    C: '#e2a54e', // anodized brass/amber cyber visor
-    L: '#fae2b8', // warm brass visor highlight
-    B: '#2c2b28', // charcoal visor band & collar
-    M: '#d4943a', // brass collar LED & heart
-    Z: '#c8c3b8'  // calm chalk-stone sleep Zzz
+    K: '#190f09', // deep roasted espresso outline
+    W: '#f7d794', // champagne cream fluff
+    G: '#fba17e', // warm peach-apricot wolf fur
+    D: '#c96f4a', // warm terracotta shading
+    P: '#ffd9b3', // soft warm inner ears
+    C: '#ff9a00', // solar amber cyber visor
+    L: '#fff3dc', // bright cream visor highlight
+    B: '#382012', // dark espresso visor band & collar
+    M: '#ee6200', // deep ember collar LED & heart
+    Z: '#f7d794'  // floating cream-gold Zzz
   };
 
   // 22x18 Cute Chibi Cyber Wolf (facing RIGHT)

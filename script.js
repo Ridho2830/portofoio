@@ -975,5 +975,268 @@
     }
   });
 
+  // ==================== 13. Volumetric 3D Button Rigid-Body Spring & Torque Physics ====================
+  (function init3DButtonPhysics() {
+    const BTN_SELECTOR =
+      '.action-btn, .quiet-tool, .menu-trigger, .tab-filter, .switch-btn, .selector-tab, .step-btn, .entry-link, .social-link, .modal-close-btn, .pose-thumb';
+    const SPARK_COLORS = ['#F7D794', '#FBA17E', '#FF9A00', '#EE6200'];
+    const reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const springState = new WeakMap();
+    const activeSprings = new Set();
+    let springRaf = 0;
+
+    function getBaseDepth(el) {
+      if (
+        el.classList.contains('action-xs') ||
+        el.classList.contains('quiet-tool') ||
+        el.classList.contains('entry-link') ||
+        el.classList.contains('pose-thumb') ||
+        el.classList.contains('modal-close-btn') ||
+        el.classList.contains('menu-trigger')
+      ) {
+        return 4;
+      }
+      if (
+        el.classList.contains('action-sm') ||
+        el.classList.contains('tab-filter') ||
+        el.classList.contains('switch-btn') ||
+        el.classList.contains('step-btn') ||
+        el.classList.contains('social-link')
+      ) {
+        return 5;
+      }
+      return 6;
+    }
+
+    function getSpring(el) {
+      let s = springState.get(el);
+      if (!s) {
+        s = {
+          el,
+          baseDepth: getBaseDepth(el),
+          y: 0,
+          vy: 0,
+          targetY: 0,
+          rx: 0,
+          vrx: 0,
+          targetRx: 0,
+          ry: 0,
+          vry: 0,
+          targetRy: 0,
+          pressed: false
+        };
+        springState.set(el, s);
+      }
+      return s;
+    }
+
+    function applyButtonState(s) {
+      const ratio = s.baseDepth > 0 ? s.y / s.baseDepth : 0;
+      const depth = Math.max(0.8, s.baseDepth - s.y);
+      const sx = 1 + ratio * 0.038;
+      const sy = 1 - ratio * 0.062;
+      s.el.style.setProperty('--btn-y', `${s.y.toFixed(2)}px`);
+      s.el.style.setProperty('--btn-depth', `${depth.toFixed(2)}px`);
+      s.el.style.setProperty('--btn-sx', sx.toFixed(4));
+      s.el.style.setProperty('--btn-sy', sy.toFixed(4));
+      s.el.style.setProperty('--tilt-x', `${s.rx.toFixed(2)}deg`);
+      s.el.style.setProperty('--tilt-y', `${s.ry.toFixed(2)}deg`);
+    }
+
+    function tickSprings() {
+      if (!activeSprings.size) {
+        springRaf = 0;
+        return;
+      }
+
+      activeSprings.forEach((s) => {
+        if (!s.el.isConnected) {
+          activeSprings.delete(s);
+          return;
+        }
+        // Coupled 3-DOF under-damped spring (vertical plunge + angular torque wobble)
+        const kY = s.pressed ? 0.38 : 0.23;
+        const dY = s.pressed ? 0.6 : 0.73;
+        s.vy = (s.vy + (s.targetY - s.y) * kY) * dY;
+        s.y += s.vy;
+
+        const kR = s.pressed ? 0.32 : 0.21;
+        const dR = s.pressed ? 0.62 : 0.72;
+        s.vrx = (s.vrx + (s.targetRx - s.rx) * kR) * dR;
+        s.rx += s.vrx;
+        s.vry = (s.vry + (s.targetRy - s.ry) * kR) * dR;
+        s.ry += s.vry;
+
+        applyButtonState(s);
+
+        const settled =
+          !s.pressed &&
+          Math.abs(s.targetY - s.y) < 0.04 &&
+          Math.abs(s.vy) < 0.04 &&
+          Math.abs(s.targetRx - s.rx) < 0.08 &&
+          Math.abs(s.vrx) < 0.08 &&
+          Math.abs(s.targetRy - s.ry) < 0.08 &&
+          Math.abs(s.vry) < 0.08;
+
+        if (settled) {
+          s.y = s.targetY;
+          s.vy = 0;
+          s.rx = s.targetRx;
+          s.vrx = 0;
+          s.ry = s.targetRy;
+          s.vry = 0;
+          applyButtonState(s);
+          activeSprings.delete(s);
+        }
+      });
+
+      springRaf = activeSprings.size ? requestAnimationFrame(tickSprings) : 0;
+    }
+
+    function wakeSpring(s) {
+      activeSprings.add(s);
+      if (!springRaf) springRaf = requestAnimationFrame(tickSprings);
+    }
+
+    function spawnPushSparks(x, y) {
+      if (reducedMotion) return;
+      const count = 7;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'physics-spark';
+        p.style.background = SPARK_COLORS[i % SPARK_COLORS.length];
+        p.style.left = `${x - 3}px`;
+        p.style.top = `${y - 3}px`;
+        document.body.appendChild(p);
+
+        const angle = -Math.PI * 0.12 - Math.random() * Math.PI * 0.76;
+        const speed = 2.6 + Math.random() * 3.6;
+        let px = 0;
+        let py = 0;
+        const vx = Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1);
+        let vy = Math.sin(angle) * speed - 1.6;
+        let life = 1;
+
+        function stepSpark() {
+          vy += 0.36;
+          px += vx;
+          py += vy;
+          life -= 0.045;
+          if (life <= 0) {
+            p.remove();
+            return;
+          }
+          p.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${life.toFixed(2)})`;
+          p.style.opacity = life.toFixed(2);
+          requestAnimationFrame(stepSpark);
+        }
+        requestAnimationFrame(stepSpark);
+      }
+    }
+
+    // Smooth 3D magnetic perspective tilt on hover
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        if (reducedMotion) return;
+        const btn = e.target.closest(BTN_SELECTOR);
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        const s = getSpring(btn);
+        const tiltAmp = s.pressed ? 11 : 6.5;
+        s.targetRx = -ny * tiltAmp;
+        s.targetRy = nx * tiltAmp;
+        wakeSpring(s);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('pointerout', (e) => {
+      const btn = e.target.closest(BTN_SELECTOR);
+      if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+      const s = springState.get(btn);
+      if (!s) return;
+      s.targetRx = 0;
+      s.targetRy = 0;
+      if (s.pressed) {
+        s.pressed = false;
+        s.targetY = 0;
+        s.vy = -3.2;
+      }
+      wakeSpring(s);
+    });
+
+    // Physical Push Down (with off-center rotational torque impulse!)
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest(BTN_SELECTOR);
+      if (!btn) return;
+      const s = getSpring(btn);
+      const rect = btn.getBoundingClientRect();
+      const nx = rect.width ? ((e.clientX - rect.left) / rect.width - 0.5) * 2 : 0;
+      const ny = rect.height ? ((e.clientY - rect.top) / rect.height - 0.5) * 2 : 0;
+
+      s.pressed = true;
+      s.targetY = s.baseDepth;
+      if (reducedMotion) {
+        s.y = s.baseDepth;
+        applyButtonState(s);
+      } else {
+        s.vy += 2.6;
+        s.targetRx = -ny * 11;
+        s.targetRy = nx * 11;
+        s.vrx += -ny * 3.5;
+        s.vry += nx * 3.5;
+        wakeSpring(s);
+        spawnPushSparks(e.clientX, e.clientY);
+      }
+      // Mechanical key switch down-clack
+      tone(195, 'triangle', 0.032, 0.038);
+    });
+
+    // Elastic Spring Release + Up-Thock
+    function releaseAllPressed() {
+      let hadPressed = false;
+      activeSprings.forEach((s) => {
+        if (s.pressed) {
+          hadPressed = true;
+          s.pressed = false;
+          s.targetY = 0;
+          s.vy = -3.8; // upward elastic spring rebound impulse
+          s.vrx *= -0.6;
+          s.vry *= -0.6;
+          wakeSpring(s);
+        }
+      });
+      if (hadPressed) {
+        tone(310, 'triangle', 0.028, 0.025);
+      }
+    }
+
+    window.addEventListener('pointerup', releaseAllPressed, { passive: true });
+    window.addEventListener('pointercancel', releaseAllPressed, { passive: true });
+
+    // Keyboard Enter/Space physical push support
+    document.addEventListener('keydown', (e) => {
+      if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+      const btn = e.target.closest && e.target.closest(BTN_SELECTOR);
+      if (!btn) return;
+      const s = getSpring(btn);
+      s.pressed = true;
+      s.targetY = s.baseDepth;
+      s.vy += 2.4;
+      wakeSpring(s);
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      releaseAllPressed();
+    });
+  })();
+
   probeDownloadFiles();
 })();

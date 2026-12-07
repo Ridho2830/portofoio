@@ -13,13 +13,13 @@ const reducedMotion =
   window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const COLORS = {
-  carbon: 0x262522,
-  graphite: 0x3b3934,
-  silver: 0xb7b3aa,
-  chalk: 0xedeae4,
-  brass: 0xd4943a,
-  brassBright: 0xf4c77b,
-  sage: 0x6fb082
+  carbon: 0x26150c,
+  graphite: 0x4b2b18,
+  silver: 0xfba17e,
+  chalk: 0xf7d794,
+  brass: 0xff9a00,
+  brassBright: 0xf7d794,
+  ember: 0xee6200
 };
 
 let enabled3D = localStorage.getItem('rafly_3d') !== 'false' && !reducedMotion;
@@ -368,19 +368,19 @@ function initInteractive3DStage() {
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(0, 0.3, 5.6);
 
-  // Studio 3-point lighting (warm brass key + crisp chalk rim + subtle fill)
-  const ambient = new THREE.AmbientLight(0xedeae4, 0.65);
+  // Studio 3-point sunset-ember lighting (#F7D794 key + #FF9A00 rim + #EE6200 underglow)
+  const ambient = new THREE.AmbientLight(0xf7d794, 0.6);
   scene.add(ambient);
 
-  const keyLight = new THREE.DirectionalLight(0xf6d399, 2.2);
+  const keyLight = new THREE.DirectionalLight(0xf7d794, 2.2);
   keyLight.position.set(4, 5, 5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xd4943a, 1.5);
+  const rimLight = new THREE.DirectionalLight(0xff9a00, 1.8);
   rimLight.position.set(-5, 2, -4);
   scene.add(rimLight);
 
-  const underLight = new THREE.PointLight(0x6fb082, 0.7, 12);
+  const underLight = new THREE.PointLight(0xee6200, 1.2, 12);
   underLight.position.set(0, -3.5, 2);
   scene.add(underLight);
 
@@ -425,10 +425,10 @@ function initInteractive3DStage() {
     }),
     visor: new THREE.MeshStandardMaterial({
       color: COLORS.brassBright,
-      emissive: COLORS.brass,
-      emissiveIntensity: 0.75,
+      emissive: COLORS.ember,
+      emissiveIntensity: 0.85,
       roughness: 0.18,
-      metalness: 0.4,
+      metalness: 0.35,
       flatShading: true
     }),
     wireBrass: new THREE.MeshBasicMaterial({
