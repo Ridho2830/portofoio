@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <rect width="1440" height="900" fill="#0D0D10"/>
+  <rect x="48" y="48" width="1344" height="804" rx="18" fill="#131316" stroke="rgba(255,255,255,0.08)"/>
+  <line x1="48" y1="116" x2="1392" y2="116" stroke="rgba(255,255,255,0.08)"/>
+  <circle cx="88" cy="82" r="6" fill="#FF6B2C"/>
+  <circle cx="110" cy="82" r="6" fill="rgba(255,255,255,0.16)"/>
+  <circle cx="132" cy="82" r="6" fill="rgba(255,255,255,0.16)"/>
+  <text x="172" y="87" fill="#A1A1AA" font-family="sans-serif" font-size="14" letter-spacing="2">TFLITE MOBILE VISION — BIMA SCRIPT CLASSIFIER (GILI 2026)</text>
+  <!-- Left phone frame -->
+  <rect x="130" y="176" width="340" height="610" rx="34" fill="#0A0A0B" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+  <rect x="158" y="232" width="284" height="310" rx="16" fill="#16161A" stroke="#FF6B2C" stroke-opacity="0.55" stroke-dasharray="6 6"/>
+  <path d="M235 395 C255 315, 315 315, 335 395 M255 365 L355 345" stroke="#F5F5F4" stroke-width="8" stroke-linecap="round"/>
+  <rect x="158" y="568" width="284" height="76" rx="12" fill="#131316" stroke="rgba(255,255,255,0.08)"/>
+  <text x="178" y="600" fill="#A1A1AA" font-family="sans-serif" font-size="12" letter-spacing="1.5">PREDICTION CONFIDENCE</text>
+  <text x="178" y="628" fill="#F5F5F4" font-family="sans-serif" font-size="22" font-weight="600">Aksara Mbojo • 96.4%</text>
+  <rect x="158" y="664" width="284" height="48" rx="24" fill="#FF6B2C"/>
+  <text x="242" y="693" fill="#0A0A0B" font-family="sans-serif" font-size="14" font-weight="700">TRACE GLYPH →</text>
+  <!-- Right telemetry dashboard -->
+  <rect x="530" y="176" width="788" height="284" rx="16" fill="#0A0A0B" stroke="rgba(255,255,255,0.08)"/>
+  <text x="568" y="224" fill="#A1A1AA" font-family="sans-serif" font-size="13" letter-spacing="2">ON-DEVICE INFERENCE LATENCY (MOBILENETV2 INT8)</text>
+  <text x="568" y="294" fill="#F5F5F4" font-family="serif" font-size="64">18.4 ms</text>
+  <text x="815" y="290" fill="#FF6B2C" font-family="sans-serif" font-size="16">● Offline Android NPU/CPU</text>
+  <polyline points="568,408 660,388 750,395 840,350 930,360 1020,320 1110,326 1260,285" fill="none" stroke="#FF6B2C" stroke-width="3"/>
+  <rect x="530" y="492" width="378" height="294" rx="16" fill="#0A0A0B" stroke="rgba(255,255,255,0.08)"/>
+  <text x="568" y="542" fill="#A1A1AA" font-family="sans-serif" font-size="13" letter-spacing="2">VALIDATION ACCURACY</text>
+  <text x="568" y="626" fill="#F5F5F4" font-family="serif" font-size="72">96.4%</text>
+  <text x="568" y="674" fill="#A1A1AA" font-family="sans-serif" font-size="15">Across 18 traditional Bima script classes</text>
+  <rect x="940" y="492" width="378" height="294" rx="16" fill="#0A0A0B" stroke="rgba(255,255,255,0.08)"/>
+  <text x="978" y="542" fill="#A1A1AA" font-family="sans-serif" font-size="13" letter-spacing="2">MODEL FOOTPRINT</text>
+  <text x="978" y="626" fill="#F5F5F4" font-family="serif" font-size="72">3.8 MB</text>
+  <text x="978" y="674" fill="#A1A1AA" font-family="sans-serif" font-size="15">Quantized .tflite packaged inside APK</text>
+</svg>
