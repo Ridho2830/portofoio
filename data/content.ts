@@ -12,7 +12,7 @@ export interface HeadlineSegment {
 export interface PlatformChipItem {
   name: string;
   count: number;
-  status: string;
+  unit: string;
 }
 
 export interface WorkItem {
@@ -20,13 +20,14 @@ export interface WorkItem {
   slug: string;
   category: string;
   year: string;
-  role: string;
   organization: string;
+  isTeamProject: boolean;
+  myRole: string;
   title: string;
   description: string;
   problem: string;
   architecture: string;
-  contributions: string[];
+  highlights: string[];
   tags: string[];
   statValue: number;
   statSuffix?: string;
@@ -34,21 +35,20 @@ export interface WorkItem {
   image: string;
   imageAlt: string;
   liveUrl?: string;
-  repoUrl: string;
+  repoUrl?: string;
+  demoVideo?: string;
   briefUrl?: string;
 }
 
-export interface ServiceItem {
+export interface CapabilityItem {
   number: string;
   title: string;
   description: string;
-  deliverables: string;
-  image: string;
-  imageAlt: string;
+  stack: string;
 }
 
 export interface ProcessStepItem {
-  week: string;
+  step: string;
   title: string;
   description: string;
 }
@@ -67,6 +67,267 @@ export interface FaqItem {
   answer: string;
 }
 
+const SELECTED_WORK_ITEMS: WorkItem[] = [
+  {
+    number: '01',
+    slug: 'laptowise',
+    category: 'Full-Stack Web & Applied AI',
+    year: '2026',
+    organization: 'Independent Product · Live on Vercel',
+    isTeamProject: false,
+    // TODO: Confirm solo ownership or adjust scope if built with collaborators
+    myRole:
+      'Full-Stack Developer & AI Integrator (5-dimension scoring logic, 2–5 year TCO calculator, Supabase catalog, and Gemini API integration).',
+    title: 'LaptoWise AI Advisor',
+    description:
+      'Brand-neutral laptop recommendation platform combining 5-dimension deterministic hardware scoring, 2–5 year Total Cost of Ownership modeling, and Gemini AI consultation.',
+    problem:
+      'Consumer laptop guides largely focus on upfront sticker price or sponsored benchmarks while overlooking thermal servicing, battery replacement cycles, and resale depreciation over 2–5 years.',
+    architecture:
+      'Next.js 16, React 19, TypeScript, and Supabase pairing a normalized 0–100% deterministic 5-dimension hardware scoring algorithm with structured context prompts for Google Gemini API.',
+    highlights: [
+      'Deterministic 5-dimension hardware evaluation normalized to 0–100%.',
+      '2–5 year TCO model covering thermal paste, fan servicing, battery replacement, and depreciation.',
+      'Interactive Gemini AI advisor grounded in relational Supabase catalog specifications.'
+    ],
+    tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Gemini API'],
+    statValue: 5,
+    statSuffix: ' dimensions',
+    statLabel: 'Deterministic hardware & TCO model',
+    image: '/images/work-01.png',
+    imageAlt: 'LaptoWise AI Laptop and TCO Advisor web interface',
+    liveUrl: 'https://laptopwise01.vercel.app/',
+    // repoUrl: 'TODO: Add public GitHub repository URL for LaptoWise if available',
+    // demoVideo: 'TODO: Add /videos/laptowise.mp4 for hover/mobile video preview',
+    briefUrl: '/downloads/laptopwise-brief.md'
+  },
+  {
+    number: '02',
+    slug: 'asak-ar',
+    category: 'Spatial AR & Registered IP',
+    year: '2025',
+    organization: 'University of Mataram · HKI No. 000788321',
+    isTeamProject: true,
+    myRole:
+      'TODO: Fill in your exact individual role and modules owned within the ASAK team (e.g., Unity C# programming, Vuforia marker tracking, Android APK build).',
+    title: 'ASAK — Aksara Sasak',
+    description:
+      'Android Augmented Reality educational application preserving traditional Lombok Sasak script in interactive 3D, officially registered under Indonesian Intellectual Property (HKI).',
+    problem:
+      'Traditional Sasak script learning relies on static printed worksheets with limited visual or pronunciation guidance for students on mobile devices.',
+    architecture:
+      'Marker-based 3D Augmented Reality mobile application built with Unity 3D, C#, Vuforia AR Engine, and Android SDK, optimized for entry-to-mid-range Android smartphones.',
+    highlights: [
+      'Real-time Sasak flashcard marker tracking with interactive 3D character visualization.',
+      'Guided character recognition, pronunciation audio, and stroke-writing orientation.',
+      '2nd Place Mataram Regional Innovation Award 2025, BudayaGo! 2025 Joint Winner, and Registered HKI No. 000788321.'
+    ],
+    tags: ['Unity 3D', 'C#', 'Vuforia AR', 'Android SDK'],
+    statValue: 2,
+    statSuffix: ' awards',
+    statLabel: 'Regional Innovation & BudayaGo! 2025',
+    image: '/images/work-02.png',
+    imageAlt: 'ASAK Augmented Reality Sasak script mobile application',
+    // repoUrl: 'TODO: Add public GitHub repository URL for ASAK if available',
+    // demoVideo: 'TODO: Add /videos/asak-ar.mp4 for hover/mobile video preview',
+    briefUrl: '/downloads/asak-ar-brief.md'
+  },
+  {
+    number: '03',
+    slug: 'wms-pln',
+    category: 'Enterprise Logistics Platform',
+    year: '2025',
+    organization: 'PT PLN Indonesia Power UBP Jeranjang (Internship)',
+    isTeamProject: true,
+    myRole:
+      'TODO: Fill in the specific WMS modules, database tables, or features you personally built within the PKL internship team.',
+    title: 'WMS PLN Warehouse Ledger',
+    description:
+      'Centralized warehouse inventory, inbound/outbound mutation tracking, stock opname, and audit reporting web application built during an internship at PT PLN Indonesia Power.',
+    problem:
+      'Manual inventory tracking slowed inbound/outbound stock reconciliation, periodic stock opname verification, and logistics audit reporting.',
+    architecture:
+      'Relational web platform built with PHP, Laravel, MySQL, and JavaScript featuring centralized stock catalogs, mutation history, and Role-Based Access Control (RBAC).',
+    highlights: [
+      'Centralized warehouse item catalog and real-time stock balance ledger.',
+      'Inbound, outbound, and historical inventory mutation recording.',
+      'Periodic stock opname support, logistics audit reporting, and RBAC user permissions.'
+    ],
+    tags: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
+    statValue: 4,
+    statSuffix: ' core flows',
+    statLabel: 'Catalog, mutation, opname & RBAC audit',
+    image: '/images/work-03.png',
+    imageAlt: 'WMS PLN enterprise warehouse management dashboard',
+    // repoUrl: 'TODO: Add public/sanitized GitHub repository URL if permitted',
+    // demoVideo: 'TODO: Add /videos/wms-pln.mp4 for hover/mobile video preview',
+    briefUrl: '/downloads/wms-pln-brief.md'
+  },
+  {
+    number: '04',
+    slug: 'nongki-mataram',
+    category: 'Discovery & Directory Web',
+    year: '2026',
+    organization: 'Community Web Directory · Mataram',
+    isTeamProject: false,
+    // TODO: Confirm whether solo project or specify your exact team role if collaborative
+    myRole:
+      'TODO: Confirm solo ownership or specify your exact frontend/data role on Nongki Mataram.',
+    title: 'Nongki Mataram',
+    description:
+      'Responsive local directory helping university students in Mataram find study-friendly cafes and culinary spots filtered by WiFi, power outlets, neighborhood, and budget.',
+    problem:
+      'Students often visit cafes to study or work remotely without knowing beforehand whether fast WiFi, power sockets, or student-friendly pricing are available.',
+    architecture:
+      'Fast client-filtered web directory built with Next.js, React, and Tailwind CSS, deployed on Vercel with structured venue facility metadata and map location links.',
+    highlights: [
+      'Multi-facet filtering across Mataram districts, budget categories, fast WiFi, and power outlets.',
+      'Detailed venue facility descriptions and direct map location references.',
+      'Responsive mobile-first layout deployed on Vercel.'
+    ],
+    tags: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
+    statValue: 4,
+    statSuffix: ' filter facets',
+    statLabel: 'Area, budget, fast WiFi & power outlets',
+    image: '/images/work-04.png',
+    imageAlt: 'Nongki Mataram cafe and study spot directory',
+    liveUrl: 'https://nongki-mataram.vercel.app',
+    // repoUrl: 'TODO: Add public GitHub repository URL for Nongki Mataram if available',
+    // demoVideo: 'TODO: Add /videos/nongki-mataram.mp4 for hover/mobile video preview',
+    briefUrl: '/downloads/nongki-mataram-brief.md'
+  },
+  {
+    number: '05',
+    slug: 'kimiar',
+    category: 'Educational 3D AR Application',
+    year: '2025',
+    organization: 'Android APK Release',
+    isTeamProject: true,
+    myRole:
+      'TODO: Fill in your specific individual role on KimiAR (e.g., C# gameplay logic, Vuforia AR setup, 3D assets, or UI).',
+    title: 'KimiAR Molecular Lab',
+    description:
+      'Gamified Android Augmented Reality chemistry application visualizing 3D molecular structures and chemical reactions in Unity 6.4.',
+    problem:
+      'Visualizing three-dimensional molecular structures and chemical reactions solely from static 2D diagrams makes spatial understanding harder for students.',
+    architecture:
+      'Android AR application engineered in Unity 6.4, C#, and Vuforia AR Engine combining 3D molecular visualization with interactive practice and user guide flows.',
+    highlights: [
+      '3D Augmented Reality visualization of molecular models and reaction simulations.',
+      'Interactive Play mode for gamified exercises alongside a dedicated Guide mode.',
+      'Modular C# architecture packaged for Android APK deployment.'
+    ],
+    tags: ['Unity 6.4', 'C#', 'Vuforia AR', 'Android'],
+    statValue: 2,
+    statSuffix: ' modes',
+    statLabel: 'Interactive play & guided AR chemistry',
+    image: '/images/work-05.png',
+    imageAlt: 'KimiAR 3D molecular visualization app',
+    // repoUrl: 'TODO: Add public GitHub repository URL for KimiAR if available',
+    // demoVideo: 'TODO: Add /videos/kimiar.mp4 for hover/mobile video preview',
+    briefUrl: '/downloads/kimiar-brief.md'
+  },
+  {
+    number: '06',
+    slug: 'campus-booking',
+    category: 'Backend & Scheduling System',
+    year: '2024',
+    organization: 'Faculty of Engineering, University of Mataram',
+    isTeamProject: true,
+    myRole:
+      'TODO: Fill in your specific individual role on the FT-UNRAM Facility Reservation project (e.g., database schema, conflict validation logic, or UI views).',
+    title: 'Campus Facility Booking',
+    description:
+      'Real-time room, laboratory, and auditorium reservation system preventing schedule collisions across lectures, practicums, and student organization events.',
+    problem:
+      'Unstandardized room borrowing workflows risked double-booked schedules across campus rooms, laboratories, and halls without clear status tracking.',
+    architecture:
+      'Relational web system built with PHP, Laravel, MySQL, HTML5, CSS3, and JavaScript featuring automated availability validation and approval status tracking.',
+    highlights: [
+      'Automated schedule availability checks to prevent conflicting room reservations.',
+      'Transparent submission-to-verification workflow with real-time status tracking.',
+      'Centralized catalog of room capacities and operational schedules across FT-UNRAM.'
+    ],
+    tags: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
+    statValue: 3,
+    statSuffix: ' facility types',
+    statLabel: 'Lecture halls, laboratories & auditoriums',
+    image: '/images/work-06.png',
+    imageAlt: 'FT-UNRAM Campus Facility Reservation platform',
+    // repoUrl: 'TODO: Add public GitHub repository URL for Campus Facility Booking if available',
+    // demoVideo: 'TODO: Add /videos/campus-booking.mp4 for hover/mobile video preview',
+    briefUrl: '/downloads/reservasi-kampus-brief.md'
+  },
+  {
+    number: '07',
+    slug: 'bima-script-tflite',
+    category: 'On-Device Machine Learning Research',
+    year: '2026',
+    organization: 'GILI 2026 International Conference (with WINIT 2026)',
+    isTeamProject: true,
+    myRole:
+      'TODO: Fill in your specific role among the paper authors (e.g., dataset pipeline, TensorFlow Lite model training/quantization, Android integration, paper presentation).',
+    title: 'Android Bima Script TFLite',
+    description:
+      'Research paper and Android implementation for Bima traditional script learning powered by an on-device TensorFlow Lite machine learning model, presented at GILI 2026.',
+    problem:
+      'Regional script learning applications benefit from offline character recognition directly on Android devices without requiring continuous cloud connectivity.',
+    architecture:
+      'Android learning application integrating a lightweight TensorFlow Lite / MobileNetV2 image classification pipeline trained in Python.',
+    highlights: [
+      'Presented paper: "Application Design and Implementation of Android-Based Bima Script Learning Using TensorFlow Lite Machine Learning Model".',
+      'On-device TensorFlow Lite inference packaged for Android mobile deployment.',
+      'Presented at The 2nd Global Innovation of Learning and Informatics (GILI) 2026.'
+    ],
+    tags: ['TensorFlow Lite', 'MobileNetV2', 'Python', 'Android'],
+    // TODO: Replace statValue/statSuffix/statLabel below with the exact test accuracy or character-class count reported in your GILI 2026 paper if desired
+    statValue: 1,
+    statSuffix: ' paper',
+    statLabel: 'Presented at GILI × WINIT 2026',
+    image: '/images/work-07.svg',
+    imageAlt: 'Android Bima Script TensorFlow Lite research architecture diagram'
+    // repoUrl: 'TODO: Add GitHub repository or published paper DOI link when available',
+    // demoVideo: 'TODO: Add /videos/bima-tflite.mp4 for hover/mobile video preview'
+  }
+];
+
+function countProjectsMatching(keywords: string[]): number {
+  return SELECTED_WORK_ITEMS.filter((item) =>
+    item.tags.some((tag) => {
+      const lower = tag.toLowerCase();
+      return keywords.some((kw) => lower.includes(kw));
+    })
+  ).length;
+}
+
+const DERIVED_STACK_CHIPS: PlatformChipItem[] = [
+  {
+    name: 'Next.js & React',
+    count: countProjectsMatching(['next.js', 'react']),
+    unit: 'projects'
+  },
+  {
+    name: 'Laravel & MySQL',
+    count: countProjectsMatching(['laravel', 'mysql']),
+    unit: 'projects'
+  },
+  {
+    name: 'Unity 3D & C#',
+    count: countProjectsMatching(['unity', 'c#']),
+    unit: 'projects'
+  },
+  {
+    name: 'TensorFlow Lite & Gemini',
+    count: countProjectsMatching(['tensorflow', 'gemini']),
+    unit: 'projects'
+  },
+  {
+    name: 'Live on Vercel',
+    count: SELECTED_WORK_ITEMS.filter((item) => Boolean(item.liveUrl)).length,
+    unit: 'live'
+  }
+];
+
 export const PORTFOLIO_CONTENT = {
   site: {
     name: 'Rafly',
@@ -81,8 +342,7 @@ export const PORTFOLIO_CONTENT = {
   nav: {
     links: [
       { label: 'Work', href: '#works' },
-      { label: 'Capabilities', href: '#services' },
-      { label: 'Process', href: '#process' },
+      { label: 'Capabilities', href: '#capabilities' },
       { label: 'About', href: '#about' },
       { label: 'FAQ', href: '#faq' }
     ] as NavLinkItem[],
@@ -98,14 +358,17 @@ export const PORTFOLIO_CONTENT = {
     roleLabel: "Rafly Ridho' Sukardi · Software & AI Engineer",
     availability: 'Open to Remote Roles & Selected Projects',
     headlineLines: [
-      [{ text: 'Engineering ' }, { text: 'fast, reliable', italic: true, accent: true }],
+      [
+        { text: 'Engineering ' },
+        { text: 'fast, reliable', italic: true, accent: true }
+      ],
       [{ text: 'web & AI software' }],
-      [{ text: 'built for real-world scale.' }]
+      [{ text: 'from database schema to production.' }]
     ] as HeadlineSegment[][],
     bullets: [
-      'Production Next.js, TypeScript, and Laravel systems backed by clean relational schemas',
-      'Deterministic AI advisors and quantized TensorFlow Lite on-device inference',
-      'Clear architecture, WCAG AA accessibility, and disciplined end-to-end delivery'
+      'Full-stack Next.js, TypeScript, and Laravel applications with normalized SQL schemas',
+      'Grounded LLM integrations and offline TensorFlow Lite mobile classifiers',
+      '4× Computer Science Lab Teaching Assistant with verified IP & security disclosure record'
     ],
     primaryCta: {
       label: 'Explore selected work',
@@ -117,60 +380,20 @@ export const PORTFOLIO_CONTENT = {
     },
     credentialsStrip: [
       {
-        metric: 'HKI 000788321',
-        label: 'Registered National Software IP'
+        title: 'HKI 000788321',
+        detail: 'Registered National Software IP'
       },
       {
-        metric: 'GILI 2026',
-        label: 'International ML Paper Presenter'
+        title: 'GILI 2026',
+        detail: 'International ML Paper Presenter'
       },
       {
-        metric: '4× CS Labs',
-        label: 'Teaching Assistant · Univ. of Mataram'
+        count: 4,
+        suffix: ' CS Labs',
+        detail: 'Teaching Assistant · Univ. of Mataram'
       }
-    ]
-  },
-
-  valueIntro: {
-    label: 'Approach',
-    statement: [
-      {
-        text: 'Good software feels quiet and obvious on the surface while remaining '
-      },
-      { text: 'verifiable and resilient', italic: true },
-      { text: ' under real operational constraints.' }
-    ] as HeadlineSegment[],
-    columns: [
-      {
-        number: '01',
-        title: 'What I build',
-        body: 'Full-stack web applications, context-grounded AI tools, enterprise workflow dashboards, and spatial 3D educational software.'
-      },
-      {
-        number: '02',
-        title: 'How I work',
-        body: 'Direct engineering ownership from database normalization and access-control rules to responsive typography and edge deployment.'
-      },
-      {
-        number: '03',
-        title: 'What you receive',
-        body: 'Readable TypeScript and SQL, fast Core Web Vitals, honest documentation, and maintainable architecture without bloated dependencies.'
-      }
-    ]
-  },
-
-  platformChips: {
-    label: 'Production Stack',
-    items: [
-      { name: 'Next.js', count: 6, status: 'shipped' },
-      { name: 'TypeScript', count: 8, status: 'shipped' },
-      { name: 'Supabase & SQL', count: 5, status: 'shipped' },
-      { name: 'Laravel & PHP', count: 4, status: 'shipped' },
-      { name: 'TensorFlow Lite', count: 3, status: 'shipped' },
-      { name: 'Tailwind CSS', count: 9, status: 'shipped' },
-      { name: 'Unity 6 / C#', count: 2, status: 'shipped' },
-      { name: 'Vercel', count: 7, status: 'shipped' }
-    ] as PlatformChipItem[]
+    ],
+    stackChips: DERIVED_STACK_CHIPS
   },
 
   selectedWork: {
@@ -179,292 +402,54 @@ export const PORTFOLIO_CONTENT = {
       { text: 'Systems built around real constraints.' }
     ] as HeadlineSegment[],
     subheading:
-      'Seven production applications, enterprise systems, and peer-presented research builds. Select any project to read the full technical breakdown.',
-    totalFormatted: '07',
-    items: [
-      {
-        number: '01',
-        slug: 'laptowise',
-        category: 'Full-Stack Web & Applied AI',
-        year: '2026',
-        role: 'Full-Stack Developer & AI Integrator',
-        organization: 'Independent Product · Live on Vercel',
-        title: 'LaptoWise AI Advisor',
-        description:
-          'Brand-neutral laptop recommendation engine combining 5-axis deterministic hardware scoring, 2–5 year Total Cost of Ownership modeling, and grounded Gemini AI consultation.',
-        problem:
-          'Consumer hardware guides overwhelmingly optimize for affiliate sticker prices while ignoring thermal servicing, battery replacement cycles, depreciation, and multi-year workload fit.',
-        architecture:
-          'Built on Next.js 16, TypeScript, and Supabase with a normalized 0–100% deterministic 5-dimension scoring engine paired with structured context injection for Google Gemini API.',
-        contributions: [
-          'Designed the deterministic 5-axis hardware evaluation algorithm and 2–5 year TCO maintenance & depreciation calculator.',
-          'Implemented context-grounded Gemini API prompts backed by relational hardware specs to prevent hallucinated recommendations.',
-          'Shipped responsive comparison views and catalog persistence on Supabase and Vercel.'
-        ],
-        tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Gemini API'],
-        statValue: 5,
-        statSuffix: ' axes',
-        statLabel: 'Deterministic TCO & hardware model',
-        image: '/images/work-01.png',
-        imageAlt: 'LaptoWise AI Laptop and TCO Advisor web interface',
-        liveUrl: 'https://laptopwise01.vercel.app/',
-        repoUrl: 'https://github.com/ridho2830',
-        briefUrl: '/downloads/laptopwise-brief.md'
-      },
-      {
-        number: '02',
-        slug: 'asak-ar',
-        category: 'Spatial AR & Registered IP',
-        year: '2025',
-        role: 'Lead AR Developer & Unity Programmer',
-        organization: 'University of Mataram · HKI No. 000788321',
-        title: 'ASAK — Aksara Sasak',
-        description:
-          'Award-winning Android Augmented Reality learning platform preserving traditional Lombok Sasak script in interactive 3D, registered under Indonesian Intellectual Property.',
-        problem:
-          'Traditional Sasak script education relies on static printed worksheets with limited phonetic or spatial stroke guidance, lowering engagement among younger students.',
-        architecture:
-          'Engineered a marker-based 3D Augmented Reality Android application in Unity 3D and C# using Vuforia multi-target tracking optimized for classroom lighting and entry-level mobile cameras.',
-        contributions: [
-          'Architected the C# application state machine, scene management, and interactive 3D glyph tracing modules.',
-          'Tuned Vuforia multi-target recognition profiles and audio pronunciation synchronization.',
-          'Led Android APK optimization and technical documentation for national HKI copyright registration (2nd Place Mataram Innovation Award & BudayaGo! Winner).'
-        ],
-        tags: ['Unity 3D', 'C#', 'Vuforia AR', 'Android SDK'],
-        statValue: 18,
-        statSuffix: ' glyphs',
-        statLabel: 'Tracked in real-time 3D AR',
-        image: '/images/work-02.png',
-        imageAlt: 'ASAK Augmented Reality Sasak script mobile application',
-        repoUrl: 'https://github.com/ridho2830',
-        briefUrl: '/downloads/asak-ar-brief.md'
-      },
-      {
-        number: '03',
-        slug: 'wms-pln',
-        category: 'Enterprise Logistics Platform',
-        year: '2026',
-        role: 'Full-Stack Web Developer Intern',
-        organization: 'PT PLN Indonesia Power UBP Jeranjang',
-        title: 'WMS PLN Warehouse Ledger',
-        description:
-          'Centralized warehouse inventory, stock opname reconciliation, and role-based audit reporting web platform deployed during an industrial internship at PT PLN Indonesia Power.',
-        problem:
-          'Fragmented spreadsheet tracking slowed inbound/outbound stock reconciliation, complicated periodic stock opname verification, and made historical audit trails difficult to inspect.',
-        architecture:
-          'Developed an MVC enterprise web application using Laravel, PHP, and normalized MySQL schemas with strict Role-Based Access Control (RBAC) and printable audit ledgers.',
-        contributions: [
-          'Modeled normalized relational tables covering item catalogs, movement ledgers, stock opname snapshots, and operator permissions.',
-          'Built server-side transaction validation, stock reconciliation workflows, and interactive reporting tables in Laravel.',
-          'Validated operational flows directly with power-plant warehouse staff at UBP Jeranjang.'
-        ],
-        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC'],
-        statValue: 14,
-        statSuffix: ' modules',
-        statLabel: 'Inbound, opname & audit workflows',
-        image: '/images/work-03.png',
-        imageAlt: 'WMS PLN enterprise warehouse management dashboard',
-        repoUrl: 'https://github.com/ridho2830',
-        briefUrl: '/downloads/wms-pln-brief.md'
-      },
-      {
-        number: '04',
-        slug: 'nongki-mataram',
-        category: 'Discovery & Directory Web',
-        year: '2026',
-        role: 'Frontend & Next.js Engineer',
-        organization: 'Community Product · Mataram',
-        title: 'Nongki Mataram',
-        description:
-          'Mobile-first remote work and student study spot index across Lombok featuring instant multi-facet filtering by WiFi quality, power outlets, district, and budget.',
-        problem:
-          'Students and remote workers frequently waste commute time visiting cafes only to encounter unreliable WiFi, scarce power sockets, or unindexed pricing.',
-        architecture:
-          'Built a lightweight Next.js and React directory with normalized venue taxonomy, zero-latency client-side multi-filter composition, and optimized mobile asset delivery on Vercel.',
-        contributions: [
-          'Designed and built the responsive search, district filter, and amenity-tag architecture in Next.js and Tailwind CSS.',
-          'Structured normalized venue metadata including power availability, WiFi ratings, price tiers, and map deep-links.',
-          'Tuned bundle size and rendering performance for fast loading on mobile connections.'
-        ],
-        tags: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-        statValue: 46,
-        statSuffix: ' venues',
-        statLabel: 'Indexed with WiFi & outlet metadata',
-        image: '/images/work-04.png',
-        imageAlt: 'Nongki Mataram cafe and study spot directory',
-        liveUrl: 'https://nongki-mataram.vercel.app',
-        repoUrl: 'https://github.com/ridho2830',
-        briefUrl: '/downloads/nongki-mataram-brief.md'
-      },
-      {
-        number: '05',
-        slug: 'kimiar',
-        category: 'Educational 3D Simulation',
-        year: '2025',
-        role: 'AR & Systems Programmer',
-        organization: 'Academic Engineering Build',
-        title: 'KimiAR Molecular Lab',
-        description:
-          'Smartphone Augmented Reality chemistry laboratory visualizing 3D molecular geometry, atomic bonding triggers, and interactive reaction evaluations in Unity 6.4.',
-        problem:
-          'Students often struggle to build spatial intuition for three-dimensional molecular geometry and orbital bonding when studying solely from flat textbook diagrams.',
-        architecture:
-          'Built in Unity 6.4 and C# combining real-time 3D molecular rendering, camera-overlay UI ergonomics, and modular tutorial/quiz state controllers packaged into a lightweight Android APK.',
-        contributions: [
-          'Programmed modular C# controllers for 3D molecular rotation, proximity bonding triggers, and interactive assessment scoring.',
-          'Designed clean HUD overlays legible against live smartphone camera feeds across aspect ratios.',
-          'Managed Android build profiling and device compatibility testing.'
-        ],
-        tags: ['Unity 6.4', 'C#', 'Vuforia AR', 'Android APK'],
-        statValue: 24,
-        statSuffix: ' models',
-        statLabel: 'Interactive 3D molecular structures',
-        image: '/images/work-05.png',
-        imageAlt: 'KimiAR 3D molecular visualization app',
-        repoUrl: 'https://github.com/ridho2830',
-        briefUrl: '/downloads/kimiar-brief.md'
-      },
-      {
-        number: '06',
-        slug: 'campus-booking',
-        category: 'Backend & Scheduling Engine',
-        year: '2024',
-        role: 'Backend & Full-Stack Developer',
-        organization: 'Faculty of Engineering, University of Mataram',
-        title: 'Campus Facility Booking',
-        description:
-          'Conflict-free room, laboratory, and auditorium reservation platform eliminating double-booked schedules through SQL interval-overlap validation.',
-        problem:
-          'Paper-based room borrowing forms caused frequent scheduling collisions between lectures, practicum labs, and student events, with no transparent approval visibility.',
-        architecture:
-          'Engineered a relational booking platform in PHP/Laravel and MySQL enforcing atomic time-interval collision checks and multi-stage administrative approval workflows.',
-        contributions: [
-          'Wrote deterministic SQL interval-overlap queries and server-side guards guaranteeing zero concurrent double-bookings.',
-          'Implemented request lifecycle states (Submitted, Under Review, Approved, Rejected) with role-specific dashboards.',
-          'Built responsive room availability calendars and schedule views.'
-        ],
-        tags: ['Laravel', 'MySQL', 'SQL', 'JavaScript'],
-        statValue: 100,
-        statSuffix: '%',
-        statLabel: 'Conflict-free reservation integrity',
-        image: '/images/work-06.png',
-        imageAlt: 'FT-UNRAM Campus Facility Reservation platform',
-        repoUrl: 'https://github.com/ridho2830',
-        briefUrl: '/downloads/reservasi-kampus-brief.md'
-      },
-      {
-        number: '07',
-        slug: 'mbojovision-tflite',
-        category: 'On-Device Machine Learning',
-        year: '2026',
-        role: 'ML Researcher & Android Developer',
-        organization: 'Presented at GILI 2026 International Conference',
-        title: 'MbojoVision TFLite Classifier',
-        description:
-          'Quantized MobileNetV2 and TensorFlow Lite Android application classifying handwritten Bima script offline, presented at The 2nd Global Innovation of Learning and Informatics (GILI) 2026.',
-        problem:
-          'Regional script recognition tools rarely work offline on low-cost student smartphones without depending on high-latency cloud GPU endpoints.',
-        architecture:
-          'Trained a transfer-learned MobileNetV2 vision pipeline in Python/TensorFlow and quantized weights into a compact `.tflite` graph running locally inside an Android learning app.',
-        contributions: [
-          'Curated, augmented, and normalized traditional Bima script image datasets for balanced multi-class training.',
-          'Quantized and benchmarked MobileNetV2 in TensorFlow Lite for low-latency offline Android inference.',
-          'Authored and presented the full research paper at the GILI 2026 International Conference in Lombok.'
-        ],
-        tags: ['TensorFlow Lite', 'MobileNetV2', 'Python', 'Android'],
-        statValue: 96,
-        statSuffix: '%',
-        statLabel: 'Validation accuracy on mobile',
-        image: '/images/work-07.svg',
-        imageAlt: 'MbojoVision TensorFlow Lite mobile inference telemetry',
-        repoUrl: 'https://github.com/ridho2830'
-      }
-    ] as WorkItem[]
+      'Seven projects across production, internship, and research.',
+    totalFormatted: String(SELECTED_WORK_ITEMS.length).padStart(2, '0'),
+    items: SELECTED_WORK_ITEMS
   },
 
-  services: {
-    label: 'Capabilities',
+  capabilities: {
+    label: 'Capabilities & Process',
     heading: [
-      { text: 'Focused engineering disciplines.' }
+      { text: 'Disciplined execution from schema to release.' }
     ] as HeadlineSegment[],
-    items: [
+    disciplines: [
       {
         number: '01',
-        title: 'Full-Stack Web Engineering',
+        title: 'Full-Stack Web Applications',
         description:
-          'Fast, SEO-ready Next.js and TypeScript applications backed by normalized relational databases.',
-        deliverables: 'Next.js App Router · TypeScript · Supabase · Vercel',
-        image: '/images/service-01.svg',
-        imageAlt: 'Full-Stack Web Application architecture preview'
+          'Responsive web platforms, dashboards, and directories engineered for clean data flow and fast Core Web Vitals.',
+        stack: 'Next.js · TypeScript · Laravel · PostgreSQL / MySQL'
       },
       {
         number: '02',
         title: 'Applied AI & On-Device ML',
         description:
-          'Context-grounded LLM workflows, local Ollama pipelines, and quantized TensorFlow Lite mobile models.',
-        deliverables: 'Gemini API · TensorFlow Lite · MobileNetV2 · Python',
-        image: '/images/service-02.svg',
-        imageAlt: 'Applied AI and Machine Learning pipeline preview'
+          'Deterministic domain logic paired with LLM APIs or quantized vision models running locally on Android.',
+        stack: 'Gemini API · TensorFlow Lite · MobileNetV2 · Python'
       },
       {
         number: '03',
-        title: 'Frontend Architecture & UI Systems',
-        description:
-          'Accessible WCAG AA interfaces with restrained typography, clean tokens, and 60fps motion.',
-        deliverables: 'React · Tailwind CSS · Framer Motion · Core Web Vitals',
-        image: '/images/service-03.svg',
-        imageAlt: 'Design system and interaction specification preview'
-      },
-      {
-        number: '04',
-        title: 'Backend Systems & Access Control',
-        description:
-          'Relational data modeling, role-based permissions, audit ledgers, and security-conscious APIs.',
-        deliverables: 'Laravel · PostgreSQL / MySQL · REST API · RBAC',
-        image: '/images/service-04.svg',
-        imageAlt: 'Relational database and API architecture preview'
-      },
-      {
-        number: '05',
         title: 'Spatial 3D & Interactive Mobile',
         description:
-          'Marker-tracked Augmented Reality learning tools and interactive simulations built in Unity 6.',
-        deliverables: 'Unity 6 · C# · Vuforia Engine · Android SDK',
-        image: '/images/service-05.svg',
-        imageAlt: 'Spatial AR and 3D mobile prototype preview'
+          'Marker-tracked Augmented Reality learning software built for reliable performance on mobile hardware.',
+        stack: 'Unity 6 · C# · Vuforia AR · Android SDK'
       }
-    ] as ServiceItem[]
-  },
-
-  process: {
-    label: 'Working Process',
-    heading: [
-      { text: 'Structured from schema to launch.' }
-    ] as HeadlineSegment[],
+    ] as CapabilityItem[],
     steps: [
       {
-        week: 'Phase 01',
-        title: 'Discover',
-        description:
-          'Clarify operational constraints, map core user flows, lock relational schemas, and define measurable outcomes.'
+        step: '01',
+        title: 'Scope & Schema',
+        description: 'Map operational rules, data tables, and access permissions first.'
       },
       {
-        week: 'Phase 02',
-        title: 'Architect',
-        description:
-          'Establish component boundaries, design tokens, API contracts, and access-control rules before implementation.'
+        step: '02',
+        title: 'Interface & Logic',
+        description: 'Build typed components, API validation, and responsive layouts.'
       },
       {
-        week: 'Phase 03',
-        title: 'Build',
-        description:
-          'Ship modular TypeScript and backend logic in clean increments with responsive layouts and purposeful motion.'
-      },
-      {
-        week: 'Phase 04',
-        title: 'Verify & Launch',
-        description:
-          'Audit keyboard accessibility, edge-case validation, and Lighthouse performance prior to Vercel production release.'
+        step: '03',
+        title: 'Verify & Ship',
+        description: 'Audit accessibility, edge cases, and performance before release.'
       }
     ] as ProcessStepItem[]
   },
@@ -479,9 +464,9 @@ export const PORTFOLIO_CONTENT = {
       }
     ] as HeadlineSegment[],
     paragraph:
-      'Based in Mataram, Indonesia, I build full-stack web platforms, research lightweight mobile machine learning models, and serve as a Laboratory Teaching Assistant across four undergraduate computer science courses at the University of Mataram. Mentoring dozens of students in C/C++ algorithms and responsibly disclosing institutional web security flaws shaped how I write software: clear boundaries, zero magic, and verifiable reliability.',
+      'Based in Mataram, Indonesia, I study Informatics Engineering at the University of Mataram while building web platforms, researching mobile machine learning models, and mentoring undergraduate cohorts across four computer science laboratories. Teaching C/C++ algorithms and responsibly disclosing institutional access-control vulnerabilities shaped my approach to software: explicit boundaries, readable code, and verifiable behavior.',
     resume: {
-      now: 'Software Developer & 4× CS Lab Teaching Assistant — University of Mataram',
+      now: 'Informatics Engineering Student & 4× CS Lab Teaching Assistant — University of Mataram',
       before:
         'Full-Stack Web Developer Intern at PT PLN Indonesia Power · GILI 2026 ML Presenter',
       education:
@@ -493,11 +478,11 @@ export const PORTFOLIO_CONTENT = {
         'Tailwind CSS',
         'Laravel',
         'Supabase',
-        'PostgreSQL / MySQL',
+        'MySQL / SQL',
         'Python',
         'TensorFlow Lite',
+        'C++',
         'Unity 6 (C#)',
-        'Git',
         'Vercel'
       ]
     },
@@ -549,7 +534,7 @@ export const PORTFOLIO_CONTENT = {
   },
 
   faqs: {
-    label: 'Questions',
+    label: 'FAQ',
     heading: [
       { text: 'Practical details before we talk.' }
     ] as HeadlineSegment[],
@@ -557,32 +542,17 @@ export const PORTFOLIO_CONTENT = {
       {
         question: 'What roles and project engagements are you open to?',
         answer:
-          'I am open to remote Software Engineer / Full-Stack Developer opportunities, engineering internships, and selected freelance web or applied-AI product builds from MVP architecture through production deployment.'
+          'I am open to remote Software Engineer / Full-Stack Developer roles, engineering internships, and selected freelance web or applied-AI builds.'
       },
       {
         question: 'How do you collaborate across international time zones?',
         answer:
-          'I am based in Mataram, Indonesia (UTC+8) and work async-first with clear written specs, clean pull requests, and concise video walkthroughs—while maintaining reliable overlap hours with APAC, European, and US teams.'
-      },
-      {
-        question: 'Can you own both frontend polish and backend data architecture?',
-        answer:
-          'Yes. Across projects like LaptoWise (Next.js + Supabase + Gemini) and WMS PLN (Laravel + MySQL + RBAC), I handle schema normalization, API validation, and responsive UI implementation end to end.'
-      },
-      {
-        question: 'Why Next.js, TypeScript, and Tailwind CSS for modern web products?',
-        answer:
-          'They provide server-rendered SEO, compile-time type safety across API boundaries, consistent design tokens without CSS bloat, and zero-config edge deployment on Vercel.'
-      },
-      {
-        question: 'How do you keep AI integrations reliable in production?',
-        answer:
-          'By grounding models in deterministic domain calculations, strict output schemas, and explicit fallbacks—so users get verifiable answers rather than unpredictable chat responses.'
+          'I am based in Mataram, Indonesia (UTC+8) and work async-first with clear written updates and clean Git pull requests, while keeping regular overlap hours with APAC, European, and US teams.'
       },
       {
         question: 'What is the fastest way to start a conversation?',
         answer:
-          'Send a direct email to inya2830@gmail.com or use the message composer below with a brief note on your team, role, or project scope. I reply within 24 hours.'
+          'Email inya2830@gmail.com directly or use the message composer below with a brief note on your team, role, or project scope. I reply within 24 hours.'
       }
     ] as FaqItem[]
   },
@@ -591,10 +561,10 @@ export const PORTFOLIO_CONTENT = {
     label: 'Contact',
     heading: [
       { text: "Let's discuss your next " },
-      { text: 'product or engineering role.', italic: true, accent: true }
+      { text: 'project or engineering role.', italic: true, accent: true }
     ] as HeadlineSegment[],
     subheading:
-      'Reach out directly via email or prepare a message below. No automated sales funnels—your note goes straight to my inbox.'
+      'Reach out directly via email or prepare a message below. Your note goes straight to my inbox.'
   },
 
   footer: {

@@ -1,14 +1,11 @@
 import { AboutResume } from '@/sections/AboutResume';
+import { Capabilities } from '@/sections/Capabilities';
 import { Faq } from '@/sections/Faq';
 import { FinalCta } from '@/sections/FinalCta';
 import { Footer } from '@/sections/Footer';
 import { Header } from '@/sections/Header';
 import { Hero } from '@/sections/Hero';
-import { PlatformChips } from '@/sections/PlatformChips';
-import { Process } from '@/sections/Process';
 import { SelectedWork } from '@/sections/SelectedWork';
-import { Services } from '@/sections/Services';
-import { ValueIntro } from '@/sections/ValueIntro';
 
 export default function HomePage() {
   return (
@@ -24,11 +21,8 @@ export default function HomePage() {
 
       <main id="main-content">
         <Hero />
-        <ValueIntro />
-        <PlatformChips />
         <SelectedWork />
-        <Services />
-        <Process />
+        <Capabilities />
         <AboutResume />
         <Faq />
         <FinalCta />

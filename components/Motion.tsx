@@ -1,11 +1,15 @@
 'use client';
 
 import type { HeadlineSegment } from '@/data/content';
-import { REVEAL_VIEWPORT, STAGGER_STEP, STUDIO_EASE } from '@/lib/motion';
+import { STUDIO_EASE } from '@/lib/motion';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
-export function RenderSegments({ segments }: { segments: readonly HeadlineSegment[] }) {
+export function RenderSegments({
+  segments
+}: {
+  segments: readonly HeadlineSegment[];
+}) {
   return (
     <>
       {segments.map((seg, idx) => {
@@ -27,79 +31,11 @@ export function RenderSegments({ segments }: { segments: readonly HeadlineSegmen
   );
 }
 
-interface FadeUpProps {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}
-
 /**
- * Standard section reveal per spec:
- * opacity 0 -> 1, translateY 24px -> 0, duration 0.8s, ease [0.22, 1, 0.36, 1], trigger once at 20% in view.
+ * Subtle section heading reveal (Effect #3):
+ * Used strictly on section titles; bypassed immediately when prefers-reduced-motion is active.
  */
-export function FadeUp({ children, className, delay = 0 }: FadeUpProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={REVEAL_VIEWPORT}
-      transition={{
-        duration: 0.8,
-        delay,
-        ease: STUDIO_EASE
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-interface StaggerGroupProps {
-  children: ReactNode;
-  className?: string;
-  delayChildren?: number;
-}
-
-export function StaggerGroup({
-  children,
-  className,
-  delayChildren = 0
-}: StaggerGroupProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={REVEAL_VIEWPORT}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: STAGGER_STEP,
-            delayChildren
-          }
-        }
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function StaggerItem({
+export function HeadingReveal({
   children,
   className
 }: {
@@ -115,16 +51,12 @@ export function StaggerItem({
   return (
     <motion.div
       className={className}
-      variants={{
-        hidden: { opacity: 0, y: 22 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: 0.8,
-            ease: STUDIO_EASE
-          }
-        }
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{
+        duration: 0.65,
+        ease: STUDIO_EASE
       }}
     >
       {children}

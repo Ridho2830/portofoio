@@ -6,7 +6,7 @@ import {
   CheckDotIcon,
   CopyIcon
 } from '@/components/Icons';
-import { FadeUp, RenderSegments } from '@/components/Motion';
+import { HeadingReveal, RenderSegments } from '@/components/Motion';
 import { SectionLabel } from '@/components/SectionLabel';
 import { PORTFOLIO_CONTENT } from '@/data/content';
 import { useState, type FormEvent } from 'react';
@@ -84,32 +84,28 @@ export function FinalCta() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-line py-24 md:py-36"
+      className="border-t border-line py-20 md:py-32"
     >
       <div className="studio-container">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Direct Contact & Channels (5 cols) */}
           <div className="lg:col-span-5">
-            <FadeUp>
-              <SectionLabel text={contact.label} />
-            </FadeUp>
+            <SectionLabel text={contact.label} />
 
-            <FadeUp delay={0.08} className="mt-4">
+            <HeadingReveal className="mt-4">
               <h2
                 id="contact-heading"
-                className="font-serif text-[clamp(2.5rem,4.8vw,4.35rem)] leading-[1.05] tracking-[-0.024em] text-primary"
+                className="font-serif text-[clamp(2.4rem,4.8vw,4.35rem)] leading-[1.05] tracking-[-0.024em] text-primary"
               >
                 <RenderSegments segments={contact.heading} />
               </h2>
-            </FadeUp>
+            </HeadingReveal>
 
-            <FadeUp delay={0.14}>
-              <p className="mt-5 text-base leading-[1.65] text-muted">
-                {contact.subheading}
-              </p>
-            </FadeUp>
+            <p className="mt-5 text-base leading-[1.65] text-muted">
+              {contact.subheading}
+            </p>
 
-            <FadeUp delay={0.2} className="mt-8 space-y-6">
+            <div className="mt-8 space-y-6">
               <div className="rounded-[12px] border border-line bg-surface p-5">
                 <p className="text-xs text-muted">Direct email</p>
                 <a
@@ -123,7 +119,7 @@ export function FinalCta() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-white/25"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-white/25"
                   >
                     {copiedEmail ? (
                       <>
@@ -156,11 +152,11 @@ export function FinalCta() {
                   </a>
                 ))}
               </div>
-            </FadeUp>
+            </div>
           </div>
 
           {/* Right Column: Clean Validated Message Composer (7 cols) */}
-          <FadeUp delay={0.14} className="lg:col-span-7">
+          <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -254,14 +250,10 @@ export function FinalCta() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  className="group relative inline-flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full border border-accent bg-accent px-7 py-3.5 text-sm font-medium text-[#0A0A0B] transition-colors"
+                  className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full border border-accent bg-accent px-7 py-3.5 text-sm font-medium text-[#0A0A0B] transition-colors duration-200 hover:border-primary hover:bg-primary"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-primary transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
-                  />
-                  <span className="relative z-10">Prepare email draft</span>
-                  <ArrowRightIcon className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <span>Prepare email draft</span>
+                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
 
                 <span className="text-xs text-muted">
@@ -275,12 +267,14 @@ export function FinalCta() {
                   className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-line bg-bg px-4 py-3 text-xs text-muted"
                 >
                   <span>
-                    Draft addressed to <strong className="text-primary">{site.email}</strong>. Using browser webmail?
+                    Draft addressed to{' '}
+                    <strong className="text-primary">{site.email}</strong>.
+                    Using browser webmail?
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyFormatted}
-                    className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
+                    className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-accent hover:underline"
                   >
                     <CopyIcon className="h-3.5 w-3.5" />
                     <span>
@@ -290,7 +284,7 @@ export function FinalCta() {
                 </div>
               )}
             </form>
-          </FadeUp>
+          </div>
         </div>
       </div>
     </section>

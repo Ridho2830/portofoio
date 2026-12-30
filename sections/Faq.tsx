@@ -1,12 +1,7 @@
 'use client';
 
 import { PlusIcon } from '@/components/Icons';
-import {
-  FadeUp,
-  RenderSegments,
-  StaggerGroup,
-  StaggerItem
-} from '@/components/Motion';
+import { HeadingReveal, RenderSegments } from '@/components/Motion';
 import { SectionLabel } from '@/components/SectionLabel';
 import { PORTFOLIO_CONTENT } from '@/data/content';
 import { useState } from 'react';
@@ -19,34 +14,30 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-line py-24 md:py-40"
+      className="border-t border-line py-20 md:py-32"
     >
       <div className="studio-container">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Heading (5 cols) */}
           <div className="lg:col-span-5">
-            <FadeUp>
-              <SectionLabel text={faqs.label} />
-            </FadeUp>
-            <FadeUp delay={0.08} className="mt-6">
+            <SectionLabel text={faqs.label} />
+            <HeadingReveal className="mt-4">
               <h2
                 id="faq-heading"
-                className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-[-0.024em] text-primary"
+                className="font-serif text-[clamp(2.4rem,4.8vw,4.35rem)] leading-[1.05] tracking-[-0.024em] text-primary"
               >
                 <RenderSegments segments={faqs.heading} />
               </h2>
-            </FadeUp>
+            </HeadingReveal>
           </div>
 
-          {/* Right 6-Question Accordion (7 cols) */}
-          <StaggerGroup className="divide-y divide-line border-y border-line lg:col-span-7">
+          <div className="divide-y divide-line border-y border-line lg:col-span-7">
             {faqs.items.map((item, idx) => {
               const isOpen = openIdx === idx;
               const panelId = `faq-panel-${idx}`;
               const buttonId = `faq-button-${idx}`;
 
               return (
-                <StaggerItem key={item.question}>
+                <div key={item.question}>
                   <h3>
                     <button
                       id={buttonId}
@@ -56,7 +47,7 @@ export function Faq() {
                       onClick={() =>
                         setOpenIdx((prev) => (prev === idx ? null : idx))
                       }
-                      className="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:text-accent"
+                      className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left transition-colors hover:text-accent"
                     >
                       <span className="flex items-baseline gap-4">
                         <span className="mono-motif">0{idx + 1}</span>
@@ -77,7 +68,6 @@ export function Faq() {
                     </button>
                   </h3>
 
-                  {/* Smooth CSS grid-template-rows 0fr -> 1fr accordion body */}
                   <div
                     id={panelId}
                     role="region"
@@ -91,10 +81,10 @@ export function Faq() {
                       </p>
                     </div>
                   </div>
-                </StaggerItem>
+                </div>
               );
             })}
-          </StaggerGroup>
+          </div>
         </div>
       </div>
     </section>

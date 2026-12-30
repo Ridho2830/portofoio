@@ -4,7 +4,7 @@ import { ArrowUpIcon } from '@/components/Icons';
 import { PORTFOLIO_CONTENT } from '@/data/content';
 
 export function Footer() {
-  const { site, nav, services, footer } = PORTFOLIO_CONTENT;
+  const { site, nav, capabilities, footer } = PORTFOLIO_CONTENT;
 
   const handleBackToTop = () => {
     const prefersReduced = window.matchMedia(
@@ -19,13 +19,10 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-bg pt-16 pb-12">
       <div className="studio-container">
-        <div className="grid grid-cols-1 gap-10 pb-16 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 pb-14 sm:grid-cols-2 lg:grid-cols-12">
           {/* Contact Column (4 cols) */}
           <div className="space-y-3 lg:col-span-4">
-            <a
-              href="#top"
-              className="font-serif text-2xl text-primary"
-            >
+            <a href="#top" className="font-serif text-2xl text-primary">
               {site.name}
               <span className="text-accent">.</span>
             </a>
@@ -73,17 +70,17 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services Links (4 cols) */}
+          {/* Capabilities Links (4 cols) */}
           <div className="lg:col-span-4">
-            <p className="mono-motif mb-4">SERVICES</p>
+            <p className="mono-motif mb-4">CAPABILITIES</p>
             <ul className="space-y-2.5 text-sm text-muted">
-              {services.items.map((service) => (
-                <li key={service.number}>
+              {capabilities.disciplines.map((item) => (
+                <li key={item.number}>
                   <a
-                    href="#services"
+                    href="#capabilities"
                     className="transition-colors hover:text-primary"
                   >
-                    {service.title}
+                    {item.title}
                   </a>
                 </li>
               ))}
@@ -119,10 +116,10 @@ export function Footer() {
           <button
             type="button"
             onClick={handleBackToTop}
-            className="group inline-flex items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-primary"
+            className="group inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-primary"
           >
             <span>Back to top</span>
-            <ArrowUpIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-accent" />
+            <ArrowUpIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-accent" />
           </button>
         </div>
       </div>

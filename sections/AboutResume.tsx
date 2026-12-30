@@ -1,12 +1,7 @@
 'use client';
 
 import { ArrowUpRightIcon, CloseIcon } from '@/components/Icons';
-import {
-  FadeUp,
-  RenderSegments,
-  StaggerGroup,
-  StaggerItem
-} from '@/components/Motion';
+import { HeadingReveal, RenderSegments } from '@/components/Motion';
 import { PillButton } from '@/components/PillButton';
 import { SectionLabel } from '@/components/SectionLabel';
 import { PORTFOLIO_CONTENT, type CredentialItem } from '@/data/content';
@@ -40,16 +35,14 @@ export function AboutResume() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-t border-line py-24 md:py-36"
+      className="border-t border-line py-20 md:py-32"
     >
       <div className="studio-container">
-        <FadeUp>
-          <SectionLabel text={about.label} />
-        </FadeUp>
+        <SectionLabel text={about.label} />
 
         <div className="mt-10 grid grid-cols-1 gap-12 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Column: Portrait Image (5 cols) */}
-          <FadeUp className="lg:col-span-5">
+          <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-[12px] border border-line bg-surface">
               <div className="relative aspect-[4/5] w-full">
                 <Image
@@ -67,114 +60,110 @@ export function AboutResume() {
                 <span>{site.location}</span>
               </div>
             </div>
-          </FadeUp>
+          </div>
 
           {/* Right Column: Heading, Bio, Resume Ledger & Verified Credentials (7 cols) */}
           <div className="lg:col-span-7">
-            <FadeUp delay={0.06}>
+            <HeadingReveal>
               <h2
                 id="about-heading"
                 className="font-serif text-[clamp(2.25rem,4.4vw,3.9rem)] leading-[1.08] tracking-[-0.022em] text-primary"
               >
                 <RenderSegments segments={about.heading} />
               </h2>
-            </FadeUp>
+            </HeadingReveal>
 
-            <FadeUp delay={0.12}>
-              <p className="mt-6 text-base leading-[1.68] text-muted md:text-[17px]">
-                {about.paragraph}
-              </p>
-            </FadeUp>
+            <p className="mt-6 text-base leading-[1.68] text-muted md:text-[17px]">
+              {about.paragraph}
+            </p>
 
             {/* Compact Resume Card */}
-            <FadeUp delay={0.18} className="mt-10">
-              <div className="rounded-[12px] border border-line bg-surface p-6 md:p-8">
-                <StaggerGroup className="divide-y divide-line">
-                  <StaggerItem className="grid grid-cols-1 gap-2 pb-5 sm:grid-cols-12">
-                    <span className="mono-motif text-accent sm:col-span-3">
-                      Current
-                    </span>
-                    <p className="text-sm text-primary sm:col-span-9 sm:text-base">
-                      {about.resume.now}
-                    </p>
-                  </StaggerItem>
+            <div className="mt-10 rounded-[12px] border border-line bg-surface p-6 md:p-8">
+              <div className="divide-y divide-line">
+                <div className="grid grid-cols-1 gap-2 pb-5 sm:grid-cols-12">
+                  <span className="mono-motif text-accent sm:col-span-3">
+                    Current
+                  </span>
+                  <p className="text-sm text-primary sm:col-span-9 sm:text-base">
+                    {about.resume.now}
+                  </p>
+                </div>
 
-                  <StaggerItem className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12">
-                    <span className="mono-motif sm:col-span-3">Experience</span>
-                    <p className="text-sm text-muted sm:col-span-9 sm:text-base">
-                      {about.resume.before}
-                    </p>
-                  </StaggerItem>
+                <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12">
+                  <span className="mono-motif sm:col-span-3">Experience</span>
+                  <p className="text-sm text-muted sm:col-span-9 sm:text-base">
+                    {about.resume.before}
+                  </p>
+                </div>
 
-                  <StaggerItem className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12">
-                    <span className="mono-motif sm:col-span-3">Education</span>
-                    <p className="text-sm text-muted sm:col-span-9 sm:text-base">
-                      {about.resume.education}
-                    </p>
-                  </StaggerItem>
+                <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12">
+                  <span className="mono-motif sm:col-span-3">Education</span>
+                  <p className="text-sm text-muted sm:col-span-9 sm:text-base">
+                    {about.resume.education}
+                  </p>
+                </div>
 
-                  <StaggerItem className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12">
-                    <span className="mono-motif pt-1 sm:col-span-3">
-                      Core Stack
-                    </span>
-                    <div className="flex flex-wrap gap-2 sm:col-span-9">
-                      {about.resume.tools.map((tool) => (
-                        <span
-                          key={tool}
-                          className="rounded-full border border-line bg-bg px-3.5 py-1 text-xs text-muted"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-                  </StaggerItem>
-
-                  {/* Selected Verified Credentials & Certificates */}
-                  <StaggerItem className="grid grid-cols-1 gap-3 pt-5 sm:grid-cols-12">
-                    <span className="mono-motif pt-1 sm:col-span-3">
-                      Verified Docs
-                    </span>
-                    <ul className="space-y-2.5 sm:col-span-9">
-                      {about.credentials.map((cred) => (
-                        <li key={cred.id}>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedCredential(cred)}
-                            className="group flex w-full items-baseline justify-between gap-3 text-left text-sm transition-colors hover:text-accent"
-                          >
-                            <span className="text-primary/90 transition-colors group-hover:text-accent">
-                              {cred.title}
-                              <span className="ml-2 text-xs text-muted">
-                                · {cred.issuer} ({cred.year})
-                              </span>
-                            </span>
-                            <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </StaggerItem>
-                </StaggerGroup>
-
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-                  <div>
-                    <p className="text-sm font-medium text-primary">
-                      Curriculum Vitae
-                    </p>
-                    <p className="text-xs text-muted">
-                      1-page ATS-ready PDF summary
-                    </p>
+                <div className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12">
+                  <span className="mono-motif pt-1 sm:col-span-3">
+                    Core Stack
+                  </span>
+                  <div className="flex flex-wrap gap-2 sm:col-span-9">
+                    {about.resume.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded-full border border-line bg-bg px-3.5 py-1 text-xs text-muted"
+                      >
+                        {tool}
+                      </span>
+                    ))}
                   </div>
-                  <PillButton
-                    href={site.cvUrl}
-                    label="Download CV (PDF)"
-                    variant="primary"
-                    size="sm"
-                    download
-                  />
+                </div>
+
+                {/* Selected Verified Credentials & Certificates */}
+                <div className="grid grid-cols-1 gap-3 pt-5 sm:grid-cols-12">
+                  <span className="mono-motif pt-1 sm:col-span-3">
+                    Verified Docs
+                  </span>
+                  <ul className="space-y-2.5 sm:col-span-9">
+                    {about.credentials.map((cred) => (
+                      <li key={cred.id}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCredential(cred)}
+                          className="group flex w-full cursor-pointer items-baseline justify-between gap-3 text-left text-sm transition-colors hover:text-accent"
+                        >
+                          <span className="text-primary/90 transition-colors group-hover:text-accent">
+                            {cred.title}
+                            <span className="ml-2 text-xs text-muted">
+                              · {cred.issuer} ({cred.year})
+                            </span>
+                          </span>
+                          <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </FadeUp>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+                <div>
+                  <p className="text-sm font-medium text-primary">
+                    Curriculum Vitae
+                  </p>
+                  <p className="text-xs text-muted">
+                    1-page ATS-ready PDF summary
+                  </p>
+                </div>
+                <PillButton
+                  href={site.cvUrl}
+                  label="Download CV (PDF)"
+                  variant="primary"
+                  size="sm"
+                  download
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -196,15 +185,15 @@ export function AboutResume() {
               initial={
                 prefersReducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, y: 18, scale: 0.98 }
+                  : { opacity: 0, y: 16, scale: 0.99 }
               }
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={
                 prefersReducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, y: 12, scale: 0.98 }
+                  : { opacity: 0, y: 12, scale: 0.99 }
               }
-              transition={{ duration: 0.25, ease: STUDIO_EASE }}
+              transition={{ duration: 0.24, ease: STUDIO_EASE }}
               onClick={(e) => e.stopPropagation()}
               className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[12px] border border-line bg-surface"
             >
@@ -224,7 +213,7 @@ export function AboutResume() {
                   type="button"
                   onClick={() => setSelectedCredential(null)}
                   aria-label="Close document preview"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-white/25 hover:text-primary"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-white/25 hover:text-primary"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
