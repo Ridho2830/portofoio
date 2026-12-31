@@ -17,11 +17,11 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#F6F4EF',
+          backgroundColor: '#F7F5FA',
           padding: '64px 72px',
-          color: '#18181B',
+          color: '#18161F',
           fontFamily: 'sans-serif',
-          border: '1px solid rgba(24,24,27,0.12)'
+          border: '1px solid rgba(24,22,31,0.10)'
         }}
       >
         <div
@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
                 width: '10px',
                 height: '10px',
                 borderRadius: '999px',
-                backgroundColor: '#C2410C'
+                backgroundColor: '#6D28D9'
               }}
             />
             <span
@@ -46,13 +46,13 @@ export default function OpenGraphImage() {
                 fontSize: '18px',
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
-                color: '#52525B'
+                color: '#575266'
               }}
             >
               Software &amp; AI Engineer
             </span>
           </div>
-          <span style={{ fontSize: '18px', color: '#52525B' }}>
+          <span style={{ fontSize: '18px', color: '#575266' }}>
             Mataram, Indonesia · Open to Remote
           </span>
         </div>
@@ -64,7 +64,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
               lineHeight: 1.05,
               letterSpacing: '-0.03em',
-              color: '#18181B'
+              color: '#18161F'
             }}
           >
             Rafly Ridho&apos; Sukardi
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: '30px',
               lineHeight: 1.4,
-              color: '#52525B',
+              color: '#575266',
               maxWidth: '880px'
             }}
           >
@@ -86,7 +86,7 @@ export default function OpenGraphImage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '1px solid rgba(24,24,27,0.12)',
+            borderTop: '1px solid rgba(24,22,31,0.10)',
             paddingTop: '28px',
             width: '100%'
           }}
@@ -100,9 +100,9 @@ export default function OpenGraphImage() {
                     padding: '8px 18px',
                     borderRadius: '999px',
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid rgba(24,24,27,0.12)',
+                    border: '1px solid rgba(24,22,31,0.10)',
                     fontSize: '16px',
-                    color: '#18181B'
+                    color: '#18161F'
                   }}
                 >
                   {tag}
@@ -110,7 +110,7 @@ export default function OpenGraphImage() {
               )
             )}
           </div>
-          <span style={{ fontSize: '20px', color: '#C2410C', fontWeight: 600 }}>
+          <span style={{ fontSize: '20px', color: '#6D28D9', fontWeight: 600 }}>
             github.com/ridho2830
           </span>
         </div>

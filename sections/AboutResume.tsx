@@ -179,7 +179,7 @@ export function AboutResume() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedCredential(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#18181B]/55 p-4 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#18161F]/55 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
               initial={

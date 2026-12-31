@@ -39,7 +39,7 @@ function WorkCard({
       <article
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="group rounded-[12px] border border-line bg-surface p-6 shadow-[0_-10px_28px_-14px_rgba(24,24,27,0.14),0_2px_8px_rgba(24,24,27,0.04)] transition-colors duration-250 hover:border-primary/25 md:p-10 lg:p-12"
+        className="group rounded-[12px] border border-line bg-surface p-6 shadow-[0_-10px_28px_-14px_rgba(24,22,31,0.14),0_2px_8px_rgba(24,22,31,0.04)] transition-colors duration-250 hover:border-primary/25 md:p-10 lg:p-12"
       >
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Text, Role & Proof Column (5 cols) */}

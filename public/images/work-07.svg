@@ -1,31 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
-  <rect width="1440" height="900" fill="#F6F4EF"/>
-  <rect x="48" y="48" width="1344" height="804" rx="18" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.12" stroke-width="1.5"/>
-  <line x1="48" y1="116" x2="1392" y2="116" stroke="#18181B" stroke-opacity="0.1"/>
-  <circle cx="88" cy="82" r="6" fill="#C2410C"/>
-  <circle cx="110" cy="82" r="6" fill="#18181B" fill-opacity="0.16"/>
-  <circle cx="132" cy="82" r="6" fill="#18181B" fill-opacity="0.16"/>
-  <text x="172" y="87" fill="#52525B" font-family="sans-serif" font-size="14" letter-spacing="2">ANDROID TENSORFLOW LITE — BIMA SCRIPT LEARNING (GILI 2026)</text>
-  <!-- Mobile device frame -->
-  <rect x="130" y="176" width="340" height="610" rx="34" fill="#F6F4EF" stroke="#18181B" stroke-opacity="0.2" stroke-width="2"/>
-  <rect x="158" y="232" width="284" height="310" rx="16" fill="#FFFFFF" stroke="#C2410C" stroke-opacity="0.55" stroke-dasharray="6 6"/>
-  <path d="M235 395 C255 315, 315 315, 335 395 M255 365 L355 345" stroke="#18181B" stroke-width="8" stroke-linecap="round"/>
-  <rect x="158" y="568" width="284" height="76" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.12"/>
-  <text x="178" y="600" fill="#52525B" font-family="sans-serif" font-size="12" letter-spacing="1.5">CLASSIFICATION TARGET</text>
-  <text x="178" y="628" fill="#18181B" font-family="sans-serif" font-size="22" font-weight="600">Aksara Mbojo (Bima)</text>
-  <rect x="158" y="664" width="284" height="48" rx="24" fill="#C2410C"/>
+  <rect width="1440" height="900" fill="#F7F5FA"/>
+  <rect x="48" y="48" width="1344" height="804" rx="18" fill="#FFFFFF" stroke="#18161F" stroke-opacity="0.11" stroke-width="1.5"/>
+  <line x1="48" y1="116" x2="1392" y2="116" stroke="#18161F" stroke-opacity="0.09"/>
+  <circle cx="88" cy="82" r="6" fill="#6D28D9"/>
+  <circle cx="110" cy="82" r="6" fill="#18161F" fill-opacity="0.16"/>
+  <circle cx="132" cy="82" r="6" fill="#18161F" fill-opacity="0.16"/>
+  <text x="172" y="87" fill="#575266" font-family="sans-serif" font-size="14" letter-spacing="2">ANDROID TENSORFLOW LITE — BIMA SCRIPT LEARNING (GILI 2026)</text>
+  <rect x="130" y="176" width="340" height="610" rx="34" fill="#F7F5FA" stroke="#18161F" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="158" y="232" width="284" height="310" rx="16" fill="#FFFFFF" stroke="#6D28D9" stroke-opacity="0.5" stroke-dasharray="6 6"/>
+  <path d="M235 395 C255 315, 315 315, 335 395 M255 365 L355 345" stroke="#18161F" stroke-width="8" stroke-linecap="round"/>
+  <rect x="158" y="568" width="284" height="76" rx="12" fill="#FFFFFF" stroke="#18161F" stroke-opacity="0.11"/>
+  <text x="178" y="600" fill="#575266" font-family="sans-serif" font-size="12" letter-spacing="1.5">CLASSIFICATION TARGET</text>
+  <text x="178" y="628" fill="#18161F" font-family="sans-serif" font-size="22" font-weight="600">Aksara Mbojo (Bima)</text>
+  <rect x="158" y="664" width="284" height="48" rx="24" fill="#6D28D9"/>
   <text x="220" y="693" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700">CLASSIFY SCRIPT</text>
-  <!-- Architecture diagram -->
-  <rect x="530" y="176" width="788" height="284" rx="16" fill="#F6F4EF" stroke="#18181B" stroke-opacity="0.1"/>
-  <text x="568" y="224" fill="#C2410C" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="2">RESEARCH PAPER ARCHITECTURE</text>
-  <text x="568" y="294" fill="#18181B" font-family="Georgia, serif" font-size="52">TensorFlow Lite on Android</text>
-  <text x="568" y="346" fill="#52525B" font-family="sans-serif" font-size="18">Image Preprocessing  →  MobileNetV2 Backbone  →  On-Device TFLite Interpreter</text>
-  <rect x="530" y="492" width="378" height="294" rx="16" fill="#F6F4EF" stroke="#18181B" stroke-opacity="0.1"/>
-  <text x="568" y="542" fill="#52525B" font-family="sans-serif" font-size="13" letter-spacing="2">CONFERENCE VENUE</text>
-  <text x="568" y="618" fill="#18181B" font-family="Georgia, serif" font-size="54">GILI 2026</text>
-  <text x="568" y="666" fill="#52525B" font-family="sans-serif" font-size="15">In conjunction with WINIT 2026 · Univ. of Mataram</text>
-  <rect x="940" y="492" width="378" height="294" rx="16" fill="#F6F4EF" stroke="#18181B" stroke-opacity="0.1"/>
-  <text x="978" y="542" fill="#52525B" font-family="sans-serif" font-size="13" letter-spacing="2">DEPLOYMENT RUNTIME</text>
-  <text x="978" y="618" fill="#18181B" font-family="Georgia, serif" font-size="54">Offline APK</text>
-  <text x="978" y="666" fill="#52525B" font-family="sans-serif" font-size="15">Local Android inference without cloud dependency</text>
+  <rect x="530" y="176" width="788" height="284" rx="16" fill="#F7F5FA" stroke="#18161F" stroke-opacity="0.1"/>
+  <text x="568" y="224" fill="#6D28D9" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="2">RESEARCH PAPER ARCHITECTURE</text>
+  <text x="568" y="294" fill="#18161F" font-family="Georgia, serif" font-size="52">TensorFlow Lite on Android</text>
+  <text x="568" y="346" fill="#575266" font-family="sans-serif" font-size="18">Image Preprocessing  →  MobileNetV2 Backbone  →  On-Device TFLite Interpreter</text>
+  <rect x="530" y="492" width="378" height="294" rx="16" fill="#F7F5FA" stroke="#18161F" stroke-opacity="0.1"/>
+  <text x="568" y="542" fill="#575266" font-family="sans-serif" font-size="13" letter-spacing="2">CONFERENCE VENUE</text>
+  <text x="568" y="618" fill="#18161F" font-family="Georgia, serif" font-size="54">GILI 2026</text>
+  <text x="568" y="666" fill="#575266" font-family="sans-serif" font-size="15">In conjunction with WINIT 2026 · Univ. of Mataram</text>
+  <rect x="940" y="492" width="378" height="294" rx="16" fill="#F7F5FA" stroke="#18161F" stroke-opacity="0.1"/>
+  <text x="978" y="542" fill="#575266" font-family="sans-serif" font-size="13" letter-spacing="2">DEPLOYMENT RUNTIME</text>
+  <text x="978" y="618" fill="#18161F" font-family="Georgia, serif" font-size="54">Offline APK</text>
+  <text x="978" y="666" fill="#575266" font-family="sans-serif" font-size="15">Local Android inference without cloud dependency</text>
 </svg>

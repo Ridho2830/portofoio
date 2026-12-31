@@ -45,7 +45,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#18181B]/55 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#18161F]/55 p-0 backdrop-blur-sm sm:items-center sm:p-6"
         >
           <motion.div
             initial={
