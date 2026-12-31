@@ -13,7 +13,7 @@ function applyThemeToDocument(theme: Theme) {
   root.style.colorScheme = theme;
 
   const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
-  const color = theme === 'dark' ? '#09080E' : '#FAF9FE';
+  const color = theme === 'dark' ? '#0A0D0C' : '#F5F7F6';
   if (themeMetas.length > 0) {
     themeMetas.forEach((meta) => {
       meta.removeAttribute('media');

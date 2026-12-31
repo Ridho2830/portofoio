@@ -1,52 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  /* Light Theme */
-  --bg: #FAF9FE;
-  --bg-band: #F3F0FA;
+  /* Light Theme — Carbon & Terminal Emerald */
+  --bg: #F5F7F6;
+  --bg-band: #EDF2EF;
   --surface: #FFFFFF;
-  --surface-elevated: #F5F2FC;
-  --text: #151226;
-  --text-muted: #554F6B;
-  --border: rgba(21, 18, 38, 0.11);
-  --border-strong: rgba(109, 40, 217, 0.34);
-  --accent: #6D28D9;
-  --accent-2: #8B5CF6;
+  --surface-elevated: #F1F5F3;
+  --text: #0E1512;
+  --text-muted: #4C5D55;
+  --border: rgba(14, 21, 18, 0.11);
+  --border-strong: rgba(4, 120, 87, 0.34);
+  --accent: #047857;
+  --accent-2: #059669;
   --accent-fg: #FFFFFF;
-  --primary-fg: #FAF9FE;
+  --primary-fg: #F5F7F6;
   --live: #059669;
-  --selection-bg: rgba(139, 92, 246, 0.22);
-  --backdrop: rgba(15, 12, 28, 0.62);
-  --card-shadow: 0 2px 12px rgba(21, 18, 38, 0.06), 0 1px 2px rgba(21, 18, 38, 0.04);
-  --stack-shadow: 0 14px 36px -14px rgba(109, 40, 217, 0.20), 0 4px 14px rgba(21, 18, 38, 0.07);
-  --grid-line: rgba(109, 40, 217, 0.06);
-  --hero-glow: rgba(139, 92, 246, 0.11);
+  --selection-bg: rgba(5, 150, 105, 0.20);
+  --backdrop: rgba(10, 18, 14, 0.60);
+  --card-shadow: 0 2px 12px rgba(14, 21, 18, 0.06), 0 1px 2px rgba(14, 21, 18, 0.04);
+  --stack-shadow: 0 14px 36px -14px rgba(4, 120, 87, 0.18), 0 4px 14px rgba(14, 21, 18, 0.07);
+  --grid-line: rgba(4, 120, 87, 0.055);
+  --hero-glow: rgba(5, 150, 105, 0.08);
 
   --radius-card: 10px;
   --radius-pill: 999px;
 }
 
 html[data-theme="dark"] {
-  /* Dark Theme (Default) */
-  --bg: #09080E;
-  --bg-band: #0E0C16;
-  --surface: #13111E;
-  --surface-elevated: #1A1728;
-  --text: #F4F2FA;
-  --text-muted: #A39DB8;
-  --border: rgba(244, 242, 250, 0.10);
-  --border-strong: rgba(167, 139, 250, 0.38);
-  --accent: #A78BFA;
-  --accent-2: #7C3AED;
-  --accent-fg: #09080E;
-  --primary-fg: #09080E;
+  /* Dark Theme (Default) — Carbon & Terminal Emerald */
+  --bg: #0A0D0C;
+  --bg-band: #0E1311;
+  --surface: #121715;
+  --surface-elevated: #171E1B;
+  --text: #EDF2EF;
+  --text-muted: #98A69F;
+  --border: rgba(237, 242, 239, 0.10);
+  --border-strong: rgba(52, 211, 153, 0.36);
+  --accent: #34D399;
+  --accent-2: #10B981;
+  --accent-fg: #07120E;
+  --primary-fg: #0A0D0C;
   --live: #34D399;
-  --selection-bg: rgba(167, 139, 250, 0.26);
-  --backdrop: rgba(4, 3, 8, 0.80);
-  --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(244, 242, 250, 0.05);
-  --stack-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(167, 139, 250, 0.26), 0 0 32px -12px rgba(124, 58, 237, 0.45);
-  --grid-line: rgba(167, 139, 250, 0.065);
-  --hero-glow: rgba(124, 58, 237, 0.18);
+  --selection-bg: rgba(52, 211, 153, 0.24);
+  --backdrop: rgba(4, 8, 6, 0.80);
+  --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(237, 242, 239, 0.05);
+  --stack-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(52, 211, 153, 0.24), 0 0 28px -12px rgba(16, 185, 129, 0.32);
+  --grid-line: rgba(52, 211, 153, 0.055);
+  --hero-glow: rgba(16, 185, 129, 0.12);
 }
 
 @theme inline {

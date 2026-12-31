@@ -1,49 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Android Bima Script TensorFlow Lite research architecture diagram">
-  <rect width="1200" height="750" fill="#09080E"/>
-  <rect x="44" y="44" width="1112" height="662" rx="14" fill="#13111E" stroke="#7C3AED" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect width="1200" height="750" fill="#0A0D0C"/>
+  <rect x="44" y="44" width="1112" height="662" rx="14" fill="#121715" stroke="#10B981" stroke-opacity="0.35" stroke-width="1.5"/>
 
-  <text x="90" y="106" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2.4">GILI 2026 · WINIT 2026 · ON-DEVICE ML ARCHITECTURE</text>
-  <text x="90" y="156" fill="#F4F2FA" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="40">Android Bima Script Learning</text>
-  <text x="90" y="192" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19">Lightweight TensorFlow Lite character classification running fully offline on Android</text>
+  <text x="90" y="106" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2.4">GILI 2026 · WINIT 2026 · ON-DEVICE ML ARCHITECTURE</text>
+  <text x="90" y="156" fill="#EDF2EF" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="40">Android Bima Script Learning</text>
+  <text x="90" y="192" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19">Lightweight TensorFlow Lite character classification running fully offline on Android</text>
 
-  <line x1="90" y1="224" x2="1110" y2="224" stroke="#7C3AED" stroke-opacity="0.35" stroke-width="1"/>
+  <line x1="90" y1="224" x2="1110" y2="224" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
 
-  <rect x="90" y="276" width="215" height="236" rx="10" fill="#0E0C16" stroke="#F4F2FA" stroke-opacity="0.14"/>
-  <text x="114" y="316" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="13">01 // INPUT</text>
-  <text x="114" y="352" fill="#F4F2FA" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="22">Script Canvas</text>
-  <text x="114" y="388" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Handwritten Bima</text>
-  <text x="114" y="410" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">glyph capture &amp;</text>
-  <text x="114" y="432" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">normalization</text>
+  <rect x="90" y="276" width="215" height="236" rx="10" fill="#0E1311" stroke="#EDF2EF" stroke-opacity="0.14"/>
+  <text x="114" y="316" fill="#34D399" font-family="ui-monospace, monospace" font-size="13">01 // INPUT</text>
+  <text x="114" y="352" fill="#EDF2EF" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="22">Script Canvas</text>
+  <text x="114" y="388" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Handwritten Bima</text>
+  <text x="114" y="410" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">glyph capture &amp;</text>
+  <text x="114" y="432" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">normalization</text>
 
-  <path d="M 315 394 L 368 394" stroke="#7C3AED" stroke-width="2"/>
-  <polygon points="368,388 380,394 368,400" fill="#7C3AED"/>
+  <path d="M 315 394 L 368 394" stroke="#10B981" stroke-width="2"/>
+  <polygon points="368,388 380,394 368,400" fill="#10B981"/>
 
-  <rect x="386" y="276" width="235" height="236" rx="10" fill="#0E0C16" stroke="#F4F2FA" stroke-opacity="0.14"/>
-  <text x="410" y="316" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="13">02 // TRAINING</text>
-  <text x="410" y="352" fill="#F4F2FA" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="22">MobileNetV2</text>
-  <text x="410" y="388" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Transfer learning</text>
-  <text x="410" y="410" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">trained in Python &amp;</text>
-  <text x="410" y="432" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">converted to .tflite</text>
+  <rect x="386" y="276" width="235" height="236" rx="10" fill="#0E1311" stroke="#EDF2EF" stroke-opacity="0.14"/>
+  <text x="410" y="316" fill="#34D399" font-family="ui-monospace, monospace" font-size="13">02 // TRAINING</text>
+  <text x="410" y="352" fill="#EDF2EF" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="22">MobileNetV2</text>
+  <text x="410" y="388" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Transfer learning</text>
+  <text x="410" y="410" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">trained in Python &amp;</text>
+  <text x="410" y="432" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">converted to .tflite</text>
 
-  <path d="M 631 394 L 684 394" stroke="#7C3AED" stroke-width="2"/>
-  <polygon points="684,388 696,394 684,400" fill="#7C3AED"/>
+  <path d="M 631 394 L 684 394" stroke="#10B981" stroke-width="2"/>
+  <polygon points="684,388 696,394 684,400" fill="#10B981"/>
 
-  <rect x="702" y="276" width="235" height="236" rx="10" fill="#0E0C16" stroke="#A78BFA" stroke-opacity="0.55"/>
+  <rect x="702" y="276" width="235" height="236" rx="10" fill="#0E1311" stroke="#34D399" stroke-opacity="0.55"/>
   <text x="726" y="316" fill="#34D399" font-family="ui-monospace, monospace" font-size="13">03 // EDGE RUNTIME</text>
-  <text x="726" y="352" fill="#F4F2FA" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="22">TFLite Engine</text>
-  <text x="726" y="388" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Offline on-device</text>
-  <text x="726" y="410" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">inference with zero</text>
-  <text x="726" y="432" fill="#A39DB8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">cloud dependency</text>
+  <text x="726" y="352" fill="#EDF2EF" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="22">TFLite Engine</text>
+  <text x="726" y="388" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Offline on-device</text>
+  <text x="726" y="410" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">inference with zero</text>
+  <text x="726" y="432" fill="#98A69F" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">cloud dependency</text>
 
-  <path d="M 947 394 L 986 394" stroke="#7C3AED" stroke-width="2"/>
-  <polygon points="986,388 998,394 986,400" fill="#7C3AED"/>
+  <path d="M 947 394 L 986 394" stroke="#10B981" stroke-width="2"/>
+  <polygon points="986,388 998,394 986,400" fill="#10B981"/>
 
-  <rect x="1002" y="276" width="108" height="236" rx="10" fill="#7C3AED" fill-opacity="0.16" stroke="#A78BFA" stroke-opacity="0.6"/>
-  <text x="1024" y="366" fill="#F4F2FA" font-family="ui-monospace, monospace" font-weight="700" font-size="17">UI</text>
-  <text x="1024" y="396" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="13">Score &amp;</text>
-  <text x="1024" y="418" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="13">Guide</text>
+  <rect x="1002" y="276" width="108" height="236" rx="10" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.6"/>
+  <text x="1024" y="366" fill="#EDF2EF" font-family="ui-monospace, monospace" font-weight="700" font-size="17">UI</text>
+  <text x="1024" y="396" fill="#34D399" font-family="ui-monospace, monospace" font-size="13">Score &amp;</text>
+  <text x="1024" y="418" fill="#34D399" font-family="ui-monospace, monospace" font-size="13">Guide</text>
 
-  <line x1="90" y1="576" x2="1110" y2="576" stroke="#F4F2FA" stroke-opacity="0.1"/>
-  <text x="90" y="622" fill="#A39DB8" font-family="ui-monospace, monospace" font-size="14">Presented at The 2nd Global Innovation of Learning and Informatics (GILI) 2026</text>
-  <text x="1110" y="622" text-anchor="end" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="14">PYTHON · TENSORFLOW LITE · ANDROID</text>
+  <line x1="90" y1="576" x2="1110" y2="576" stroke="#EDF2EF" stroke-opacity="0.1"/>
+  <text x="90" y="622" fill="#98A69F" font-family="ui-monospace, monospace" font-size="14">Presented at The 2nd Global Innovation of Learning and Informatics (GILI) 2026</text>
+  <text x="1110" y="622" text-anchor="end" fill="#34D399" font-family="ui-monospace, monospace" font-size="14">PYTHON · TENSORFLOW LITE · ANDROID</text>
 </svg>

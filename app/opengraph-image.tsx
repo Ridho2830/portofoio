@@ -15,11 +15,11 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#09080E',
-          color: '#F4F2FA',
+          backgroundColor: '#0A0D0C',
+          color: '#EDF2EF',
           padding: '64px 76px',
           fontFamily: 'sans-serif',
-          borderTop: '6px solid #7C3AED'
+          borderTop: '6px solid #10B981'
         }}
       >
         <div
@@ -28,11 +28,11 @@ export default function OpenGraphImage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             fontSize: 20,
-            color: '#A39DB8'
+            color: '#98A69F'
           }}
         >
-          <span style={{ color: '#F4F2FA', fontWeight: 700, fontSize: 26 }}>
-            rafly<span style={{ color: '#A78BFA' }}>.dev</span>
+          <span style={{ color: '#EDF2EF', fontWeight: 700, fontSize: 26 }}>
+            rafly<span style={{ color: '#34D399' }}>.dev</span>
           </span>
           <span style={{ color: '#34D399' }}>● ONLINE · MATARAM, ID</span>
         </div>
@@ -44,15 +44,15 @@ export default function OpenGraphImage() {
               lineHeight: 1.06,
               letterSpacing: '-0.03em',
               fontWeight: 700,
-              color: '#F4F2FA'
+              color: '#EDF2EF'
             }}
           >
             Engineering{' '}
-            <span style={{ color: '#A78BFA' }}>fast, reliable</span>
+            <span style={{ color: '#34D399' }}>fast, reliable</span>
             <br />
             web &amp; AI software.
           </div>
-          <div style={{ fontSize: 24, color: '#A39DB8', maxWidth: 880 }}>
+          <div style={{ fontSize: 24, color: '#98A69F', maxWidth: 880 }}>
             Rafly Ridho&apos; Sukardi — Next.js, TypeScript, Laravel, TensorFlow
             Lite &amp; Spatial AR Systems.
           </div>
@@ -63,14 +63,14 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '1px solid rgba(244, 242, 250, 0.14)',
+            borderTop: '1px solid rgba(237, 242, 239, 0.14)',
             paddingTop: 24,
             fontSize: 18,
-            color: '#A39DB8'
+            color: '#98A69F'
           }}
         >
           <span>4× CS Lab TA · GILI 2026 Presenter · HKI 000788321</span>
-          <span style={{ color: '#A78BFA' }}>rafly-sukardi.vercel.app</span>
+          <span style={{ color: '#34D399' }}>rafly-sukardi.vercel.app</span>
         </div>
       </div>
     ),

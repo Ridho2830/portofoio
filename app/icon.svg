@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rafly Ridho Sukardi monogram">
   <style>
-    .bg { fill: #09080E; }
-    .ring { stroke: #7C3AED; }
-    .ink { fill: #F4F2FA; }
-    .dot { fill: #A78BFA; }
+    .bg { fill: #0A0D0C; }
+    .ring { stroke: #10B981; }
+    .ink { fill: #EDF2EF; }
+    .dot { fill: #34D399; }
     @media (prefers-color-scheme: light) {
-      .bg { fill: #FAF9FE; }
-      .ring { stroke: #6D28D9; }
-      .ink { fill: #151226; }
-      .dot { fill: #6D28D9; }
+      .bg { fill: #F5F7F6; }
+      .ring { stroke: #047857; }
+      .ink { fill: #0E1512; }
+      .dot { fill: #047857; }
     }
   </style>
   <rect class="bg" width="64" height="64" rx="14" />

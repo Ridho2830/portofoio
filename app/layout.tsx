@@ -29,8 +29,8 @@ const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#09080E' },
-    { media: '(prefers-color-scheme: light)', color: '#FAF9FE' }
+    { media: '(prefers-color-scheme: dark)', color: '#0A0D0C' },
+    { media: '(prefers-color-scheme: light)', color: '#F5F7F6' }
   ]
 };
 
