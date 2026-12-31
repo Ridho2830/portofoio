@@ -2,13 +2,26 @@
 
 import { CaseStudyModal } from '@/components/CaseStudyModal';
 import { CountUp } from '@/components/CountUp';
-import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  PauseIcon,
+  PlayIcon
+} from '@/components/Icons';
 import { HeadingReveal, RenderSegments } from '@/components/Motion';
-import { ProjectMediaPreview } from '@/components/ProjectMediaPreview';
 import { SectionLabel } from '@/components/SectionLabel';
 import { PORTFOLIO_CONTENT, type WorkItem } from '@/data/content';
-import { useReducedMotion } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
+import { STUDIO_EASE } from '@/lib/motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import Image from 'next/image';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type TouchEvent
+} from 'react';
 import { flushSync } from 'react-dom';
 
 type DocumentWithViewTransition = Document & {
@@ -17,194 +30,30 @@ type DocumentWithViewTransition = Document & {
   };
 };
 
-function WorkCard({
-  project,
-  total,
-  index,
-  reversed,
-  isTransitionSource,
-  onSelect
-}: {
-  project: WorkItem;
-  total: string;
-  index: number;
-  reversed: boolean;
-  isTransitionSource: boolean;
-  onSelect: (item: WorkItem) => void;
-}) {
-  const prefersReducedMotion = useReducedMotion();
-  const [isHovered, setIsHovered] = useState(false);
-
-  // Desktop pinned sticky stacking scroll (disabled on small screens <1024px and when reduced motion is preferred)
-  const stickyTopPx = 86 + index * 14;
-
-  return (
-    <div
-      style={
-        !prefersReducedMotion ? { top: `${stickyTopPx}px` } : undefined
-      }
-      className={!prefersReducedMotion ? 'lg:sticky' : ''}
-    >
-      <article
-        style={
-          isTransitionSource
-            ? { viewTransitionName: 'active-project-card' }
-            : undefined
-        }
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group rounded-[12px] border border-line border-t-2 border-t-accent-2/75 bg-surface p-6 surface-stack-shadow transition-colors duration-250 hover:border-line-strong hover:border-t-accent-2 md:p-10 lg:p-12"
-      >
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* Text, Role & Proof Column (5 cols) */}
-        <div
-          className={`flex flex-col justify-between space-y-6 lg:col-span-5 ${
-            reversed ? 'lg:order-2' : 'lg:order-1'
-          }`}
-        >
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="mono-motif text-accent">
-                {project.number} / {total}
-              </span>
-              <span className="text-muted/50" aria-hidden="true">
-                ·
-              </span>
-              <span className="mono-motif">{project.category}</span>
-            </div>
-
-            <h3 className="mt-4 font-serif text-[clamp(1.95rem,3.4vw,3.15rem)] leading-[1.06] tracking-[-0.02em] text-primary">
-              <button
-                type="button"
-                onClick={() => onSelect(project)}
-                className="cursor-pointer text-left transition-colors duration-200 hover:text-accent"
-              >
-                {project.title}
-              </button>
-            </h3>
-
-            <p className="mt-1.5 text-xs text-muted">
-              {project.organization} · {project.year}
-            </p>
-
-            <p className="mt-4 text-base leading-[1.6] text-muted">
-              {project.description}
-            </p>
-
-            {/* Team / Individual Role Field (hidden publicly while starting with TODO) */}
-            {project.myRole && !project.myRole.trim().startsWith('TODO') && (
-              <p className="mt-3 border-l-2 border-accent-2 pl-3 text-xs leading-relaxed text-muted">
-                <strong className="font-medium text-primary">My role:</strong>{' '}
-                {project.myRole}
-              </p>
-            )}
-
-            {/* Tag Pills */}
-            <ul
-              aria-label={`${project.title} technologies`}
-              className="mt-5 flex flex-wrap gap-2"
-            >
-              {project.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-line bg-bg/65 px-3.5 py-1 text-xs text-muted"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Verified Metric + Conditional Proof Links + Single Unified Case Study Trigger */}
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
-            <div>
-              <p className="font-serif text-3xl leading-none text-primary md:text-4xl">
-                <CountUp
-                  to={project.statValue}
-                  suffix={project.statSuffix || ''}
-                />
-              </p>
-              <p className="mt-2 text-xs text-muted">{project.statLabel}</p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
-                >
-                  <span>Live</span>
-                  <ArrowUpRightIcon className="h-3.5 w-3.5 text-accent" />
-                </a>
-              )}
-
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
-                >
-                  <span>Repo</span>
-                  <ArrowUpRightIcon className="h-3.5 w-3.5 text-muted" />
-                </a>
-              )}
-
-              {project.demoVideo && (
-                <a
-                  href={project.demoVideo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
-                >
-                  <span>Demo</span>
-                  <ArrowUpRightIcon className="h-3.5 w-3.5 text-accent" />
-                </a>
-              )}
-
-              <button
-                type="button"
-                onClick={() => onSelect(project)}
-                className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-accent"
-              >
-                <span>Read case study</span>
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-fg">
-                  <ArrowRightIcon className="h-4 w-4" />
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Visual Column (7 cols): Image Clip Reveal + Optional Video Hover Preview / Mobile Play */}
-        <div
-          className={`lg:col-span-7 ${
-            reversed ? 'lg:order-1' : 'lg:order-2'
-          }`}
-        >
-          <ProjectMediaPreview
-            image={project.image}
-            imageAlt={project.imageAlt}
-            demoVideo={project.demoVideo}
-            isCardHovered={isHovered}
-            onOpenDetails={() => onSelect(project)}
-            title={project.title}
-            viewTransitionName={
-              isTransitionSource ? 'active-project-media' : undefined
-            }
-          />
-        </div>
-      </div>
-      </article>
-    </div>
-  );
-}
+const BASE_SLIDE_SPEED = 56; // px/sec continuous editorial glide
+const HOVER_SLIDE_SPEED = 20; // gentler glide on hover so clicking exact cards is effortless
 
 export function SelectedWork() {
   const { selectedWork } = PORTFOLIO_CONTENT;
+  const items = selectedWork.items;
+  const totalCount = items.length;
   const prefersReducedMotion = useReducedMotion();
+
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const mediaRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Animation loop refs (zero React re-renders per frame -> smooth 60fps GPU compositing)
+  const offsetRef = useRef<number | null>(null);
+  const velocityRef = useRef(BASE_SLIDE_SPEED);
+  const isHoveringRef = useRef(false);
+  const lockedIndexRef = useRef<number | null>(null);
+  const isPausedRef = useRef(false);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const [lockedIndex, setLockedIndex] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
   const [activeProject, setActiveProject] = useState<WorkItem | null>(null);
   const [transitioningSlug, setTransitioningSlug] = useState<string | null>(
     null
@@ -216,29 +65,56 @@ export function SelectedWork() {
     setSupportsViewTransition(typeof doc.startViewTransition === 'function');
   }, []);
 
+  // Under prefers-reduced-motion, start stopped cleanly on project 01
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      lockedIndexRef.current = 0;
+      isPausedRef.current = true;
+      setLockedIndex(0);
+      setIsPaused(true);
+    }
+  }, [prefersReducedMotion]);
+
   const canUseViewTransition = supportsViewTransition && !prefersReducedMotion;
 
+  const lockToProject = useCallback((index: number) => {
+    const normalized = ((index % totalCount) + totalCount) % totalCount;
+    lockedIndexRef.current = normalized;
+    isPausedRef.current = true;
+    setLockedIndex(normalized);
+    setIsPaused(true);
+  }, [totalCount]);
+
+  const resumeSliding = useCallback(() => {
+    if (prefersReducedMotion) return;
+    lockedIndexRef.current = null;
+    isPausedRef.current = false;
+    setLockedIndex(null);
+    setIsPaused(false);
+  }, [prefersReducedMotion]);
+
   const handleOpenProject = useCallback(
-    (project: WorkItem) => {
+    (project: WorkItem, index: number) => {
+      // Stop right on the clicked project too
+      lockToProject(index);
+
       const doc = document as DocumentWithViewTransition;
       if (!canUseViewTransition || !doc.startViewTransition) {
         setActiveProject(project);
         return;
       }
 
-      // Stamp the clicked card with viewTransitionName for the "old" snapshot
       flushSync(() => {
         setTransitioningSlug(project.slug);
       });
 
-      // Morph card -> modal in the "new" snapshot (card drops its tag while modal mounts with it)
       doc.startViewTransition(() => {
         flushSync(() => {
           setActiveProject(project);
         });
       });
     },
-    [canUseViewTransition]
+    [canUseViewTransition, lockToProject]
   );
 
   const handleCloseProject = useCallback(() => {
@@ -264,12 +140,353 @@ export function SelectedWork() {
     });
   }, [canUseViewTransition, activeProject]);
 
+  // Continuous 60fps parallax sliding + smooth click-to-center lock loop (3-copy seamless track)
+  useEffect(() => {
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const viewport = viewportRef.current;
+      const track = trackRef.current;
+      const copy0First = cardRefs.current[0];
+      const copy1First = cardRefs.current[totalCount];
+
+      if (viewport && track && copy0First && copy1First) {
+        const setWidth = copy1First.offsetLeft - copy0First.offsetLeft;
+        const viewportWidth = viewport.clientWidth;
+
+        if (setWidth > 0) {
+          // Initialize offset at the start of middle copy (copy 1) so left & right always have full buffer
+          if (offsetRef.current === null) {
+            offsetRef.current = setWidth;
+          }
+
+          if (lockedIndexRef.current !== null) {
+            // Target card in middle copy (copy 1)
+            const targetCard =
+              cardRefs.current[totalCount + lockedIndexRef.current];
+            if (targetCard) {
+              const rawTarget =
+                targetCard.offsetLeft +
+                targetCard.offsetWidth / 2 -
+                viewportWidth / 2;
+              const target =
+                setWidth + (((rawTarget - setWidth) % setWidth) + setWidth) % setWidth;
+
+              let diff = target - offsetRef.current;
+              if (diff > setWidth / 2) diff -= setWidth;
+              if (diff < -setWidth / 2) diff += setWidth;
+
+              if (prefersReducedMotion || Math.abs(diff) < 0.35) {
+                offsetRef.current = target;
+              } else {
+                const factor = 1 - Math.exp(-8.5 * dt);
+                let nextOffset = offsetRef.current + diff * factor;
+                while (nextOffset < setWidth) nextOffset += setWidth;
+                while (nextOffset >= setWidth * 2) nextOffset -= setWidth;
+                offsetRef.current = nextOffset;
+              }
+            }
+            velocityRef.current = 0;
+          } else if (!isPausedRef.current && !prefersReducedMotion) {
+            const targetSpeed = isHoveringRef.current
+              ? HOVER_SLIDE_SPEED
+              : BASE_SLIDE_SPEED;
+            velocityRef.current +=
+              (targetSpeed - velocityRef.current) * (1 - Math.exp(-6 * dt));
+            let nextOffset = offsetRef.current + velocityRef.current * dt;
+            while (nextOffset >= setWidth * 2) nextOffset -= setWidth;
+            while (nextOffset < setWidth) nextOffset += setWidth;
+            offsetRef.current = nextOffset;
+          }
+
+          const currentOffset = offsetRef.current;
+          track.style.transform = `translate3d(${-currentOffset.toFixed(2)}px, 0, 0)`;
+
+          // Apply real-time horizontal parallax depth to each visible project screenshot
+          const halfSpan = Math.max(viewportWidth * 0.55, 1);
+          const totalRendered = totalCount * 3;
+          for (let i = 0; i < totalRendered; i++) {
+            const cardEl = cardRefs.current[i];
+            const mediaEl = mediaRefs.current[i];
+            if (!cardEl || !mediaEl) continue;
+
+            if (prefersReducedMotion) {
+              mediaEl.style.transform = 'none';
+              continue;
+            }
+
+            const cardCenter =
+              cardEl.offsetLeft + cardEl.offsetWidth / 2 - currentOffset;
+            const normalized = Math.max(
+              -1.2,
+              Math.min(1.2, (cardCenter - viewportWidth / 2) / halfSpan)
+            );
+            const shiftX = -normalized * 26;
+            mediaEl.style.transform = `translate3d(${shiftX.toFixed(2)}px, 0, 0) scale(1.12)`;
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [prefersReducedMotion, totalCount]);
+
+  const handleCardClick = (project: WorkItem, index: number) => {
+    if (lockedIndex === index) {
+      // Already stopped on this exact card -> open full case study
+      handleOpenProject(project, index);
+    } else {
+      // Sliding or focused elsewhere -> stop and lock dead-center right on this card
+      lockToProject(index);
+    }
+  };
+
+  const handleStep = (delta: number) => {
+    const baseIndex = lockedIndex ?? 0;
+    lockToProject(baseIndex + delta);
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const deltaX = endX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(deltaX) > 45) {
+      handleStep(deltaX < 0 ? 1 : -1);
+    }
+  };
+
+  const focusedProject = lockedIndex !== null ? items[lockedIndex] : null;
+
+  const renderCard = (project: WorkItem, index: number, copyIndex: 0 | 1 | 2) => {
+    const refIdx = copyIndex * totalCount + index;
+    const isClone = copyIndex !== 1;
+    const isLockedCard = lockedIndex === index;
+    const isTransitionSource =
+      !isClone &&
+      canUseViewTransition &&
+      transitioningSlug === project.slug &&
+      activeProject?.slug !== project.slug;
+
+    const cardClassName = `group relative flex w-[84vw] max-w-[440px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[12px] border bg-surface p-5 transition-all duration-300 sm:w-[460px] sm:max-w-none sm:p-6 lg:w-[540px] lg:p-7 ${
+      isLockedCard
+        ? 'border-accent-2 border-t-2 surface-stack-shadow ring-1 ring-accent-2/35'
+        : 'border-line border-t-2 border-t-accent-2/55 surface-card-shadow hover:border-line-strong hover:border-t-accent-2'
+    }`;
+
+    const cardInner = (
+      <>
+        {/* Parallax Clipped Screenshot Viewport */}
+        <motion.div
+          style={
+            isTransitionSource
+              ? { viewTransitionName: 'active-project-media' }
+              : undefined
+          }
+          initial={
+            prefersReducedMotion || isClone
+              ? false
+              : { clipPath: 'inset(10% 0% 0% 0% round 10px)', opacity: 0.25 }
+          }
+          whileInView={
+            isClone
+              ? undefined
+              : { clipPath: 'inset(0% 0% 0% 0% round 10px)', opacity: 1 }
+          }
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: STUDIO_EASE }}
+          className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-bg"
+        >
+          <div
+            ref={(el) => {
+              mediaRefs.current[refIdx] = el;
+            }}
+            className="relative h-full w-full will-change-transform"
+          >
+            <Image
+              src={project.image}
+              alt={isClone ? '' : project.imageAlt}
+              fill
+              sizes="(max-width: 640px) 84vw, (max-width: 1024px) 460px, 540px"
+              className="object-cover object-top"
+            />
+          </div>
+
+          {/* Subtle Status Pill inside Frame */}
+          <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 rounded-full border border-line bg-surface/92 px-3 py-1 backdrop-blur-sm">
+            <span className="mono-motif text-accent">
+              {project.number} / {selectedWork.totalFormatted}
+            </span>
+            {isLockedCard && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-accent-2"
+                />
+                Selected
+              </span>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Project Copy & Metadata */}
+        <div className="mt-5 flex flex-1 flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="mono-motif truncate">{project.category}</span>
+              <span className="text-xs text-muted">{project.year}</span>
+            </div>
+
+            {isClone ? (
+              <p className="mt-2 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-primary sm:text-3xl">
+                {project.title}
+              </p>
+            ) : (
+              <h3 className="mt-2 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-primary transition-colors duration-200 group-hover:text-accent sm:text-3xl">
+                {project.title}
+              </h3>
+            )}
+
+            <p className="mt-1 text-xs text-muted">{project.organization}</p>
+
+            <p className="mt-3 line-clamp-2 text-sm leading-[1.6] text-muted">
+              {project.description}
+            </p>
+
+            <ul
+              aria-label={isClone ? undefined : `${project.title} technologies`}
+              className="mt-4 flex flex-wrap gap-1.5"
+            >
+              {project.tags.slice(0, 4).map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-line bg-bg/70 px-3 py-0.5 text-[11px] text-muted"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Bottom Metric + Direct Actions */}
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
+            <div>
+              <p className="font-serif text-2xl leading-none text-primary">
+                {isClone ? (
+                  <span className="tabular-nums">
+                    {project.statValue}
+                    {project.statSuffix || ''}
+                  </span>
+                ) : (
+                  <CountUp
+                    to={project.statValue}
+                    suffix={project.statSuffix || ''}
+                  />
+                )}
+              </p>
+              <p className="mt-1 text-[11px] text-muted">{project.statLabel}</p>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isClone ? -1 : undefined}
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
+                >
+                  <span>Live</span>
+                  <ArrowUpRightIcon className="h-3 w-3 text-accent" />
+                </a>
+              )}
+
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isClone ? -1 : undefined}
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
+                >
+                  <span>Repo</span>
+                  <ArrowUpRightIcon className="h-3 w-3 text-muted" />
+                </a>
+              )}
+
+              <button
+                type="button"
+                tabIndex={isClone ? -1 : undefined}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenProject(project, index);
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-accent bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
+              >
+                <span>{isLockedCard ? 'Open case study' : 'Inspect'}</span>
+                <ArrowRightIcon className="h-3 w-3" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+
+    if (isClone) {
+      return (
+        <div
+          key={`${copyIndex}-${project.slug}`}
+          ref={(el) => {
+            cardRefs.current[refIdx] = el;
+          }}
+          aria-hidden="true"
+          onClick={() => handleCardClick(project, index)}
+          className={cardClassName}
+        >
+          {cardInner}
+        </div>
+      );
+    }
+
+    return (
+      <article
+        key={`${copyIndex}-${project.slug}`}
+        ref={(el) => {
+          cardRefs.current[refIdx] = el;
+        }}
+        onClick={() => handleCardClick(project, index)}
+        style={
+          isTransitionSource
+            ? { viewTransitionName: 'active-project-card' }
+            : undefined
+        }
+        className={cardClassName}
+      >
+        {cardInner}
+      </article>
+    );
+  };
+
   return (
     <section
       id="works"
       aria-labelledby="selected-work-heading"
       className="border-t border-line py-20 md:py-32"
     >
+      {/* Header + Reel Controls */}
       <div className="studio-container">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
@@ -284,31 +501,176 @@ export function SelectedWork() {
             </HeadingReveal>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="space-y-3 md:col-span-4">
             <p className="text-sm leading-relaxed text-muted md:text-base">
               {selectedWork.subheading}
+            </p>
+            <p className="text-xs text-muted">
+              {lockedIndex !== null
+                ? `Paused on ${items[lockedIndex].number} — ${items[lockedIndex].title}. Click again to open the full case study.`
+                : 'Continuously sliding — click any project card to stop and focus right on it.'}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 space-y-8 md:mt-16 lg:space-y-16">
-          {selectedWork.items.map((project, index) => (
-            <WorkCard
-              key={project.slug}
-              project={project}
-              total={selectedWork.totalFormatted}
-              index={index}
-              reversed={index % 2 === 1}
-              isTransitionSource={
-                canUseViewTransition &&
-                transitioningSlug === project.slug &&
-                activeProject?.slug !== project.slug
+        {/* Control Strip: Play/Resume, Prev/Next, & 01..09 Direct Index */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-line py-3.5">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                isPaused || lockedIndex !== null
+                  ? resumeSliding()
+                  : lockToProject(0)
               }
-              onSelect={handleOpenProject}
-            />
-          ))}
+              disabled={Boolean(prefersReducedMotion)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-primary surface-card-shadow transition-colors hover:border-accent-2 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isPaused || lockedIndex !== null ? (
+                <>
+                  <PlayIcon className="h-3 w-3 text-accent" />
+                  <span>Resume sliding</span>
+                </>
+              ) : (
+                <>
+                  <PauseIcon className="h-3 w-3 text-accent" />
+                  <span>Sliding live</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleStep(-1)}
+              aria-label="Previous project"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-primary transition-colors hover:border-accent-2 hover:text-accent"
+            >
+              <ArrowLeftIcon className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleStep(1)}
+              aria-label="Next project"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-primary transition-colors hover:border-accent-2 hover:text-accent"
+            >
+              <ArrowRightIcon className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Jump to project"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {items.map((item, idx) => {
+              const isSelected = lockedIndex === idx;
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`Focus on ${item.number} ${item.title}`}
+                  onClick={() => lockToProject(idx)}
+                  className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums transition-colors ${
+                    isSelected
+                      ? 'border-accent bg-accent text-accent-fg'
+                      : 'border-line bg-surface text-muted hover:border-accent-2 hover:text-primary'
+                  }`}
+                >
+                  {item.number}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
+
+      {/* Full-Bleed Parallax Sliding Showcase Viewport */}
+      <div
+        ref={viewportRef}
+        onMouseEnter={() => {
+          isHoveringRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isHoveringRef.current = false;
+        }}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative mt-10 w-full overflow-hidden py-4"
+      >
+        {/* Subtle Warm Editorial Edge Masks */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-gradient-to-r from-bg to-transparent md:block lg:w-28"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-16 bg-gradient-to-l from-bg to-transparent md:block lg:w-28"
+        />
+
+        <div
+          ref={trackRef}
+          className="flex w-max items-stretch gap-6 will-change-transform md:gap-8"
+        >
+          {items.map((project, index) => renderCard(project, index, 0))}
+          {items.map((project, index) => renderCard(project, index, 1))}
+          {items.map((project, index) => renderCard(project, index, 2))}
+        </div>
+      </div>
+
+      {/* Focused Project Quick-Summary Bar (appears when stopped on a clicked project) */}
+      {focusedProject && (
+        <div className="studio-container mt-8">
+          <div className="flex flex-col justify-between gap-5 rounded-[12px] border border-line border-l-2 border-l-accent-2 bg-surface p-5 surface-card-shadow md:flex-row md:items-center md:p-6">
+            <div className="max-w-2xl">
+              <p className="mono-motif text-accent">
+                Focused · {focusedProject.number} / {selectedWork.totalFormatted}{' '}
+                · {focusedProject.category}
+              </p>
+              <p className="mt-1.5 font-serif text-2xl text-primary">
+                {focusedProject.title}
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                {focusedProject.architecture}
+              </p>
+              {focusedProject.myRole &&
+                !focusedProject.myRole.trim().startsWith('TODO') && (
+                  <p className="mt-2 text-xs text-muted">
+                    <strong className="font-medium text-primary">
+                      My role:
+                    </strong>{' '}
+                    {focusedProject.myRole}
+                  </p>
+                )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() =>
+                  handleOpenProject(focusedProject, lockedIndex ?? 0)
+                }
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent bg-accent px-5 py-2.5 text-xs font-semibold text-accent-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
+              >
+                <span>Read full case study</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </button>
+
+              {!prefersReducedMotion && (
+                <button
+                  type="button"
+                  onClick={resumeSliding}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-bg px-4 py-2.5 text-xs font-medium text-primary transition-colors hover:border-accent-2"
+                >
+                  <PlayIcon className="h-3 w-3 text-accent" />
+                  <span>Resume sliding</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <CaseStudyModal
         project={activeProject}

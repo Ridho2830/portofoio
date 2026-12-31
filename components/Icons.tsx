@@ -18,6 +18,51 @@ export function ArrowRightIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function ArrowLeftIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M13 8H3" />
+      <path d="m7 4-4 4 4 4" />
+    </svg>
+  );
+}
+
+export function PlayIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4.5 3.25 12.75 8 4.5 12.75V3.25Z" />
+    </svg>
+  );
+}
+
+export function PauseIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <rect x="3.75" y="3" width="3" height="10" rx="0.75" />
+      <rect x="9.25" y="3" width="3" height="10" rx="0.75" />
+    </svg>
+  );
+}
+
 export function ArrowUpRightIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
