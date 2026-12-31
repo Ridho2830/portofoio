@@ -6,9 +6,107 @@ import { PillButton } from '@/components/PillButton';
 import { SectionLabel } from '@/components/SectionLabel';
 import { PORTFOLIO_CONTENT, type CredentialItem } from '@/data/content';
 import { STUDIO_EASE } from '@/lib/motion';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring
+} from 'framer-motion';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+function ExperienceTimeline() {
+  const { experience } = PORTFOLIO_CONTENT.about;
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 80%', 'end 58%']
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+    mass: 0.25
+  });
+
+  return (
+    <div id="experience" className="mt-12">
+      <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+        <p className="mono-motif text-accent">Experience Timeline</p>
+        <span className="text-xs text-muted">
+          Academic, Industry & Research
+        </span>
+      </div>
+
+      {/* Effect #1: Thin gold line drawing downward on scroll */}
+      <div ref={timelineRef} className="relative mt-8 pl-8 sm:pl-10">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 2 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute top-2 bottom-2 left-[7px] h-[calc(100%-16px)] w-[2px]"
+        >
+          <line
+            x1="1"
+            y1="0"
+            x2="1"
+            y2="100"
+            stroke="var(--border)"
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+          />
+          {prefersReducedMotion ? (
+            <line
+              x1="1"
+              y1="0"
+              x2="1"
+              y2="100"
+              stroke="var(--accent-2)"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+          ) : (
+            <motion.path
+              d="M 1 0 V 100"
+              fill="none"
+              stroke="var(--accent-2)"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+              style={{ pathLength: smoothProgress }}
+            />
+          )}
+        </svg>
+
+        <ol className="space-y-8">
+          {experience.map((item) => (
+            <li key={item.id} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 -left-8 flex h-4 w-4 items-center justify-center rounded-full border border-accent-2 bg-bg sm:-left-10"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
+              </span>
+
+              <p className="mono-motif text-accent">{item.period}</p>
+              <h3 className="mt-1.5 font-serif text-2xl leading-tight text-primary">
+                {item.role}
+              </h3>
+              <p className="mt-0.5 text-xs font-medium text-muted">
+                {item.organization}
+              </p>
+              <p className="mt-2 text-sm leading-[1.65] text-muted">
+                {item.summary}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
 
 export function AboutResume() {
   const { about, site } = PORTFOLIO_CONTENT;
@@ -77,8 +175,11 @@ export function AboutResume() {
               {about.paragraph}
             </p>
 
+            {/* Effect #1: Experience Timeline with Scroll-Drawn Gold Line */}
+            <ExperienceTimeline />
+
             {/* Compact Resume Card */}
-            <div className="mt-10 rounded-[12px] border border-line bg-surface p-6 md:p-8">
+            <div className="mt-12 rounded-[12px] border border-line bg-surface p-6 surface-card-shadow md:p-8">
               <div className="divide-y divide-line">
                 <div className="grid grid-cols-1 gap-2 pb-5 sm:grid-cols-12">
                   <span className="mono-motif text-accent sm:col-span-3">
@@ -179,7 +280,7 @@ export function AboutResume() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedCredential(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#18161F]/55 p-4 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-backdrop p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
               initial={
@@ -195,7 +296,7 @@ export function AboutResume() {
               }
               transition={{ duration: 0.24, ease: STUDIO_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[12px] border border-line bg-surface"
+              className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[12px] border border-line bg-surface surface-card-shadow"
             >
               <div className="flex items-start justify-between gap-4 border-b border-line bg-bg/65 px-6 py-4">
                 <div>
@@ -213,7 +314,7 @@ export function AboutResume() {
                   type="button"
                   onClick={() => setSelectedCredential(null)}
                   aria-label="Close document preview"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-primary/35 hover:text-primary"
+                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-primary"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
@@ -245,7 +346,7 @@ export function AboutResume() {
                     href={selectedCredential.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-accent-fg transition-colors hover:bg-primary hover:text-primary-fg"
                   >
                     <span>Open original file</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />

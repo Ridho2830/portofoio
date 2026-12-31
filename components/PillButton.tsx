@@ -30,8 +30,8 @@ export function PillButton({
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-accent text-white border border-accent hover:bg-primary hover:border-primary'
-      : 'bg-surface text-primary border border-line hover:border-primary/35 hover:bg-bg';
+      ? 'bg-accent text-accent-fg border border-accent hover:bg-primary hover:border-primary hover:text-primary-fg'
+      : 'bg-surface text-primary border border-line hover:border-line-strong hover:bg-bg';
 
   return (
     <a

@@ -36,10 +36,10 @@ export function Hero() {
           </div>
 
           <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
+            <span
+              className="inline-block h-2 w-2 rounded-full bg-accent-2"
+              aria-hidden="true"
+            />
             <span className="text-xs text-muted">{hero.availability}</span>
           </div>
         </div>

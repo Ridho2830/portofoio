@@ -62,6 +62,14 @@ export interface CredentialItem {
   verifyUrl?: string;
 }
 
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  role: string;
+  organization: string;
+  summary: string;
+}
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -555,6 +563,40 @@ export const PORTFOLIO_CONTENT = {
         'Vercel'
       ]
     },
+    experience: [
+      {
+        id: 'unram-ta',
+        period: '2024 – Present',
+        role: 'Informatics Laboratory Teaching Assistant (4 Courses)',
+        organization: 'Department of Informatics Engineering, University of Mataram',
+        summary:
+          'Instructed practical labs, code reviews, and assessments across Algorithms & Programming (C/C++), Data Structures, Digital Systems, and Computer Networks.'
+      },
+      {
+        id: 'gili-2026-exp',
+        period: 'Nov 2026',
+        role: 'International Conference Paper Presenter',
+        organization: 'GILI 2026 (in conjunction with WINIT 2026)',
+        summary:
+          'Presented Android-based Bima script learning research powered by a lightweight TensorFlow Lite machine learning model.'
+      },
+      {
+        id: 'pln-internship',
+        period: 'Feb – Apr 2026',
+        role: 'Full-Stack Web Developer Intern (PKL)',
+        organization: 'PT PLN Indonesia Power UBP Jeranjang',
+        summary:
+          'Built and deployed a Laravel & MySQL Warehouse Management System supporting stock catalogs, mutation ledgers, stock opname, and RBAC audit reports.'
+      },
+      {
+        id: 'unram-security-hki',
+        period: '2025',
+        role: 'Ethical Security Researcher & Registered IP Holder',
+        organization: 'University of Mataram · Kemenkumham RI',
+        summary:
+          'Received official UNRAM appreciation for responsible Broken Access Control disclosure and registered ASAK under HKI No. 000788321.'
+      }
+    ] as ExperienceItem[],
     credentials: [
       {
         id: 'hki-asak',

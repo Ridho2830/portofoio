@@ -2,6 +2,7 @@
 
 import { DownloadIcon } from '@/components/Icons';
 import { PillButton } from '@/components/PillButton';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { PORTFOLIO_CONTENT } from '@/data/content';
 import { STUDIO_EASE } from '@/lib/motion';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -26,7 +27,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
         <div className="studio-container flex h-18 items-center justify-between">
           <a
             href="#top"
@@ -53,7 +54,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <a
               href={PORTFOLIO_CONTENT.site.cvUrl}
               download="Rafly-Ridho-Sukardi-Resume.pdf"
@@ -62,6 +63,8 @@ export function Header() {
               <DownloadIcon className="h-3.5 w-3.5 text-accent" />
               <span>Resume</span>
             </a>
+
+            <ThemeToggle />
 
             <div className="hidden md:block">
               <PillButton
@@ -80,7 +83,7 @@ export function Header() {
               aria-label={
                 menuOpen ? 'Close navigation menu' : 'Open navigation menu'
               }
-              className="relative z-[60] inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-primary transition-colors hover:border-accent md:hidden"
+              className="relative z-[60] inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-primary transition-colors hover:border-line-strong md:hidden"
             >
               <span className="sr-only">Menu</span>
               <div className="flex w-4 flex-col gap-1.5">

@@ -1,6 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#F7F5FA"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#18161F" stroke-opacity="0.16" stroke-width="1.5"/>
-  <text x="20" y="45" fill="#18161F" font-family="Georgia, serif" font-size="38">R</text>
-  <circle cx="46" cy="42" r="4.5" fill="#6D28D9"/>
+  <style>
+    .bg { fill: #FBF8F1; }
+    .ring { stroke: #1F1B12; stroke-opacity: 0.16; }
+    .letter { fill: #1F1B12; }
+    .dot { fill: #8A6A12; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0E0D0B; }
+      .ring { stroke: #F4EFE3; stroke-opacity: 0.18; }
+      .letter { fill: #F4EFE3; }
+      .dot { fill: #D4AF37; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <rect class="ring" x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke-width="1.5"/>
+  <text class="letter" x="20" y="45" font-family="Georgia, serif" font-size="38">R</text>
+  <circle class="dot" cx="46" cy="42" r="4.5"/>
 </svg>

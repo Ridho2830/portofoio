@@ -59,8 +59,8 @@ export function Faq() {
                       <span
                         className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isOpen
-                            ? 'rotate-45 border-accent bg-accent text-white'
-                            : 'rotate-0 border-line bg-surface text-primary group-hover:border-accent/60'
+                            ? 'rotate-45 border-accent bg-accent text-accent-fg'
+                            : 'rotate-0 border-line bg-surface text-primary group-hover:border-accent-2'
                         }`}
                       >
                         <PlusIcon className="h-4 w-4" />

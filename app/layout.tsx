@@ -21,8 +21,13 @@ const inter = Inter({
 
 const siteUrl = getSiteUrl();
 
+const THEME_INIT_SCRIPT = `(function(){try{var k='rafly-theme';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#0E0D0B':'#FBF8F1');}}catch(e){}})();`;
+
 export const viewport: Viewport = {
-  themeColor: '#F7F5FA',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FBF8F1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0E0D0B' }
+  ],
   width: 'device-width',
   initialScale: 1
 };
@@ -104,8 +109,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${instrumentSerif.variable} ${inter.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-bg text-primary antialiased">
         <script
           type="application/ld+json"
