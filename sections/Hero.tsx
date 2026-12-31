@@ -14,13 +14,13 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-headline"
-      className="pt-12 pb-20 md:pt-20 md:pb-28"
+      className="hero-editorial-bg pt-12 pb-20 md:pt-20 md:pb-28"
     >
       <div className="studio-container">
         {/* Top Meta Row: Identity + Availability */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6 md:mb-10">
           <div className="flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-full border border-line bg-surface">
+            <div className="relative h-10 w-10 overflow-hidden rounded-full border border-accent-2/70 bg-surface surface-card-shadow">
               <Image
                 src={hero.avatar}
                 alt={hero.avatarAlt}
@@ -35,17 +35,19 @@ export function Hero() {
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 surface-card-shadow">
             <span
               className="inline-block h-2 w-2 rounded-full bg-accent-2"
               aria-hidden="true"
             />
-            <span className="text-xs text-muted">{hero.availability}</span>
+            <span className="text-xs font-medium text-muted">
+              {hero.availability}
+            </span>
           </div>
         </div>
 
-        {/* Section Heading Reveal */}
-        <HeadingReveal>
+        {/* Immediate Hero Display Headline (Zero LCP delay) */}
+        <HeadingReveal immediate>
           <h1
             id="hero-headline"
             className="max-w-[1040px] font-serif text-[clamp(2.75rem,6.8vw,6.25rem)] leading-[1.04] tracking-[-0.028em] text-primary"
@@ -89,7 +91,7 @@ export function Hero() {
           </div>
 
           {/* Verified Track Record Strip */}
-          <dl className="grid grid-cols-1 gap-4 rounded-[12px] border border-line bg-surface/75 p-5 sm:grid-cols-3 lg:col-span-5">
+          <dl className="grid grid-cols-1 gap-4 rounded-[12px] border border-line border-t-2 border-t-accent-2 bg-surface p-5 surface-card-shadow sm:grid-cols-3 lg:col-span-5">
             {hero.credentialsStrip.map((item, idx) => (
               <div
                 key={idx}
@@ -115,7 +117,7 @@ export function Hero() {
           {hero.stackChips.map((chip) => (
             <div
               key={chip.name}
-              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2"
+              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 surface-card-shadow transition-colors duration-200 hover:border-accent-2"
             >
               <span
                 className="inline-block h-1.5 w-1.5 rounded-full bg-live"

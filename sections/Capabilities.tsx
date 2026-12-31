@@ -9,7 +9,7 @@ export function Capabilities() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="border-t border-line py-20 md:py-32"
+      className="border-t border-line bg-band py-20 md:py-32"
     >
       <div className="studio-container">
         <SectionLabel text={capabilities.label} />
@@ -28,11 +28,17 @@ export function Capabilities() {
           {capabilities.disciplines.map((item) => (
             <div
               key={item.number}
-              className="flex flex-col justify-between rounded-[12px] border border-line bg-surface p-6 md:p-7"
+              className="flex flex-col justify-between rounded-[12px] border border-line bg-surface p-6 surface-card-shadow transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong md:p-7"
             >
               <div>
-                <span className="mono-motif text-accent">{item.number}</span>
-                <h3 className="mt-3 font-serif text-2xl text-primary md:text-3xl">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="mono-motif text-accent">{item.number}</span>
+                  <span
+                    aria-hidden="true"
+                    className="h-[2px] w-7 rounded-full bg-accent-2"
+                  />
+                </div>
+                <h3 className="mt-4 font-serif text-2xl text-primary md:text-3xl">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-[1.65] text-muted md:text-base">
@@ -47,7 +53,7 @@ export function Capabilities() {
         </div>
 
         {/* Compact Merged 3-Step Delivery Process */}
-        <div className="mt-8 grid grid-cols-1 gap-6 rounded-[12px] border border-line bg-surface/50 p-6 md:grid-cols-3 md:p-8">
+        <div className="mt-8 grid grid-cols-1 gap-6 rounded-[12px] border border-line bg-surface p-6 surface-card-shadow md:grid-cols-3 md:p-8">
           {capabilities.steps.map((step) => (
             <div
               key={step.step}

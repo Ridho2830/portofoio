@@ -33,76 +33,92 @@ function ExperienceTimeline() {
   });
 
   return (
-    <div id="experience" className="mt-12">
-      <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-        <p className="mono-motif text-accent">Experience Timeline</p>
-        <span className="text-xs text-muted">
-          Academic, Industry & Research
-        </span>
-      </div>
+    <div
+      id="experience"
+      className="mt-20 border-t border-line pt-16 lg:mt-28 lg:pt-20"
+    >
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        {/* Sticky Editorial Rail Header (4 cols) */}
+        <div className="lg:sticky lg:top-28 lg:col-span-4">
+          <SectionLabel text="Experience Timeline" />
+          <HeadingReveal className="mt-4">
+            <h3 className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.08] tracking-[-0.02em] text-primary">
+              Academic, industry &amp; research milestones.
+            </h3>
+          </HeadingReveal>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            Verified teaching, production internship, conference research, and
+            security disclosure track record.
+          </p>
+        </div>
 
-      {/* Effect #1: Thin gold line drawing downward on scroll */}
-      <div ref={timelineRef} className="relative mt-8 pl-8 sm:pl-10">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 2 100"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute top-2 bottom-2 left-[7px] h-[calc(100%-16px)] w-[2px]"
-        >
-          <line
-            x1="1"
-            y1="0"
-            x2="1"
-            y2="100"
-            stroke="var(--border)"
-            strokeWidth="1.5"
-            vectorEffect="non-scaling-stroke"
-          />
-          {prefersReducedMotion ? (
+        {/* Effect #1: Thin gold line drawing downward on scroll (8 cols) */}
+        <div ref={timelineRef} className="relative pl-8 sm:pl-10 lg:col-span-8">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 2 100"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute top-3 bottom-3 left-[7px] h-[calc(100%-24px)] w-[2px]"
+          >
             <line
               x1="1"
               y1="0"
               x2="1"
               y2="100"
-              stroke="var(--accent-2)"
-              strokeWidth="2"
+              stroke="var(--border)"
+              strokeWidth="1.5"
               vectorEffect="non-scaling-stroke"
             />
-          ) : (
-            <motion.path
-              d="M 1 0 V 100"
-              fill="none"
-              stroke="var(--accent-2)"
-              strokeWidth="2"
-              vectorEffect="non-scaling-stroke"
-              style={{ pathLength: smoothProgress }}
-            />
-          )}
-        </svg>
+            {prefersReducedMotion ? (
+              <line
+                x1="1"
+                y1="0"
+                x2="1"
+                y2="100"
+                stroke="var(--accent-2)"
+                strokeWidth="2.2"
+                vectorEffect="non-scaling-stroke"
+              />
+            ) : (
+              <motion.path
+                d="M 1 0 V 100"
+                fill="none"
+                stroke="var(--accent-2)"
+                strokeWidth="2.2"
+                vectorEffect="non-scaling-stroke"
+                style={{ pathLength: smoothProgress }}
+              />
+            )}
+          </svg>
 
-        <ol className="space-y-8">
-          {experience.map((item) => (
-            <li key={item.id} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 -left-8 flex h-4 w-4 items-center justify-center rounded-full border border-accent-2 bg-bg sm:-left-10"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
-              </span>
+          <ol className="space-y-6">
+            {experience.map((item) => (
+              <li key={item.id} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-6 -left-8 flex h-4 w-4 items-center justify-center rounded-full border border-accent-2 bg-bg sm:-left-10"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
+                </span>
 
-              <p className="mono-motif text-accent">{item.period}</p>
-              <h3 className="mt-1.5 font-serif text-2xl leading-tight text-primary">
-                {item.role}
-              </h3>
-              <p className="mt-0.5 text-xs font-medium text-muted">
-                {item.organization}
-              </p>
-              <p className="mt-2 text-sm leading-[1.65] text-muted">
-                {item.summary}
-              </p>
-            </li>
-          ))}
-        </ol>
+                <div className="rounded-[12px] border border-line bg-surface p-5 surface-card-shadow transition-colors duration-200 hover:border-accent-2/75 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="mono-motif text-accent">{item.period}</span>
+                    <span className="text-xs text-muted">
+                      {item.organization}
+                    </span>
+                  </div>
+                  <h4 className="mt-2 font-serif text-2xl leading-tight text-primary">
+                    {item.role}
+                  </h4>
+                  <p className="mt-2.5 text-sm leading-[1.65] text-muted">
+                    {item.summary}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );
@@ -141,7 +157,7 @@ export function AboutResume() {
         <div className="mt-10 grid grid-cols-1 gap-12 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Column: Portrait Image (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-[12px] border border-line bg-surface">
+            <div className="overflow-hidden rounded-[12px] border border-line bg-surface surface-card-shadow">
               <div className="relative aspect-[4/5] w-full">
                 <Image
                   src={about.portrait}
@@ -175,11 +191,8 @@ export function AboutResume() {
               {about.paragraph}
             </p>
 
-            {/* Effect #1: Experience Timeline with Scroll-Drawn Gold Line */}
-            <ExperienceTimeline />
-
             {/* Compact Resume Card */}
-            <div className="mt-12 rounded-[12px] border border-line bg-surface p-6 surface-card-shadow md:p-8">
+            <div className="mt-10 rounded-[12px] border border-line border-t-2 border-t-accent-2 bg-surface p-6 surface-card-shadow md:p-8">
               <div className="divide-y divide-line">
                 <div className="grid grid-cols-1 gap-2 pb-5 sm:grid-cols-12">
                   <span className="mono-motif text-accent sm:col-span-3">
@@ -267,6 +280,9 @@ export function AboutResume() {
             </div>
           </div>
         </div>
+
+        {/* Dedicated Full-Width Experience Timeline with Scroll-Drawn Gold Line */}
+        <ExperienceTimeline />
       </div>
 
       {/* Verified Document Preview Modal */}

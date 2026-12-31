@@ -20,29 +20,41 @@ type DocumentWithViewTransition = Document & {
 function WorkCard({
   project,
   total,
+  index,
   reversed,
   isTransitionSource,
   onSelect
 }: {
   project: WorkItem;
   total: string;
+  index: number;
   reversed: boolean;
   isTransitionSource: boolean;
   onSelect: (item: WorkItem) => void;
 }) {
+  const prefersReducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
 
+  // Desktop pinned sticky stacking scroll (disabled on small screens <1024px and when reduced motion is preferred)
+  const stickyTopPx = 86 + index * 14;
+
   return (
-    <article
+    <div
       style={
-        isTransitionSource
-          ? { viewTransitionName: 'active-project-card' }
-          : undefined
+        !prefersReducedMotion ? { top: `${stickyTopPx}px` } : undefined
       }
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group rounded-[12px] border border-line bg-surface p-6 surface-card-shadow transition-colors duration-250 hover:border-line-strong md:p-10 lg:p-12"
+      className={!prefersReducedMotion ? 'lg:sticky' : ''}
     >
+      <article
+        style={
+          isTransitionSource
+            ? { viewTransitionName: 'active-project-card' }
+            : undefined
+        }
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="group rounded-[12px] border border-line border-t-2 border-t-accent-2/75 bg-surface p-6 surface-stack-shadow transition-colors duration-250 hover:border-line-strong hover:border-t-accent-2 md:p-10 lg:p-12"
+      >
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Text, Role & Proof Column (5 cols) */}
         <div
@@ -185,7 +197,8 @@ function WorkCard({
           />
         </div>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }
 
@@ -278,12 +291,13 @@ export function SelectedWork() {
           </div>
         </div>
 
-        <div className="mt-12 space-y-8 md:mt-16 lg:space-y-12">
+        <div className="mt-12 space-y-8 md:mt-16 lg:space-y-16">
           {selectedWork.items.map((project, index) => (
             <WorkCard
               key={project.slug}
               project={project}
               total={selectedWork.totalFormatted}
+              index={index}
               reversed={index % 2 === 1}
               isTransitionSource={
                 canUseViewTransition &&

@@ -5,12 +5,24 @@ import { PillButton } from '@/components/PillButton';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { PORTFOLIO_CONTENT } from '@/data/content';
 import { STUDIO_EASE } from '@/lib/motion';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring
+} from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001
+  });
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -27,7 +39,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-line bg-bg/88 backdrop-blur-md">
         <div className="studio-container flex h-18 items-center justify-between">
           <a
             href="#top"
@@ -101,6 +113,13 @@ export function Header() {
             </button>
           </div>
         </div>
+        {!prefersReducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX }}
+            className="h-[2px] w-full origin-left bg-accent-2"
+          />
+        )}
       </header>
 
       <AnimatePresence>

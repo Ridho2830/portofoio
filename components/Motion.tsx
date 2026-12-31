@@ -1,4 +1,8 @@
+'use client';
+
 import type { HeadlineSegment } from '@/data/content';
+import { STUDIO_EASE } from '@/lib/motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 export function RenderSegments({
@@ -29,10 +33,28 @@ export function RenderSegments({
 
 export function HeadingReveal({
   children,
-  className
+  className,
+  immediate = false
 }: {
   children: ReactNode;
   className?: string;
+  immediate?: boolean;
 }) {
-  return <div className={className}>{children}</div>;
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion || immediate) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0.01, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, ease: STUDIO_EASE }}
+    >
+      {children}
+    </motion.div>
+  );
 }

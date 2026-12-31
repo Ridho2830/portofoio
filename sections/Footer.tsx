@@ -17,7 +17,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-line bg-bg pt-16 pb-12">
+    <footer className="border-t border-line bg-band pt-16 pb-12">
       <div className="studio-container">
         <div className="grid grid-cols-1 gap-10 pb-14 sm:grid-cols-2 lg:grid-cols-12">
           {/* Contact Column (4 cols) */}

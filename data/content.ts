@@ -416,6 +416,7 @@ export const PORTFOLIO_CONTENT = {
     links: [
       { label: 'Work', href: '#works' },
       { label: 'Capabilities', href: '#capabilities' },
+      { label: 'Experience', href: '#experience' },
       { label: 'About', href: '#about' },
       { label: 'FAQ', href: '#faq' }
     ] as NavLinkItem[],

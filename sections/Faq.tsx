@@ -14,7 +14,7 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-line py-20 md:py-32"
+      className="border-t border-line bg-band py-20 md:py-32"
     >
       <div className="studio-container">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">

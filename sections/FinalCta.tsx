@@ -106,7 +106,7 @@ export function FinalCta() {
             </p>
 
             <div className="mt-8 space-y-6">
-              <div className="rounded-[12px] border border-line bg-surface p-5">
+              <div className="rounded-[12px] border border-line border-t-2 border-t-accent-2 bg-surface p-5 surface-card-shadow">
                 <p className="text-xs text-muted">Direct email</p>
                 <a
                   href={`mailto:${site.email}`}
@@ -160,7 +160,7 @@ export function FinalCta() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-[12px] border border-line bg-surface p-6 sm:p-8"
+              className="rounded-[12px] border border-line bg-surface p-6 surface-card-shadow sm:p-8"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
