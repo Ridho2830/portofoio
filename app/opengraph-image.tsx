@@ -1,10 +1,8 @@
 import { ImageResponse } from 'next/og';
 
+export const runtime = 'edge';
 export const alt = "Rafly Ridho' Sukardi — Software & AI Engineer";
-export const size = {
-  width: 1200,
-  height: 630
-};
+export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
@@ -17,107 +15,65 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#FBF8F1',
-          padding: '64px 72px',
-          color: '#1F1B12',
+          backgroundColor: '#09080E',
+          color: '#F4F2FA',
+          padding: '64px 76px',
           fontFamily: 'sans-serif',
-          borderTop: '4px solid #C9A227'
+          borderTop: '6px solid #7C3AED'
         }}
       >
         <div
           style={{
             display: 'flex',
-            alignItems: 'center',
             justifyContent: 'space-between',
-            width: '100%'
+            alignItems: 'center',
+            fontSize: 20,
+            color: '#A39DB8'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div
-              style={{
-                width: '10px',
-                height: '10px',
-                borderRadius: '999px',
-                backgroundColor: '#8A6A12'
-              }}
-            />
-            <span
-              style={{
-                fontSize: '18px',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: '#5C5547'
-              }}
-            >
-              Software &amp; AI Engineer
-            </span>
-          </div>
-          <span style={{ fontSize: '18px', color: '#5C5547' }}>
-            Mataram, Indonesia · Open to Remote
+          <span style={{ color: '#F4F2FA', fontWeight: 700, fontSize: 26 }}>
+            rafly<span style={{ color: '#A78BFA' }}>.dev</span>
           </span>
+          <span style={{ color: '#34D399' }}>● ONLINE · MATARAM, ID</span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
           <div
             style={{
-              fontSize: '74px',
-              fontWeight: 600,
-              lineHeight: 1.05,
+              fontSize: 64,
+              lineHeight: 1.06,
               letterSpacing: '-0.03em',
-              color: '#1F1B12'
+              fontWeight: 700,
+              color: '#F4F2FA'
             }}
           >
-            Rafly Ridho&apos; Sukardi
+            Engineering{' '}
+            <span style={{ color: '#A78BFA' }}>fast, reliable</span>
+            <br />
+            web &amp; AI software.
           </div>
-          <div
-            style={{
-              fontSize: '30px',
-              lineHeight: 1.4,
-              color: '#5C5547',
-              maxWidth: '880px'
-            }}
-          >
-            Full-stack web platforms, deterministic AI &amp; MCDM systems, and spatial mobile applications engineered from schema to production.
+          <div style={{ fontSize: 24, color: '#A39DB8', maxWidth: 880 }}>
+            Rafly Ridho&apos; Sukardi — Next.js, TypeScript, Laravel, TensorFlow
+            Lite &amp; Spatial AR Systems.
           </div>
         </div>
 
         <div
           style={{
             display: 'flex',
-            alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '1px solid rgba(31,27,18,0.12)',
-            paddingTop: '28px',
-            width: '100%'
+            alignItems: 'center',
+            borderTop: '1px solid rgba(244, 242, 250, 0.14)',
+            paddingTop: 24,
+            fontSize: 18,
+            color: '#A39DB8'
           }}
         >
-          <div style={{ display: 'flex', gap: '14px' }}>
-            {['Next.js & TypeScript', 'Supabase & Prisma', 'TensorFlow Lite', 'Registered HKI'].map(
-              (tag) => (
-                <div
-                  key={tag}
-                  style={{
-                    padding: '8px 18px',
-                    borderRadius: '999px',
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid rgba(31,27,18,0.12)',
-                    fontSize: '16px',
-                    color: '#1F1B12'
-                  }}
-                >
-                  {tag}
-                </div>
-              )
-            )}
-          </div>
-          <span style={{ fontSize: '20px', color: '#8A6A12', fontWeight: 600 }}>
-            github.com/ridho2830
-          </span>
+          <span>4× CS Lab TA · GILI 2026 Presenter · HKI 000788321</span>
+          <span style={{ color: '#A78BFA' }}>rafly-sukardi.vercel.app</span>
         </div>
       </div>
     ),
-    {
-      ...size
-    }
+    { ...size }
   );
 }

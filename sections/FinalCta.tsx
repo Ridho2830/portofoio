@@ -95,7 +95,7 @@ export function FinalCta() {
             <HeadingReveal className="mt-4">
               <h2
                 id="contact-heading"
-                className="font-serif text-[clamp(2.4rem,4.8vw,4.35rem)] leading-[1.05] tracking-[-0.024em] text-primary"
+                className="font-display text-[clamp(2rem,4.2vw,3.35rem)] font-bold leading-[1.08] tracking-[-0.025em] text-primary"
               >
                 <RenderSegments segments={contact.heading} />
               </h2>
@@ -106,11 +106,11 @@ export function FinalCta() {
             </p>
 
             <div className="mt-8 space-y-6">
-              <div className="rounded-[12px] border border-line border-t-2 border-t-accent-2 bg-surface p-5 surface-card-shadow">
-                <p className="text-xs text-muted">Direct email</p>
+              <div className="rounded-[10px] border border-line border-t-2 border-t-accent-2 bg-surface p-5 surface-card-shadow">
+                <p className="font-mono text-[11px] text-muted">DIRECT_EMAIL</p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="mt-1 block font-serif text-2xl text-primary transition-colors hover:text-accent sm:text-3xl"
+                  className="mt-1.5 block font-mono text-xl font-medium text-primary transition-colors hover:text-accent sm:text-2xl"
                 >
                   {site.email}
                 </a>

@@ -15,14 +15,12 @@ export function RenderSegments({
       {segments.map((seg, idx) => {
         if (seg.italic || seg.accent) {
           return (
-            <em
+            <span
               key={idx}
-              className={`font-serif italic ${
-                seg.accent ? 'text-accent' : 'text-primary'
-              }`}
+              className={seg.accent ? 'text-accent' : 'text-primary'}
             >
               {seg.text}
-            </em>
+            </span>
           );
         }
         return <span key={idx}>{seg.text}</span>;

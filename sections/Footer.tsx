@@ -22,9 +22,14 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 pb-14 sm:grid-cols-2 lg:grid-cols-12">
           {/* Contact Column (4 cols) */}
           <div className="space-y-3 lg:col-span-4">
-            <a href="#top" className="font-serif text-2xl text-primary">
-              {site.name}
-              <span className="text-accent">.</span>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2 font-mono text-base font-semibold text-primary"
+            >
+              <span className="h-2 w-2 rounded-full bg-live" aria-hidden="true" />
+              <span>
+                rafly<span className="text-accent">.dev</span>
+              </span>
             </a>
             <p className="text-sm text-muted">{site.role}</p>
             <p className="text-sm text-muted">{site.location}</p>

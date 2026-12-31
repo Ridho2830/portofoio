@@ -77,13 +77,29 @@ export function SelectedWork() {
 
   const canUseViewTransition = supportsViewTransition && !prefersReducedMotion;
 
-  const lockToProject = useCallback((index: number) => {
-    const normalized = ((index % totalCount) + totalCount) % totalCount;
-    lockedIndexRef.current = normalized;
-    isPausedRef.current = true;
-    setLockedIndex(normalized);
-    setIsPaused(true);
-  }, [totalCount]);
+  const lockToProject = useCallback(
+    (index: number) => {
+      const normalized = ((index % totalCount) + totalCount) % totalCount;
+      lockedIndexRef.current = normalized;
+      isPausedRef.current = true;
+      setLockedIndex(normalized);
+      setIsPaused(true);
+    },
+    [totalCount]
+  );
+
+  // Listen to Quick Command Palette (Cmd+K) focus requests
+  useEffect(() => {
+    const onFocusProject = (e: Event) => {
+      const slug = (e as CustomEvent<{ slug?: string }>).detail?.slug;
+      if (!slug) return;
+      const idx = items.findIndex((item) => item.slug === slug);
+      if (idx !== -1) lockToProject(idx);
+    };
+    window.addEventListener('portfolio:focus-project', onFocusProject);
+    return () =>
+      window.removeEventListener('portfolio:focus-project', onFocusProject);
+  }, [items, lockToProject]);
 
   const resumeSliding = useCallback(() => {
     if (prefersReducedMotion) return;
@@ -279,166 +295,194 @@ export function SelectedWork() {
       transitioningSlug === project.slug &&
       activeProject?.slug !== project.slug;
 
-    const cardClassName = `group relative flex w-[84vw] max-w-[440px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[12px] border bg-surface p-5 transition-all duration-300 sm:w-[460px] sm:max-w-none sm:p-6 lg:w-[540px] lg:p-7 ${
+    const cardClassName = `group relative flex w-[85vw] max-w-[440px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[10px] border bg-surface transition-all duration-300 sm:w-[470px] sm:max-w-none lg:w-[540px] ${
       isLockedCard
-        ? 'border-accent-2 border-t-2 surface-stack-shadow ring-1 ring-accent-2/35'
-        : 'border-line border-t-2 border-t-accent-2/55 surface-card-shadow hover:border-line-strong hover:border-t-accent-2'
+        ? 'border-accent-2 surface-stack-shadow ring-1 ring-accent/40'
+        : 'border-line surface-card-shadow hover:border-line-strong'
     }`;
+
+    const displayHost = project.liveUrl
+      ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+      : `system://${project.slug}`;
 
     const cardInner = (
       <>
-        {/* Parallax Clipped Screenshot Viewport */}
-        <motion.div
-          style={
-            isTransitionSource
-              ? { viewTransitionName: 'active-project-media' }
-              : undefined
-          }
-          initial={
-            prefersReducedMotion || isClone
-              ? false
-              : { clipPath: 'inset(10% 0% 0% 0% round 10px)', opacity: 0.25 }
-          }
-          whileInView={
-            isClone
-              ? undefined
-              : { clipPath: 'inset(0% 0% 0% 0% round 10px)', opacity: 1 }
-          }
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: STUDIO_EASE }}
-          className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-bg"
-        >
-          <div
-            ref={(el) => {
-              mediaRefs.current[refIdx] = el;
-            }}
-            className="relative h-full w-full will-change-transform"
-          >
-            <Image
-              src={project.image}
-              alt={isClone ? '' : project.imageAlt}
-              fill
-              sizes="(max-width: 640px) 84vw, (max-width: 1024px) 460px, 540px"
-              className="object-cover object-top"
+        {/* Deployment / Browser Window Chrome Header */}
+        <div className="flex items-center justify-between gap-2 border-b border-line bg-surface-elevated px-4 py-2.5">
+          <div className="flex min-w-0 items-center gap-2">
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 shrink-0 rounded-full ${
+                project.liveUrl ? 'bg-live' : 'bg-accent'
+              }`}
             />
-          </div>
-
-          {/* Subtle Status Pill inside Frame */}
-          <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 rounded-full border border-line bg-surface/92 px-3 py-1 backdrop-blur-sm">
-            <span className="mono-motif text-accent">
-              {project.number} / {selectedWork.totalFormatted}
+            <span className="truncate font-mono text-[11px] text-muted">
+              {displayHost}
             </span>
-            {isLockedCard && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-accent-2"
-                />
-                Selected
-              </span>
-            )}
           </div>
-        </motion.div>
 
-        {/* Project Copy & Metadata */}
-        <div className="mt-5 flex flex-1 flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="mono-motif truncate">{project.category}</span>
-              <span className="text-xs text-muted">{project.year}</span>
-            </div>
-
-            {isClone ? (
-              <p className="mt-2 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-primary sm:text-3xl">
-                {project.title}
-              </p>
-            ) : (
-              <h3 className="mt-2 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-primary transition-colors duration-200 group-hover:text-accent sm:text-3xl">
-                {project.title}
-              </h3>
-            )}
-
-            <p className="mt-1 text-xs text-muted">{project.organization}</p>
-
-            <p className="mt-3 line-clamp-2 text-sm leading-[1.6] text-muted">
-              {project.description}
-            </p>
-
-            <ul
-              aria-label={isClone ? undefined : `${project.title} technologies`}
-              className="mt-4 flex flex-wrap gap-1.5"
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="font-mono text-[10px] text-muted">
+              {project.number}/{selectedWork.totalFormatted}
+            </span>
+            <span
+              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] ${
+                isLockedCard
+                  ? 'border-accent bg-accent text-accent-fg font-medium'
+                  : project.liveUrl
+                    ? 'border-line bg-bg text-live'
+                    : 'border-line bg-bg text-accent'
+              }`}
             >
-              {project.tags.slice(0, 4).map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-line bg-bg/70 px-3 py-0.5 text-[11px] text-muted"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+              {isLockedCard ? 'FOCUSED' : project.liveUrl ? 'LIVE' : 'SYSTEM'}
+            </span>
           </div>
+        </div>
 
-          {/* Bottom Metric + Direct Actions */}
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
+        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+          {/* Parallax Clipped Screenshot Viewport */}
+          <motion.div
+            style={
+              isTransitionSource
+                ? { viewTransitionName: 'active-project-media' }
+                : undefined
+            }
+            initial={
+              prefersReducedMotion || isClone
+                ? false
+                : { clipPath: 'inset(10% 0% 0% 0% round 8px)', opacity: 0.25 }
+            }
+            whileInView={
+              isClone
+                ? undefined
+                : { clipPath: 'inset(0% 0% 0% 0% round 8px)', opacity: 1 }
+            }
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: STUDIO_EASE }}
+            className="relative aspect-[16/10] w-full overflow-hidden rounded-[8px] border border-line bg-bg"
+          >
+            <div
+              ref={(el) => {
+                mediaRefs.current[refIdx] = el;
+              }}
+              className="relative h-full w-full will-change-transform"
+            >
+              <Image
+                src={project.image}
+                alt={isClone ? '' : project.imageAlt}
+                fill
+                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 470px, 540px"
+                className="object-cover object-top"
+              />
+            </div>
+          </motion.div>
+
+          {/* Project Copy & Metadata */}
+          <div className="mt-5 flex flex-1 flex-col justify-between">
             <div>
-              <p className="font-serif text-2xl leading-none text-primary">
-                {isClone ? (
-                  <span className="tabular-nums">
-                    {project.statValue}
-                    {project.statSuffix || ''}
-                  </span>
-                ) : (
-                  <CountUp
-                    to={project.statValue}
-                    suffix={project.statSuffix || ''}
-                  />
-                )}
+              <div className="flex items-center justify-between gap-2">
+                <span className="mono-motif truncate">{project.category}</span>
+                <span className="font-mono text-[11px] text-muted">
+                  {project.year}
+                </span>
+              </div>
+
+              {isClone ? (
+                <p className="mt-2 font-display text-xl font-semibold leading-[1.15] tracking-[-0.02em] text-primary sm:text-2xl">
+                  {project.title}
+                </p>
+              ) : (
+                <h3 className="mt-2 font-display text-xl font-semibold leading-[1.15] tracking-[-0.02em] text-primary transition-colors duration-200 group-hover:text-accent sm:text-2xl">
+                  {project.title}
+                </h3>
+              )}
+
+              <p className="mt-1 font-mono text-[11px] text-muted">
+                {project.organization}
               </p>
-              <p className="mt-1 text-[11px] text-muted">{project.statLabel}</p>
+
+              <p className="mt-3 line-clamp-2 text-sm leading-[1.6] text-muted">
+                {project.description}
+              </p>
+
+              <ul
+                aria-label={isClone ? undefined : `${project.title} technologies`}
+                className="mt-4 flex flex-wrap gap-1.5"
+              >
+                {project.tags.slice(0, 4).map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-[6px] border border-line bg-bg px-2.5 py-0.5 font-mono text-[11px] text-muted"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="flex items-center gap-2">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={isClone ? -1 : undefined}
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
-                >
-                  <span>Live</span>
-                  <ArrowUpRightIcon className="h-3 w-3 text-accent" />
-                </a>
-              )}
+            {/* Bottom Metric + Direct Actions */}
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
+              <div>
+                <p className="font-display text-xl font-semibold leading-none text-primary">
+                  {isClone ? (
+                    <span className="tabular-nums">
+                      {project.statValue}
+                      {project.statSuffix || ''}
+                    </span>
+                  ) : (
+                    <CountUp
+                      to={project.statValue}
+                      suffix={project.statSuffix || ''}
+                    />
+                  )}
+                </p>
+                <p className="mt-1 font-mono text-[10.5px] text-muted">
+                  {project.statLabel}
+                </p>
+              </div>
 
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={isClone ? -1 : undefined}
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
-                >
-                  <span>Repo</span>
-                  <ArrowUpRightIcon className="h-3 w-3 text-muted" />
-                </a>
-              )}
+              <div className="flex items-center gap-2">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isClone ? -1 : undefined}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 rounded-[8px] border border-line bg-bg px-2.5 py-1.5 font-mono text-[11px] font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
+                  >
+                    <span>Live</span>
+                    <ArrowUpRightIcon className="h-3 w-3 text-live" />
+                  </a>
+                )}
 
-              <button
-                type="button"
-                tabIndex={isClone ? -1 : undefined}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleOpenProject(project, index);
-                }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-accent bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
-              >
-                <span>{isLockedCard ? 'Open case study' : 'Inspect'}</span>
-                <ArrowRightIcon className="h-3 w-3" />
-              </button>
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isClone ? -1 : undefined}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 rounded-[8px] border border-line bg-bg px-2.5 py-1.5 font-mono text-[11px] font-medium text-muted transition-colors hover:border-line-strong hover:text-primary"
+                  >
+                    <span>Repo</span>
+                    <ArrowUpRightIcon className="h-3 w-3 text-muted" />
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  tabIndex={isClone ? -1 : undefined}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleOpenProject(project, index);
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-accent bg-accent px-3 py-1.5 font-mono text-[11px] font-semibold text-accent-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
+                >
+                  <span>{isLockedCard ? 'Case study' : 'Inspect'}</span>
+                  <ArrowRightIcon className="h-3 w-3" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -494,7 +538,7 @@ export function SelectedWork() {
             <HeadingReveal className="mt-4">
               <h2
                 id="selected-work-heading"
-                className="font-serif text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.05] tracking-[-0.024em] text-primary"
+                className="font-display text-[clamp(2rem,4.4vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.028em] text-primary"
               >
                 <RenderSegments segments={selectedWork.heading} />
               </h2>
@@ -619,54 +663,61 @@ export function SelectedWork() {
         </div>
       </div>
 
-      {/* Focused Project Quick-Summary Bar (appears when stopped on a clicked project) */}
+      {/* DevTools-Style Focused Inspector Panel (appears when stopped on a clicked project) */}
       {focusedProject && (
         <div className="studio-container mt-8">
-          <div className="flex flex-col justify-between gap-5 rounded-[12px] border border-line border-l-2 border-l-accent-2 bg-surface p-5 surface-card-shadow md:flex-row md:items-center md:p-6">
-            <div className="max-w-2xl">
-              <p className="mono-motif text-accent">
-                Focused · {focusedProject.number} / {selectedWork.totalFormatted}{' '}
-                · {focusedProject.category}
-              </p>
-              <p className="mt-1.5 font-serif text-2xl text-primary">
-                {focusedProject.title}
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                {focusedProject.architecture}
-              </p>
-              {focusedProject.myRole &&
-                !focusedProject.myRole.trim().startsWith('TODO') && (
-                  <p className="mt-2 text-xs text-muted">
-                    <strong className="font-medium text-primary">
-                      My role:
-                    </strong>{' '}
-                    {focusedProject.myRole}
-                  </p>
-                )}
+          <div className="overflow-hidden rounded-[10px] border border-line-strong bg-surface surface-card-shadow">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-elevated px-5 py-2.5 font-mono text-[11px]">
+              <span className="text-accent">
+                INSPECTOR // {focusedProject.number} / {selectedWork.totalFormatted} · {focusedProject.category}
+              </span>
+              <span className="text-muted">
+                {focusedProject.organization} ({focusedProject.year})
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  handleOpenProject(focusedProject, lockedIndex ?? 0)
-                }
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent bg-accent px-5 py-2.5 text-xs font-semibold text-accent-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
-              >
-                <span>Read full case study</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
-              </button>
+            <div className="flex flex-col justify-between gap-5 p-5 md:flex-row md:items-center md:p-6">
+              <div className="max-w-2xl">
+                <p className="font-display text-2xl font-semibold text-primary">
+                  {focusedProject.title}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {focusedProject.architecture}
+                </p>
+                {focusedProject.myRole &&
+                  !focusedProject.myRole.trim().startsWith('TODO') && (
+                    <p className="mt-2 font-mono text-xs text-muted">
+                      <strong className="font-medium text-primary">
+                        role:
+                      </strong>{' '}
+                      {focusedProject.myRole}
+                    </p>
+                  )}
+              </div>
 
-              {!prefersReducedMotion && (
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={resumeSliding}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-bg px-4 py-2.5 text-xs font-medium text-primary transition-colors hover:border-accent-2"
+                  onClick={() =>
+                    handleOpenProject(focusedProject, lockedIndex ?? 0)
+                  }
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-[8px] border border-accent bg-accent px-4 py-2.5 font-mono text-xs font-semibold text-accent-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
                 >
-                  <PlayIcon className="h-3 w-3 text-accent" />
-                  <span>Resume sliding</span>
+                  <span>Open full case study</span>
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
                 </button>
-              )}
+
+                {!prefersReducedMotion && (
+                  <button
+                    type="button"
+                    onClick={resumeSliding}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-line bg-bg px-4 py-2.5 font-mono text-xs font-medium text-primary transition-colors hover:border-line-strong"
+                  >
+                    <PlayIcon className="h-3 w-3 text-accent" />
+                    <span>Resume sliding</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>

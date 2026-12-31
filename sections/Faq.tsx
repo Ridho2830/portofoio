@@ -23,7 +23,7 @@ export function Faq() {
             <HeadingReveal className="mt-4">
               <h2
                 id="faq-heading"
-                className="font-serif text-[clamp(2.4rem,4.8vw,4.35rem)] leading-[1.05] tracking-[-0.024em] text-primary"
+                className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.025em] text-primary"
               >
                 <RenderSegments segments={faqs.heading} />
               </h2>
@@ -50,8 +50,8 @@ export function Faq() {
                       className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left transition-colors hover:text-accent"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="mono-motif">0{idx + 1}</span>
-                        <span className="font-serif text-xl text-primary transition-colors group-hover:text-accent md:text-2xl">
+                        <span className="mono-motif text-accent">0{idx + 1}</span>
+                        <span className="font-display text-lg font-semibold text-primary transition-colors group-hover:text-accent md:text-xl">
                           {item.question}
                         </span>
                       </span>

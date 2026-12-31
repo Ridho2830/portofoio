@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rafly Ridho Sukardi monogram">
   <style>
-    .bg { fill: #FBF8F1; }
-    .ring { stroke: #1F1B12; stroke-opacity: 0.16; }
-    .letter { fill: #1F1B12; }
-    .dot { fill: #8A6A12; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #0E0D0B; }
-      .ring { stroke: #F4EFE3; stroke-opacity: 0.18; }
-      .letter { fill: #F4EFE3; }
-      .dot { fill: #D4AF37; }
+    .bg { fill: #09080E; }
+    .ring { stroke: #7C3AED; }
+    .ink { fill: #F4F2FA; }
+    .dot { fill: #A78BFA; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #FAF9FE; }
+      .ring { stroke: #6D28D9; }
+      .ink { fill: #151226; }
+      .dot { fill: #6D28D9; }
     }
   </style>
-  <rect class="bg" width="64" height="64" rx="14"/>
-  <rect class="ring" x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke-width="1.5"/>
-  <text class="letter" x="20" y="45" font-family="Georgia, serif" font-size="38">R</text>
-  <circle class="dot" cx="46" cy="42" r="4.5"/>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <rect class="ring" x="4" y="4" width="56" height="56" rx="11" fill="none" stroke-width="2" />
+  <text class="ink" x="15" y="43" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="30" letter-spacing="-1">R</text>
+  <rect class="dot" x="39" y="37" width="10" height="5" rx="1.5" />
 </svg>

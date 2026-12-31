@@ -39,10 +39,10 @@ function ExperienceTimeline() {
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
         {/* Sticky Editorial Rail Header (4 cols) */}
-        <div className="lg:sticky lg:top-28 lg:col-span-4">
-          <SectionLabel text="Experience Timeline" />
+        <div className="lg:sticky lg:top-24 lg:col-span-4">
+          <SectionLabel text="Experience · git log" />
           <HeadingReveal className="mt-4">
-            <h3 className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.08] tracking-[-0.02em] text-primary">
+            <h3 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-primary">
               Academic, industry &amp; research milestones.
             </h3>
           </HeadingReveal>
@@ -50,9 +50,13 @@ function ExperienceTimeline() {
             Verified teaching, production internship, conference research, and
             security disclosure track record.
           </p>
+          <div className="mt-5 inline-flex items-center gap-2 rounded-[8px] border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-live" />
+            <span>git log --oneline --verified</span>
+          </div>
         </div>
 
-        {/* Effect #1: Thin gold line drawing downward on scroll (8 cols) */}
+        {/* Scroll-drawn violet commit graph (8 cols) */}
         <div ref={timelineRef} className="relative pl-8 sm:pl-10 lg:col-span-8">
           <svg
             aria-hidden="true"
@@ -91,24 +95,32 @@ function ExperienceTimeline() {
             )}
           </svg>
 
-          <ol className="space-y-6">
-            {experience.map((item) => (
+          <ol className="space-y-5">
+            {experience.map((item, idx) => (
               <li key={item.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute top-6 -left-8 flex h-4 w-4 items-center justify-center rounded-full border border-accent-2 bg-bg sm:-left-10"
+                  className="absolute top-6 -left-8 flex h-4 w-4 items-center justify-center rounded-full border border-accent bg-bg sm:-left-10"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      idx === 0 ? 'bg-live' : 'bg-accent'
+                    }`}
+                  />
                 </span>
 
-                <div className="rounded-[12px] border border-line bg-surface p-5 surface-card-shadow transition-colors duration-200 hover:border-accent-2/75 sm:p-6">
+                <div className="rounded-[10px] border border-line bg-surface p-5 surface-card-shadow transition-colors duration-200 hover:border-line-strong sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="mono-motif text-accent">{item.period}</span>
-                    <span className="text-xs text-muted">
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-accent">
+                      <span>{idx === 0 ? 'HEAD' : `0${experience.length - idx}`}</span>
+                      <span className="text-muted">·</span>
+                      <span>{item.period}</span>
+                    </span>
+                    <span className="font-mono text-[11px] text-muted">
                       {item.organization}
                     </span>
                   </div>
-                  <h4 className="mt-2 font-serif text-2xl leading-tight text-primary">
+                  <h4 className="mt-2 font-display text-xl font-semibold leading-tight text-primary">
                     {item.role}
                   </h4>
                   <p className="mt-2.5 text-sm leading-[1.65] text-muted">
@@ -181,7 +193,7 @@ export function AboutResume() {
             <HeadingReveal>
               <h2
                 id="about-heading"
-                className="font-serif text-[clamp(2.25rem,4.4vw,3.9rem)] leading-[1.08] tracking-[-0.022em] text-primary"
+                className="font-display text-[clamp(1.95rem,3.8vw,3.15rem)] font-bold leading-[1.1] tracking-[-0.025em] text-primary"
               >
                 <RenderSegments segments={about.heading} />
               </h2>

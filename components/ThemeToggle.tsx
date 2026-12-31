@@ -13,7 +13,7 @@ function applyThemeToDocument(theme: Theme) {
   root.style.colorScheme = theme;
 
   const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
-  const color = theme === 'dark' ? '#0E0D0B' : '#FBF8F1';
+  const color = theme === 'dark' ? '#09080E' : '#FAF9FE';
   if (themeMetas.length > 0) {
     themeMetas.forEach((meta) => {
       meta.removeAttribute('media');
@@ -28,26 +28,25 @@ function applyThemeToDocument(theme: Theme) {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>('dark');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const current =
-      document.documentElement.getAttribute('data-theme') === 'dark'
-        ? 'dark'
-        : 'light';
+      document.documentElement.getAttribute('data-theme') === 'light'
+        ? 'light'
+        : 'dark';
     setTheme(current);
     setMounted(true);
 
-    // Respect OS theme changes only when the user has not saved an explicit choice
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
     const onSystemChange = (e: MediaQueryListEvent) => {
       try {
         if (localStorage.getItem(STORAGE_KEY)) return;
       } catch {
         return;
       }
-      const next: Theme = e.matches ? 'dark' : 'light';
+      const next: Theme = e.matches ? 'light' : 'dark';
       setTheme(next);
       applyThemeToDocument(next);
     };
@@ -63,11 +62,11 @@ export function ThemeToggle() {
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Storage unavailable (e.g. private browsing)
+      // Storage unavailable
     }
   };
 
-  const isDark = mounted && theme === 'dark';
+  const isDark = !mounted || theme === 'dark';
 
   return (
     <button
@@ -76,7 +75,7 @@ export function ThemeToggle() {
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       aria-pressed={isDark}
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-primary transition-colors duration-200 hover:border-line-strong hover:text-accent"
+      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] border border-line bg-surface text-primary transition-colors duration-200 hover:border-line-strong hover:text-accent"
     >
       {isDark ? (
         <SunIcon className="h-4 w-4" />
