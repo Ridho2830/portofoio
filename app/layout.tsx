@@ -22,7 +22,7 @@ const inter = Inter({
 const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A0B',
+  themeColor: '#F6F4EF',
   width: 'device-width',
   initialScale: 1
 };

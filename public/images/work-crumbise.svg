@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <rect width="1440" height="900" fill="#FAF7F2"/>
+  <rect x="44" y="44" width="1352" height="812" rx="18" fill="#FFFFFF" stroke="#231812" stroke-opacity="0.12" stroke-width="1.5"/>
+  <line x1="44" y1="114" x2="1396" y2="114" stroke="#231812" stroke-opacity="0.1"/>
+  <circle cx="84" cy="79" r="6" fill="#9E5A27"/>
+  <circle cx="106" cy="79" r="6" fill="#231812" fill-opacity="0.15"/>
+  <circle cx="128" cy="79" r="6" fill="#231812" fill-opacity="0.15"/>
+  <text x="168" y="84" fill="#594A3F" font-family="sans-serif" font-size="14" letter-spacing="1.5">CRUMBISE.VERCEL.APP — CRUMB RISE ARTISAN BAKERY</text>
+  <!-- Hero left copy -->
+  <rect x="104" y="176" width="196" height="32" rx="16" fill="#F7ECE1"/>
+  <text x="124" y="197" fill="#7E441A" font-family="sans-serif" font-size="12" font-weight="600" letter-spacing="1">MATARAM · DIRECT ORDER</text>
+  <text x="104" y="274" fill="#231812" font-family="Georgia, serif" font-size="56">Dipanggang hangat</text>
+  <text x="104" y="336" fill="#231812" font-family="Georgia, serif" font-size="56">setiap hari di Mataram.</text>
+  <text x="104" y="388" fill="#594A3F" font-family="sans-serif" font-size="18">Cookies, Sourdough &amp; Cold Milkbun — Guest or account checkout,</text>
+  <text x="104" y="416" fill="#594A3F" font-family="sans-serif" font-size="18">QRIS / cash, Supabase live stock, &amp; WhatsApp confirmation.</text>
+  <rect x="104" y="454" width="176" height="48" rx="24" fill="#231812"/>
+  <text x="148" y="483" fill="#FAF7F2" font-family="sans-serif" font-size="14" font-weight="600">Lihat menu</text>
+  <rect x="296" y="454" width="188" height="48" rx="24" fill="#FFFFFF" stroke="#231812" stroke-width="1.5"/>
+  <text x="334" y="483" fill="#231812" font-family="sans-serif" font-size="14" font-weight="600">Pesan langsung</text>
+  <!-- Right storefront cards -->
+  <rect x="780" y="168" width="540" height="350" rx="16" fill="#F1EAE0" stroke="#231812" stroke-opacity="0.1"/>
+  <rect x="812" y="200" width="224" height="286" rx="12" fill="#FFFFFF" stroke="#231812" stroke-opacity="0.1"/>
+  <rect x="828" y="216" width="192" height="140" rx="8" fill="#EAD9C8"/>
+  <text x="832" y="388" fill="#231812" font-family="Georgia, serif" font-size="22">Scoopable Cookies</text>
+  <text x="832" y="416" fill="#7E441A" font-family="sans-serif" font-size="13" font-weight="600">Live Stock · Supabase</text>
+  <rect x="832" y="438" width="110" height="28" rx="14" fill="#231812"/>
+  <text x="856" y="457" fill="#FAF7F2" font-family="sans-serif" font-size="12" font-weight="600">+ Keranjang</text>
+  <rect x="1056" y="200" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#231812" stroke-opacity="0.1"/>
+  <text x="1078" y="246" fill="#231812" font-family="Georgia, serif" font-size="22">Cold Milkbun</text>
+  <text x="1078" y="274" fill="#594A3F" font-family="sans-serif" font-size="13">Pickup or Mataram delivery</text>
+  <rect x="1078" y="290" width="96" height="24" rx="12" fill="#F7ECE1"/>
+  <text x="1096" y="306" fill="#7E441A" font-family="sans-serif" font-size="11" font-weight="600">QRIS / Tunai</text>
+  <rect x="1056" y="352" width="232" height="134" rx="12" fill="#231812"/>
+  <text x="1078" y="398" fill="#FAF7F2" font-family="Georgia, serif" font-size="22">Sourdough Choco</text>
+  <text x="1078" y="426" fill="#FAF7F2" fill-opacity="0.72" font-family="sans-serif" font-size="13">Baked fresh daily 08.00–21.30</text>
+  <!-- Bottom 5-stage order timeline strip -->
+  <rect x="104" y="572" width="1216" height="216" rx="16" fill="#FAF7F2" stroke="#231812" stroke-opacity="0.1"/>
+  <text x="142" y="618" fill="#7E441A" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">5-STAGE REAL-TIME ORDER TRACKING &amp; CHECKOUT FLOW</text>
+  <line x1="168" y1="686" x2="1256" y2="686" stroke="#231812" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="168" y1="686" x2="712" y2="686" stroke="#9E5A27" stroke-width="3"/>
+  <circle cx="168" cy="686" r="10" fill="#9E5A27"/>
+  <circle cx="440" cy="686" r="10" fill="#9E5A27"/>
+  <circle cx="712" cy="686" r="10" fill="#9E5A27"/>
+  <circle cx="984" cy="686" r="10" fill="#FFFFFF" stroke="#231812" stroke-opacity="0.3" stroke-width="2"/>
+  <circle cx="1256" cy="686" r="10" fill="#FFFFFF" stroke="#231812" stroke-opacity="0.3" stroke-width="2"/>
+  <text x="132" y="732" fill="#231812" font-family="sans-serif" font-size="14" font-weight="600">01 Order Placed</text>
+  <text x="394" y="732" fill="#231812" font-family="sans-serif" font-size="14" font-weight="600">02 QRIS Verified</text>
+  <text x="668" y="732" fill="#9E5A27" font-family="sans-serif" font-size="14" font-weight="700">03 Baking Fresh</text>
+  <text x="938" y="732" fill="#594A3F" font-family="sans-serif" font-size="14">04 Ready / Courier</text>
+  <text x="1210" y="732" fill="#594A3F" font-family="sans-serif" font-size="14">05 Completed</text>
+</svg>

@@ -75,7 +75,6 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     year: '2026',
     organization: 'Independent Product · Live on Vercel',
     isTeamProject: false,
-    // TODO: Confirm solo ownership or adjust scope if built with collaborators
     myRole:
       'Full-Stack Developer & AI Integrator (5-dimension scoring logic, 2–5 year TCO calculator, Supabase catalog, and Gemini API integration).',
     title: 'LaptoWise AI Advisor',
@@ -87,7 +86,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
       'Next.js 16, React 19, TypeScript, and Supabase pairing a normalized 0–100% deterministic 5-dimension hardware scoring algorithm with structured context prompts for Google Gemini API.',
     highlights: [
       'Deterministic 5-dimension hardware evaluation normalized to 0–100%.',
-      '2–5 year TCO model covering thermal paste, fan servicing, battery replacement, and depreciation.',
+      '2–5 year TCO & maintenance schedule estimator covering thermal paste, fan servicing, battery, and depreciation.',
       'Interactive Gemini AI advisor grounded in relational Supabase catalog specifications.'
     ],
     tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Gemini API'],
@@ -97,12 +96,106 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     image: '/images/work-01.png',
     imageAlt: 'LaptoWise AI Laptop and TCO Advisor web interface',
     liveUrl: 'https://laptopwise01.vercel.app/',
-    // repoUrl: 'TODO: Add public GitHub repository URL for LaptoWise if available',
+    repoUrl: 'https://github.com/Ridho2830/LaptopWise',
     // demoVideo: 'TODO: Add /videos/laptowise.mp4 for hover/mobile video preview',
     briefUrl: '/downloads/laptopwise-brief.md'
   },
   {
     number: '02',
+    slug: 'crumb-rise',
+    category: 'E-Commerce Storefront & Ordering',
+    year: '2026',
+    organization: 'Live Production Storefront · Mataram',
+    isTeamProject: false,
+    myRole:
+      'TODO: Confirm whether solo build or specify your exact role on Crumb Rise.',
+    title: 'Crumb Rise — Artisan Bakery',
+    description:
+      'Direct-to-customer bakery storefront for Cookies, Sourdough, and Cold Milkbun in Mataram featuring real-time Supabase stock syncing, guest or account checkout, QRIS/cash payment, and live 5-stage order tracking.',
+    problem:
+      'Small F&B merchants frequently lose repeat orders to slow manual chat queues, unclear daily stock availability, and unorganized order status updates.',
+    architecture:
+      'Lightweight, zero-bloat web storefront deployed on Vercel backed by Supabase PostgREST for real-time inventory stock columns, optional hashed-password customer accounts, QRIS generation, and automated WhatsApp order handoff.',
+    highlights: [
+      'Two ordering flows: frictionless guest checkout without signup or saved-address member accounts.',
+      'Real-time daily stock availability pills synced with Supabase and automatic sold-out state handling.',
+      'Live 5-stage order status tracker (Order Placed → Completed) with pickup & flat-rate Mataram delivery.'
+    ],
+    tags: ['HTML / CSS', 'JavaScript', 'Supabase', 'Vercel'],
+    statValue: 5,
+    statSuffix: ' stages',
+    statLabel: 'Live order tracking & stock checkout',
+    image: '/images/work-crumbise.svg',
+    imageAlt: 'Crumb Rise artisan bakery storefront and 5-stage order tracker',
+    liveUrl: 'https://crumbise.vercel.app',
+    repoUrl: 'https://github.com/Ridho2830/crumbrise'
+    // demoVideo: 'TODO: Add /videos/crumb-rise.mp4 for hover/mobile video preview'
+  },
+  {
+    number: '03',
+    slug: 'penjurusan-dss',
+    category: 'Decision Support System & Full-Stack Web',
+    year: '2026',
+    organization: 'Informatics Academic Advisory · Live on Vercel',
+    isTeamProject: false,
+    myRole:
+      'TODO: Confirm whether solo build or specify your exact role on Sistem Rekomendasi Penjurusan.',
+    title: 'Sistem Rekomendasi Penjurusan',
+    description:
+      'Explainable Decision Support System helping Informatics undergraduates choose among three research laboratories using deterministic Multi-Criteria Decision Making (Simple Additive Weighting).',
+    problem:
+      'Students often select academic specializations based on peer trends rather than objective alignment between intrinsic interest, technical ability, foundational grades, and career goals.',
+    architecture:
+      'Next.js, TypeScript, Prisma, and Supabase application running a 100% deterministic SAW scoring engine across 6 weighted criteria (100% total weight) and 40 self-assessment questions with complete audit trails.',
+    highlights: [
+      'Evaluates 6 transparent weighted dimensions: Intrinsic Interest (25%), Technical Skill (20%), Academic Grades (15%), Problem-Solving (15%), Project Experience (15%), and Career Goals (10%).',
+      'Maps 40 self-assessment responses and semester 1–4 foundation grades across 3 Informatics laboratories (Intelligent Systems, Data Comm & Embedded, Enterprise IS).',
+      'Generates radar charts, personal skill-gap analysis, and auditable recommendations for academic advisors.'
+    ],
+    tags: ['Next.js', 'TypeScript', 'Prisma', 'Supabase'],
+    statValue: 6,
+    statSuffix: ' criteria',
+    statLabel: 'Explainable SAW weighted dimensions',
+    image: '/images/work-penjurusan.svg',
+    imageAlt: 'Sistem Rekomendasi Penjurusan Explainable SAW Decision Support System',
+    liveUrl: 'https://penjurusan.vercel.app',
+    repoUrl: 'https://github.com/Ridho2830/Penjurusan'
+    // demoVideo: 'TODO: Add /videos/penjurusan.mp4 for hover/mobile video preview'
+  },
+  {
+    number: '04',
+    slug: 'nongki-mataram',
+    category: 'Discovery & Directory Web',
+    year: '2026',
+    organization: 'Community Web Directory · Live on Vercel',
+    isTeamProject: false,
+    myRole:
+      'TODO: Confirm solo ownership or specify your exact frontend/data role on Nongki Mataram.',
+    title: 'Nongki Mataram',
+    description:
+      'Responsive local directory helping university students in Mataram find study-friendly cafes and culinary spots filtered by WiFi, power outlets, neighborhood, and budget.',
+    problem:
+      'Students often visit cafes to study or work remotely without knowing beforehand whether fast WiFi, power sockets, or student-friendly pricing are available.',
+    architecture:
+      'Fast client-filtered web directory built with Next.js, React, and Tailwind CSS, deployed on Vercel with structured venue facility metadata and map location links.',
+    highlights: [
+      'Multi-facet filtering across Mataram districts, budget categories, fast WiFi, and power outlets.',
+      'Wide responsive grid layout with venue facility descriptions and direct map links.',
+      'Optimized mobile-first experience deployed on Vercel.'
+    ],
+    tags: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
+    statValue: 4,
+    statSuffix: ' filter facets',
+    statLabel: 'Area, budget, fast WiFi & power outlets',
+    image: '/images/work-04.png',
+    imageAlt: 'Nongki Mataram cafe and study spot directory',
+    liveUrl: 'https://nongki-mataram.vercel.app',
+    repoUrl: 'https://github.com/Ridho2830/nongki',
+    // demoVideo: 'TODO: Add /videos/nongki-mataram.mp4 for hover/mobile video preview',
+    briefUrl: '/downloads/nongki-mataram-brief.md'
+  },
+  {
+    number: '05',
     slug: 'asak-ar',
     category: 'Spatial AR & Registered IP',
     year: '2025',
@@ -133,7 +226,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/asak-ar-brief.md'
   },
   {
-    number: '03',
+    number: '06',
     slug: 'wms-pln',
     category: 'Enterprise Logistics Platform',
     year: '2025',
@@ -164,40 +257,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/wms-pln-brief.md'
   },
   {
-    number: '04',
-    slug: 'nongki-mataram',
-    category: 'Discovery & Directory Web',
-    year: '2026',
-    organization: 'Community Web Directory · Mataram',
-    isTeamProject: false,
-    // TODO: Confirm whether solo project or specify your exact team role if collaborative
-    myRole:
-      'TODO: Confirm solo ownership or specify your exact frontend/data role on Nongki Mataram.',
-    title: 'Nongki Mataram',
-    description:
-      'Responsive local directory helping university students in Mataram find study-friendly cafes and culinary spots filtered by WiFi, power outlets, neighborhood, and budget.',
-    problem:
-      'Students often visit cafes to study or work remotely without knowing beforehand whether fast WiFi, power sockets, or student-friendly pricing are available.',
-    architecture:
-      'Fast client-filtered web directory built with Next.js, React, and Tailwind CSS, deployed on Vercel with structured venue facility metadata and map location links.',
-    highlights: [
-      'Multi-facet filtering across Mataram districts, budget categories, fast WiFi, and power outlets.',
-      'Detailed venue facility descriptions and direct map location references.',
-      'Responsive mobile-first layout deployed on Vercel.'
-    ],
-    tags: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-    statValue: 4,
-    statSuffix: ' filter facets',
-    statLabel: 'Area, budget, fast WiFi & power outlets',
-    image: '/images/work-04.png',
-    imageAlt: 'Nongki Mataram cafe and study spot directory',
-    liveUrl: 'https://nongki-mataram.vercel.app',
-    // repoUrl: 'TODO: Add public GitHub repository URL for Nongki Mataram if available',
-    // demoVideo: 'TODO: Add /videos/nongki-mataram.mp4 for hover/mobile video preview',
-    briefUrl: '/downloads/nongki-mataram-brief.md'
-  },
-  {
-    number: '05',
+    number: '07',
     slug: 'kimiar',
     category: 'Educational 3D AR Application',
     year: '2025',
@@ -228,7 +288,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/kimiar-brief.md'
   },
   {
-    number: '06',
+    number: '08',
     slug: 'campus-booking',
     category: 'Backend & Scheduling System',
     year: '2024',
@@ -259,7 +319,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/reservasi-kampus-brief.md'
   },
   {
-    number: '07',
+    number: '09',
     slug: 'bima-script-tflite',
     category: 'On-Device Machine Learning Research',
     year: '2026',
@@ -280,7 +340,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
       'Presented at The 2nd Global Innovation of Learning and Informatics (GILI) 2026.'
     ],
     tags: ['TensorFlow Lite', 'MobileNetV2', 'Python', 'Android'],
-    // TODO: Replace statValue/statSuffix/statLabel below with the exact test accuracy or character-class count reported in your GILI 2026 paper if desired
+    // TODO: Optionally replace statValue/statSuffix/statLabel below with the exact test accuracy or class count reported in your GILI 2026 paper
     statValue: 1,
     statSuffix: ' paper',
     statLabel: 'Presented at GILI × WINIT 2026',
@@ -302,8 +362,18 @@ function countProjectsMatching(keywords: string[]): number {
 
 const DERIVED_STACK_CHIPS: PlatformChipItem[] = [
   {
+    name: 'Live on Vercel',
+    count: SELECTED_WORK_ITEMS.filter((item) => Boolean(item.liveUrl)).length,
+    unit: 'live'
+  },
+  {
     name: 'Next.js & React',
     count: countProjectsMatching(['next.js', 'react']),
+    unit: 'projects'
+  },
+  {
+    name: 'Supabase & Prisma',
+    count: countProjectsMatching(['supabase', 'prisma']),
     unit: 'projects'
   },
   {
@@ -320,11 +390,6 @@ const DERIVED_STACK_CHIPS: PlatformChipItem[] = [
     name: 'TensorFlow Lite & Gemini',
     count: countProjectsMatching(['tensorflow', 'gemini']),
     unit: 'projects'
-  },
-  {
-    name: 'Live on Vercel',
-    count: SELECTED_WORK_ITEMS.filter((item) => Boolean(item.liveUrl)).length,
-    unit: 'live'
   }
 ];
 
@@ -366,8 +431,8 @@ export const PORTFOLIO_CONTENT = {
       [{ text: 'from database schema to production.' }]
     ] as HeadlineSegment[][],
     bullets: [
-      'Full-stack Next.js, TypeScript, and Laravel applications with normalized SQL schemas',
-      'Grounded LLM integrations and offline TensorFlow Lite mobile classifiers',
+      'Full-stack Next.js, TypeScript, Supabase/Prisma, and Laravel web applications',
+      'Deterministic decision systems, Gemini API advisors, and offline TensorFlow Lite classifiers',
       '4× Computer Science Lab Teaching Assistant with verified IP & security disclosure record'
     ],
     primaryCta: {
@@ -402,7 +467,7 @@ export const PORTFOLIO_CONTENT = {
       { text: 'Systems built around real constraints.' }
     ] as HeadlineSegment[],
     subheading:
-      'Seven projects across production, internship, and research.',
+      'Nine projects across production, internship, and research.',
     totalFormatted: String(SELECTED_WORK_ITEMS.length).padStart(2, '0'),
     items: SELECTED_WORK_ITEMS
   },
@@ -417,15 +482,15 @@ export const PORTFOLIO_CONTENT = {
         number: '01',
         title: 'Full-Stack Web Applications',
         description:
-          'Responsive web platforms, dashboards, and directories engineered for clean data flow and fast Core Web Vitals.',
-        stack: 'Next.js · TypeScript · Laravel · PostgreSQL / MySQL'
+          'Responsive web platforms, storefronts, decision tools, and directories engineered for clean data flow and fast Core Web Vitals.',
+        stack: 'Next.js · TypeScript · Supabase / Prisma · Laravel'
       },
       {
         number: '02',
-        title: 'Applied AI & On-Device ML',
+        title: 'Applied AI & Decision Systems',
         description:
-          'Deterministic domain logic paired with LLM APIs or quantized vision models running locally on Android.',
-        stack: 'Gemini API · TensorFlow Lite · MobileNetV2 · Python'
+          'Deterministic MCDM/TCO scoring models paired with LLM APIs or quantized vision models running locally on Android.',
+        stack: 'Gemini API · SAW MCDM · TensorFlow Lite · Python'
       },
       {
         number: '03',
@@ -439,17 +504,20 @@ export const PORTFOLIO_CONTENT = {
       {
         step: '01',
         title: 'Scope & Schema',
-        description: 'Map operational rules, data tables, and access permissions first.'
+        description:
+          'Map operational rules, data tables, and access permissions first.'
       },
       {
         step: '02',
         title: 'Interface & Logic',
-        description: 'Build typed components, API validation, and responsive layouts.'
+        description:
+          'Build typed components, API validation, and responsive layouts.'
       },
       {
         step: '03',
         title: 'Verify & Ship',
-        description: 'Audit accessibility, edge cases, and performance before release.'
+        description:
+          'Audit accessibility, edge cases, and performance before release.'
       }
     ] as ProcessStepItem[]
   },
@@ -476,8 +544,9 @@ export const PORTFOLIO_CONTENT = {
         'TypeScript',
         'React',
         'Tailwind CSS',
-        'Laravel',
+        'Prisma',
         'Supabase',
+        'Laravel',
         'MySQL / SQL',
         'Python',
         'TensorFlow Lite',

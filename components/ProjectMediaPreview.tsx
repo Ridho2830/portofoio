@@ -127,7 +127,7 @@ export function ProjectMediaPreview({
           aria-label={
             isPlaying ? `Pause ${title} preview video` : `Play ${title} preview video`
           }
-          className="absolute right-3 bottom-3 z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-bg/90 px-4 py-2 text-xs font-medium text-primary backdrop-blur-sm"
+          className="absolute right-3 bottom-3 z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface/95 px-4 py-2 text-xs font-medium text-primary shadow-sm backdrop-blur-sm"
         >
           <span
             aria-hidden="true"

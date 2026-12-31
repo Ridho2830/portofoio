@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0A0A0B;
-  --surface: #131316;
-  --border: rgba(255, 255, 255, 0.08);
-  --text-primary: #F5F5F4;
-  --text-muted: #A1A1AA;
-  --accent: #FF6B2C;
-  --live: #22C55E;
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --border: rgba(24, 24, 27, 0.11);
+  --text-primary: #18181B;
+  --text-muted: #52525B;
+  --accent: #C2410C;
+  --live: #15803D;
 
   /* Spacing scale: 4, 8, 16, 24, 48, 96, 160 */
   --space-1: 4px;
@@ -70,8 +70,8 @@
   }
 
   ::selection {
-    background-color: var(--accent);
-    color: #0A0A0B;
+    background-color: rgba(194, 65, 12, 0.16);
+    color: #18181B;
   }
 
   :focus-visible {
@@ -102,7 +102,7 @@
   font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   line-height: 1.2;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
 }

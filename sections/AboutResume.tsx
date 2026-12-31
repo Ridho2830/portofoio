@@ -179,7 +179,7 @@ export function AboutResume() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedCredential(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#18181B]/55 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
               initial={
@@ -213,7 +213,7 @@ export function AboutResume() {
                   type="button"
                   onClick={() => setSelectedCredential(null)}
                   aria-label="Close document preview"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-white/25 hover:text-primary"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-primary/35 hover:text-primary"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
@@ -245,7 +245,7 @@ export function AboutResume() {
                     href={selectedCredential.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-[#0A0A0B]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary"
                   >
                     <span>Open original file</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />

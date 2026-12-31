@@ -45,7 +45,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#18181B]/55 p-0 backdrop-blur-sm sm:items-center sm:p-6"
         >
           <motion.div
             initial={
@@ -82,7 +82,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-white/25 hover:text-primary"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-primary/35 hover:text-primary"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
@@ -183,7 +183,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs font-semibold text-[#0A0A0B] transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary"
                   >
                     <span>Live site</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -195,7 +195,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-white/25"
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-primary/35"
                   >
                     <span>Source repo</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5 text-muted" />
@@ -207,7 +207,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                     href={project.demoVideo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-white/25"
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-primary/35"
                   >
                     <span>Demo video</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5 text-accent" />
@@ -218,7 +218,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                   <a
                     href={project.briefUrl}
                     download
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-muted transition-colors hover:border-white/25 hover:text-primary"
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-muted transition-colors hover:border-primary/35 hover:text-primary"
                   >
                     <DownloadIcon className="h-3.5 w-3.5 text-accent" />
                     <span>Technical brief (.md)</span>

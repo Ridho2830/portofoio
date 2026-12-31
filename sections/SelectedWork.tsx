@@ -39,7 +39,7 @@ function WorkCard({
       <article
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="group rounded-[12px] border border-line bg-surface p-6 shadow-[0_-12px_32px_rgba(0,0,0,0.42)] transition-colors duration-250 hover:border-white/18 md:p-10 lg:p-12"
+        className="group rounded-[12px] border border-line bg-surface p-6 shadow-[0_-10px_28px_-14px_rgba(24,24,27,0.14),0_2px_8px_rgba(24,24,27,0.04)] transition-colors duration-250 hover:border-primary/25 md:p-10 lg:p-12"
       >
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Text, Role & Proof Column (5 cols) */}
@@ -53,7 +53,7 @@ function WorkCard({
                 <span className="mono-motif text-accent">
                   {project.number} / {total}
                 </span>
-                <span className="text-white/20" aria-hidden="true">
+                <span className="text-primary/25" aria-hidden="true">
                   ·
                 </span>
                 <span className="mono-motif">{project.category}</span>
@@ -119,7 +119,7 @@ function WorkCard({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-white/25 hover:text-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-primary/35 hover:text-primary"
                   >
                     <span>Live</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5 text-accent" />
@@ -131,7 +131,7 @@ function WorkCard({
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-white/25 hover:text-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-primary/35 hover:text-primary"
                   >
                     <span>Repo</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5 text-muted" />
@@ -143,7 +143,7 @@ function WorkCard({
                     href={project.demoVideo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-white/25 hover:text-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-primary/35 hover:text-primary"
                   >
                     <span>Demo</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5 text-accent" />
@@ -156,7 +156,7 @@ function WorkCard({
                   className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-accent"
                 >
                   <span>Read case study</span>
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-[#0A0A0B]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                     <ArrowRightIcon className="h-4 w-4" />
                   </span>
                 </button>

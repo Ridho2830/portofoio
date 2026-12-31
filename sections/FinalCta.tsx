@@ -119,7 +119,7 @@ export function FinalCta() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-white/25"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-primary/35"
                   >
                     {copiedEmail ? (
                       <>
@@ -250,7 +250,7 @@ export function FinalCta() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full border border-accent bg-accent px-7 py-3.5 text-sm font-medium text-[#0A0A0B] transition-colors duration-200 hover:border-primary hover:bg-primary"
+                  className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full border border-accent bg-accent px-7 py-3.5 text-sm font-medium text-white transition-colors duration-200 hover:border-primary hover:bg-primary"
                 >
                   <span>Prepare email draft</span>
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
