@@ -40,10 +40,10 @@ export function PillButton({
       download={download || undefined}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
-      className={`group inline-flex items-center justify-center gap-2.5 rounded-full font-medium transition-colors duration-200 ${sizeClasses} ${variantClasses} ${className}`}
+      className={`pressable group inline-flex items-center justify-center gap-2.5 rounded-full font-medium ${sizeClasses} ${variantClasses} ${className}`}
     >
       <span>{label}</span>
-      <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+      <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
     </a>
   );
 }

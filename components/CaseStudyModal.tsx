@@ -67,15 +67,24 @@ export function CaseStudyModal({
                 : undefined
             }
             initial={
-              skipFallbackMotion ? false : { opacity: 0, y: 20, scale: 0.96 }
+              skipFallbackMotion ? false : { opacity: 0, y: 18, scale: 0.96 }
             }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              transition: { duration: 0.24, ease: STUDIO_EASE }
+            }}
             exit={
               skipFallbackMotion
                 ? undefined
-                : { opacity: 0, y: 14, scale: 0.97 }
+                : {
+                    opacity: 0,
+                    y: 10,
+                    scale: 0.97,
+                    transition: { duration: 0.17, ease: STUDIO_EASE }
+                  }
             }
-            transition={{ duration: 0.28, ease: STUDIO_EASE }}
             onClick={(e) => e.stopPropagation()}
             className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[16px] border border-line bg-surface surface-card-shadow sm:rounded-[12px]"
           >
@@ -98,7 +107,7 @@ export function CaseStudyModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-primary"
+                className="pressable inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted hover:border-line-strong hover:text-primary"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>

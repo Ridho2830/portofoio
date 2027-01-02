@@ -53,7 +53,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+      <header className="header-glass sticky top-0 z-50 border-b border-line">
         <div className="studio-container flex h-16 items-center justify-between gap-4">
           <a
             href="#top"
@@ -90,7 +90,7 @@ export function Header() {
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open quick command palette"
-              className="hidden cursor-pointer items-center gap-2 rounded-[8px] border border-line bg-surface px-2.5 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-line-strong hover:text-primary sm:inline-flex"
+              className="pressable hidden cursor-pointer items-center gap-2 rounded-[8px] border border-line bg-surface px-2.5 py-1.5 font-mono text-[11px] text-muted hover:border-line-strong hover:text-primary sm:inline-flex"
             >
               <span>Search</span>
               <kbd className="rounded border border-line bg-bg px-1.5 py-0.5 text-[10px] text-primary">
@@ -126,7 +126,7 @@ export function Header() {
               aria-label={
                 menuOpen ? 'Close navigation menu' : 'Open navigation menu'
               }
-              className="relative z-[60] inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-line bg-surface text-primary transition-colors hover:border-line-strong md:hidden"
+              className="pressable relative z-[60] inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-line bg-surface text-primary hover:border-line-strong md:hidden"
             >
               <span className="sr-only">Menu</span>
               <div className="flex w-4 flex-col gap-1.5">

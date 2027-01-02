@@ -3,6 +3,7 @@
 import { CountUp } from '@/components/CountUp';
 import { HeadingReveal, RenderSegments } from '@/components/Motion';
 import { PillButton } from '@/components/PillButton';
+import { TechMarquee } from '@/components/TechMarquee';
 import { TechWorkbench } from '@/components/TechWorkbench';
 import { PORTFOLIO_CONTENT } from '@/data/content';
 import Image from 'next/image';
@@ -127,26 +128,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Programmatically Derived Live Stack Telemetry Strip */}
-        <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-line pt-6">
-          {hero.stackChips.map((chip) => (
-            <div
-              key={chip.name}
-              className="inline-flex items-center gap-2 rounded-[8px] border border-line bg-surface px-3.5 py-1.5 surface-card-shadow transition-colors duration-200 hover:border-line-strong"
-            >
-              <span
-                className="inline-block h-1.5 w-1.5 rounded-full bg-live"
-                aria-hidden="true"
-              />
-              <span className="text-xs font-medium text-primary">
-                {chip.name}
-              </span>
-              <span className="font-mono text-[11px] text-accent">
-                <CountUp to={chip.count} /> {chip.unit}
-              </span>
-            </div>
-          ))}
-        </div>
+        {/* Seamless Slow Stack Marquee (pauses on hover, static on prefers-reduced-motion) */}
+        <TechMarquee />
       </div>
     </section>
   );
