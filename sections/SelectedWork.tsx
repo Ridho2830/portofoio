@@ -557,7 +557,7 @@ export function SelectedWork() {
           </div>
         </div>
 
-        {/* Control Strip: Play/Resume, Prev/Next, & 01..09 Direct Index */}
+        {/* Control Strip: Play/Resume, Prev/Next, & 01..10 Direct Index */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-line py-3.5">
           <div className="flex items-center gap-2">
             <button

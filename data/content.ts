@@ -78,6 +78,37 @@ export interface FaqItem {
 const SELECTED_WORK_ITEMS: WorkItem[] = [
   {
     number: '01',
+    slug: 'griya-svarna-residence',
+    category: 'Interactive 3D Web & Real Estate',
+    year: '2027',
+    organization: 'Interactive 3D Property Showcase · Live on Vercel',
+    isTeamProject: false,
+    myRole:
+      'TODO: Confirm whether solo build or specify your exact role on Griya Svarna Residence (e.g., React Three Fiber scene architecture, Blender GLB models, UI, Compare & KPR modals).',
+    title: 'Griya Svarna Residence 3D',
+    description:
+      'Interactive 3D tropical-modern residential showcase featuring an explorable masterplan estate, fullscreen 3D floor plans, virtual room tours, unit comparison, and a KPR mortgage simulator.',
+    problem:
+      'Prospective homebuyers evaluating residential clusters online typically see only static brochures and flat 2D floor plans without spatial clarity on room layouts, lot orientation, or neighborhood facilities.',
+    architecture:
+      'React 19, TypeScript, Vite 8, Tailwind CSS v4, Three.js, React Three Fiber, GSAP, and Zustand loading 31 custom GLB architectural and interior models with day/night lighting, camera presets, and hash-routed fullscreen 3D views.',
+    highlights: [
+      'Interactive 3D Estate Explorer covering 3 residential clusters (Tipe 36/72, 45/90, and 2-story 60/120), 9 estate lots, and 4 shared facilities with day/night lighting.',
+      'Dedicated fullscreen 3D Floor Plan (Denah 3D) and Virtual Room Tour modes powered by 31 custom GLB architectural and furniture assets.',
+      'Integrated unit comparison modal and interactive KPR mortgage calculator paired with responsive editorial sections.'
+    ],
+    tags: ['React 19', 'Three.js / R3F', 'TypeScript', 'Tailwind CSS'],
+    statValue: 31,
+    statSuffix: ' 3D models',
+    statLabel: 'Custom GLB estate & interior scenes',
+    image: '/images/work-griya-svarna.jpg',
+    imageAlt: 'Griya Svarna Residence tropical modern 3D real estate boulevard showcase',
+    liveUrl: 'https://griya-svarna-residence.vercel.app'
+    // repoUrl: 'TODO: Add public GitHub repository URL for Griya Svarna Residence if available'
+    // demoVideo: 'TODO: Add /videos/griya-svarna.mp4 for hover/mobile video preview'
+  },
+  {
+    number: '02',
     slug: 'laptowise',
     category: 'Full-Stack Web & Applied AI',
     year: '2026',
@@ -109,7 +140,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/laptopwise-brief.md'
   },
   {
-    number: '02',
+    number: '03',
     slug: 'crumb-rise',
     category: 'E-Commerce Storefront & Ordering',
     year: '2026',
@@ -140,7 +171,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     // demoVideo: 'TODO: Add /videos/crumb-rise.mp4 for hover/mobile video preview'
   },
   {
-    number: '03',
+    number: '04',
     slug: 'penjurusan-dss',
     category: 'Decision Support System & Full-Stack Web',
     year: '2026',
@@ -171,7 +202,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     // demoVideo: 'TODO: Add /videos/penjurusan.mp4 for hover/mobile video preview'
   },
   {
-    number: '04',
+    number: '05',
     slug: 'nongki-mataram',
     category: 'Discovery & Directory Web',
     year: '2026',
@@ -203,7 +234,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/nongki-mataram-brief.md'
   },
   {
-    number: '05',
+    number: '06',
     slug: 'asak-ar',
     category: 'Spatial AR & Registered IP',
     year: '2025',
@@ -234,7 +265,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/asak-ar-brief.md'
   },
   {
-    number: '06',
+    number: '07',
     slug: 'wms-pln',
     category: 'Enterprise Logistics Platform',
     year: '2025',
@@ -265,7 +296,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/wms-pln-brief.md'
   },
   {
-    number: '07',
+    number: '08',
     slug: 'kimiar',
     category: 'Educational 3D AR Application',
     year: '2025',
@@ -296,7 +327,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/kimiar-brief.md'
   },
   {
-    number: '08',
+    number: '09',
     slug: 'campus-booking',
     category: 'Backend & Scheduling System',
     year: '2024',
@@ -327,7 +358,7 @@ const SELECTED_WORK_ITEMS: WorkItem[] = [
     briefUrl: '/downloads/reservasi-kampus-brief.md'
   },
   {
-    number: '09',
+    number: '10',
     slug: 'bima-script-tflite',
     category: 'On-Device Machine Learning Research',
     year: '2026',
@@ -390,8 +421,8 @@ const DERIVED_STACK_CHIPS: PlatformChipItem[] = [
     unit: 'projects'
   },
   {
-    name: 'Unity 3D & C#',
-    count: countProjectsMatching(['unity', 'c#']),
+    name: '3D WebGL & Unity',
+    count: countProjectsMatching(['three.js', 'unity', 'c#']),
     unit: 'projects'
   },
   {
@@ -476,7 +507,7 @@ export const PORTFOLIO_CONTENT = {
       { text: 'Systems built around real constraints.' }
     ] as HeadlineSegment[],
     subheading:
-      'Nine projects across production, internship, and research.',
+      'Ten projects across production, internship, and research.',
     totalFormatted: String(SELECTED_WORK_ITEMS.length).padStart(2, '0'),
     items: SELECTED_WORK_ITEMS
   },
@@ -503,10 +534,10 @@ export const PORTFOLIO_CONTENT = {
       },
       {
         number: '03',
-        title: 'Spatial 3D & Interactive Mobile',
+        title: 'Interactive 3D Web & Spatial AR',
         description:
-          'Marker-tracked Augmented Reality learning software built for reliable performance on mobile hardware.',
-        stack: 'Unity 6 · C# · Vuforia AR · Android SDK'
+          'Real-time WebGL architectural explorers in Three.js / React Three Fiber and marker-tracked Augmented Reality apps for mobile hardware.',
+        stack: 'Three.js · React Three Fiber · Unity 6 · Vuforia AR'
       }
     ] as CapabilityItem[],
     steps: [
@@ -552,7 +583,9 @@ export const PORTFOLIO_CONTENT = {
         'Next.js',
         'TypeScript',
         'React',
+        'Three.js / R3F',
         'Tailwind CSS',
+        'Vite',
         'Prisma',
         'Supabase',
         'Laravel',
